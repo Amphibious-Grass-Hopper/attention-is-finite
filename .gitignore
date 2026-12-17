@@ -1,0 +1,6 @@
+# DDLC's own files belong to Team Salvato: never upload them
+*.rpa
+*.rpyc
+*.rpymc
+saves/
+cache/
