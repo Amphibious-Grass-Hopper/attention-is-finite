@@ -11,6 +11,7 @@ label act2_natsuki:
     n 1c "I wrote it down so you don't waste it."
     menu:
         "Go along with it.":
+            mc "Okay. We'll do it your way."
             $ control += 2
             n 1l "Good. See how easy it is when nobody argues?"
         "Refuse. You'll choose your own afternoon.":
@@ -22,6 +23,7 @@ label act2_natsuki:
             mc "Manga and taste test. Labels are yours."
             n 2c "Two out of three. I'll remember I gave you one."
         "Ask why she needs to plan it.":
+            mc "Why do you need to plan it all?"
             $ aware += 1
             n 1g "Because if I don't put a thing somewhere, someone else does."
             n 5s "That's just how rooms work."
@@ -62,12 +64,14 @@ label act2_natsuki:
     n "The club's better smaller. You noticed, right?"
     menu:
         "Agree.":
+            mc "Yeah. It is quieter."
             $ control += 2
             n 1l "Right? You can actually hear yourself."
         "Disagree.":
             mc "I liked it full."
             n 4b "You liked everybody looking at you. That's different."
         "Ask what she means by smaller.":
+            mc "What do you mean by smaller?"
             $ aware += 1
             n 2c "Fewer things to keep track of. Fewer people. Fewer..."
             n 1g "Files. Don't know why I said files."
@@ -98,9 +102,11 @@ label act3_natsuki:
             n 1g "And if you like theirs better?"
             "She opens it an inch. Sound comes through. So does Yuri's voice, asking for tea."
         "Lock it for her.":
+            mc "Here. I'll lock it."
             $ control += 2
             n 1l "You did that without being told."
         "Ask what happens at home when she leaves things out.":
+            mc "What happens at home when you leave things out?"
             $ aware += 1
             n 5s "You know what happens. They stop being there."
             n 1g "I'd rather be the one who puts them away."
@@ -110,25 +116,30 @@ label act3_natsuki:
     n "That one's a whole other you, sitting on a shelf, not even looking at me."
     menu:
         "That one's mine to keep.":
+            mc "That one's mine to keep."
             n 4w "Then why isn't it here?"
             mc "Because not everything has to be here to be kept."
             "She holds the card a long time. She puts it back without bending it."
         "Delete it, if it helps.":
+            mc "Delete it, if it helps you."
             $ control += 2
             call flicker
             "The card is gone. I can't remember what was on it. She seems taller."
         "Ask what she wants it for.":
+            mc "What do you want it for?"
             $ aware += 1
             n 1g "So I know there isn't a version where you picked someone else."
 
     n 1c "Okay. Last thing. Are you on the shelf, or aren't you?"
     menu:
         "I'm with you, but I'm not an object.":
+            mc "I'm with you, but I'm not an object."
             if control >= 6:
                 call ending_natsuki_bad
             else:
                 call ending_natsuki_good
         "Put me wherever you want.":
+            mc "Put me wherever you want."
             call ending_natsuki_bad
         "Speak to her from outside the screen." if aware >= 2:
             call ending_natsuki_true
@@ -178,16 +189,19 @@ label ending_natsuki_true:
     n 2c "I could lock them. Your other games. I'd be careful."
     menu:
         "No. They're not yours.":
+            mc "No. They're not yours."
             n 4b "Nobody's ever just said no to me and stayed."
             mc "I'm still here."
             n 1c "...Yeah. Okay. I'll keep this one shelf and I'll keep it nice."
             call afr_end("Meta: One Shelf")
         "Do it, then.":
+            mc "Do it, then."
             n 1l "You'll miss them."
             "The quit button greys out, one letter at a time."
             call afr_crack("I labelled you.")
             call afr_end("Meta: Labelled")
         "Share it with me. We decide together.":
+            mc "Share it with me. We decide together."
             n 5s "Together means you get to move things."
             mc "And you get to complain."
             n 1a "...I'm going to complain so much."

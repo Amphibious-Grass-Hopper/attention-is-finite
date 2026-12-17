@@ -39,3 +39,65 @@ label afr_crack(line):
 init python:
     def favourite():
         return max(attention, key=attention.get)
+
+# ---------------------------------------------------------------
+# Free-time hub: the player chooses who to spend each slot with.
+# Girls who are not chosen are left watching, which feeds jealousy.
+# ---------------------------------------------------------------
+default girls = ["sayori", "natsuki", "yuri", "monika"]
+default neglect = {"sayori": 0, "natsuki": 0, "yuri": 0, "monika": 0}
+default visited = []
+default hub_left = 0
+default hub_pick = ""
+default hub_idx = 0
+
+label club_hub(day, slots, prompt):
+    $ visited = []
+    $ hub_left = slots
+    while hub_left > 0:
+        "[prompt]"
+        menu:
+            "Go over to Sayori." if "sayori" not in visited:
+                $ hub_pick = "sayori"
+            "Go over to Natsuki." if "natsuki" not in visited:
+                $ hub_pick = "natsuki"
+            "Go over to Yuri." if "yuri" not in visited:
+                $ hub_pick = "yuri"
+            "Go over to Monika." if "monika" not in visited:
+                $ hub_pick = "monika"
+        $ visited.append(hub_pick)
+        $ hub_left -= 1
+        call expression ("d%d_%s" % (day, hub_pick))
+        $ prompt = "Who next?"
+    $ hub_idx = 0
+    while hub_idx < 4:
+        if girls[hub_idx] not in visited:
+            $ neglect[girls[hub_idx]] += 1
+            call left_out(girls[hub_idx], day)
+        $ hub_idx += 1
+    return
+
+label left_out(g, day):
+    scene bg club_day
+    with dissolve_scene_full
+    if g == "sayori":
+        if neglect["sayori"] >= 3:
+            "Sayori hasn't touched her tea. She's watching me across the room with her chin on her arm, and when I meet her eyes her smile arrives half a second after I do."
+        else:
+            "Sayori is drawing in the margin of her notebook. Every few lines she glances up, then down again, as if she's checking I'm still there."
+    elif g == "natsuki":
+        if neglect["natsuki"] >= 3:
+            "Natsuki has turned her chair so her back is to me. In the dark of the window I can see her reflection watching, her jaw set, her eyes bright."
+        else:
+            "Natsuki is flipping pages she isn't reading. When I look over, she scowls at the book, as if it's the book's fault."
+    elif g == "yuri":
+        if neglect["yuri"] >= 3:
+            "Yuri hasn't turned a page in ages. Her tea has gone cold, and her fingers are pressed white against the cover. She looks away the moment I notice."
+        else:
+            "Yuri is half hidden behind her book. Every so often her eyes lift over the edge, then dive back down, and her cheeks colour."
+    else:
+        if neglect["monika"] >= 3:
+            "Monika is straightening papers that are already straight. Her smile hasn't changed, but her eyes keep going from me to the others and back, like she's adding something up."
+        else:
+            "Monika is writing on her clipboard. When she catches me looking she smiles, easy and warm, and turns the page over."
+    return

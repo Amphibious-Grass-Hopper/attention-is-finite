@@ -1,31 +1,16 @@
-# Act 1, Day 3 - the first jealousy
+# Act 1, Day 3 - the first jealousy (revised, with hub)
 
 label act1_day3:
     scene bg club_day
     with dissolve_scene_full
     play music t6
 
-    "I don't remember this morning. I remember opening the clubroom door."
-    "Sayori is asleep on her arms. Natsuki is on tiptoe at the closet. Yuri is rinsing cups."
-    "Monika is writing the date. She gets as far as the first letter and puts the cap back on."
+    "I don't remember walking here. I remember the door under my hand, and the feeling of having arrived in the middle of something."
+    "The room is quiet. Sayori is asleep on her folded arms with a sweet wrapper stuck to her cheek, and Natsuki is on a stool at the closet, stretching toward the top shelf."
+    "Yuri is at the little sink, rinsing cups one at a time, and Monika stands at the whiteboard with the marker uncapped. She's written one letter of the date, and she doesn't write another."
+    "There's a few minutes before the meeting. I could help one of them, if I can work out which of them would want it."
 
-    "I have time to help one of them before the meeting."
-    menu:
-        "Reach the shelf for Natsuki.":
-            $ attend("natsuki", 2)
-            call d3_help_natsuki
-        "Help Yuri with the cups.":
-            $ attend("yuri", 2)
-            call d3_help_yuri
-        "Wake Sayori.":
-            $ attend("sayori", 2)
-            call d3_help_sayori
-        "See what's wrong with Monika's marker.":
-            $ attend("monika", 2)
-            call d3_help_monika
-
-    if _return != "natsuki":
-        call d3_caught
+    call club_hub(3, 2, "Who can I help before the meeting?")
 
     call d3_word_game
     call d3_sayori_poem
@@ -33,15 +18,18 @@ label act1_day3:
 
     scene bg club_day
     with wipeleft_scene
+    "When the meeting breaks up I linger by the window, watching the others drift out in ones and twos."
+    "A light touch lands on my sleeve. Yuri has crossed the room without a sound, and she's looking at me as though she's still deciding whether to speak."
     show yuri 1a zorder 2 at t11
-    "Yuri stops me by the window on my way to the door."
-    y "Stand here a moment. Please."
-    y 2a "Do you feel it? Warmer on one side."
-    "I don't. Then I do: a line of cold down the air, no wider than a page."
+    "She tucks her hair behind her ear, then lets it fall again, and she keeps her voice low."
+    y "Would you stand here a moment? Please."
+    y 2a "Do you feel it? It's warmer on one side."
+    "I don't, at first. Then I do: a thin line of cold in the air, no wider than a page."
     y 2v "It was a thin place on Tuesday. Today I think it's a cut."
     mc "Cut by what?"
-    y 1u "I don't know. But it looks as though it was made from the outside."
-    y 1s "Don't tell the others. They would only stand in it."
+    "She looks at me for a long moment, and I can't tell whether she's afraid I'll laugh or afraid I won't."
+    y 1u "I don't know. But it seems as though it was made from the outside."
+    y 1s "Please don't tell the others. They would only stand in it."
 
     call d3_walk
 
@@ -49,48 +37,64 @@ label act1_day3:
     scene black with dissolve_cg
     return
 
-label d3_help_natsuki:
+label d3_natsuki:
     scene bg club_day
-    show natsuki 1c zorder 2 at t11
     with wipeleft_scene
-    n "I had it."
-    mc "You were climbing the shelves."
-    n 4w "And it was working!"
-    "I pass the box down. There's a label on it in her handwriting: DO NOT REARRANGE."
-    n 1a "Somebody moved volume two behind volume four."
+    "I cross the room slowly, so I don't startle her. Natsuki's stool wobbles each time she shifts her weight, and the box she wants stays maddeningly out of reach."
+    "She hasn't noticed me. I'm not sure if I should say something or just stand near the stool in case."
+    show natsuki 1c zorder 2 at t11
+    "The stool tips. I catch it, and she shrieks, a short, mortified sound, and clutches the shelf."
+    n "I had it! I was— I'm fine. Let go. You can let go."
+    mc "I think it's the stool that needs holding, not you."
+    "Her ears are scarlet. She climbs down with as much dignity as she can manage, which is not much."
+    n 5s "It's the blue box. Not that I need you to get it."
+    "I reach it down. There's a label in her handwriting on the lid: DO NOT REARRANGE."
+    n 1g "Somebody moved volume two behind volume four."
     mc "Somebody?"
     n 2c "Somebody who keeps coming in here when I'm not looking."
-    n 5s "You can hold the box. Just you."
-    return "natsuki"
+    "She hugs the box to her chest, and glances up at me quickly, almost shyly."
+    n 5s "...You can hold the other one, if you want. If you've got nothing better to do."
+    return
 
-label d3_help_yuri:
+label d3_yuri:
     scene bg club_day
-    show yuri 1a zorder 2 at t11
     with wipeleft_scene
+    "The tap runs steadily. Yuri is rinsing cups with slow, almost reverent care, and she doesn't look up as I come to stand beside her."
+    "I should say something. The silence is not unfriendly, but it's heavy, and I can't tell whether she wants it."
+    show yuri 1a zorder 2 at t11
     y "You needn't. I like the warm water."
-    "I take the cloth anyway. She hands me the cups one at a time, and waits for each to come back."
+    "I pick up a cloth anyway. Her eyes flick to my hands, then away, and the corners of her mouth lift a little."
+    "She hands me the cups one at a time, and waits for each to come back before passing the next."
     y 3a "Five cups. Mine, yours, and three."
     mc "Three others?"
     y 1a "Four. Did I say three?"
+    "She looks down at her wet hands, frowning, and counts silently on the rim of the sink."
     y 1s "It's easy to lose count when only two are standing here."
-    return "yuri"
+    "Her voice is soft and a bit embarrassed, as if that was too honest."
+    return
 
-label d3_help_sayori:
+label d3_sayori:
     scene bg club_day
+    with wipeleft_scene
+    "Sayori hasn't moved. I stand over her for a moment, listening to her slow breathing, wondering if waking her is a kindness or a theft."
+    "I settle on touching her shoulder, very lightly."
     show sayori 1g zorder 2 at t11
-    with wipeleft_scene
     s "Five more minutes..."
-    "I shake her shoulder. She sits up with the print of her sleeve on her cheek."
-    s 1b "You're here. Good. I dreamed you went home a different way."
+    "I shake her again, and she jolts upright, nearly toppling her tea. I get a hand under the cup just in time, and the wrapper on her cheek flutters."
+    s 1b "Oh. You're here. Good. I dreamed you went home a different way."
     mc "I only know one way."
-    s 1x "That's what I told you! In the dream. You didn't listen."
+    s 1x "That's what I told you in the dream. You didn't listen."
+    "She rubs her eyes, leaving a smear of pencil across one cheek. I find myself wanting to fix it and I don't, because I'm not sure she'd want that."
     s 4a "Stay while I wake up properly?"
-    return "sayori"
+    return
 
-label d3_help_monika:
+label d3_monika:
     scene bg club_day
-    show monika 1d zorder 2 at t11
     with wipeleft_scene
+    "Monika hasn't moved since I came in. She stands with the marker lifted, and as I approach I see her hand is a little too still."
+    "I'm not sure if she's lost in thought or has stopped on purpose. I decide not to ask, and to talk about the marker instead."
+    show monika 1d zorder 2 at t11
+    "She turns her head at my footsteps, and for just a moment her face is entirely blank, as if she's rearranging it."
     m "It's not the marker."
     mc "Then what is it?"
     "She looks at the single letter on the board."
@@ -98,39 +102,16 @@ label d3_help_monika:
     mc "It's Thursday."
     "She closes her eyes, very briefly."
     m 1b "Thursday. Good. Thank you for being certain."
-    return "monika"
-
-label d3_caught:
-    scene bg club_day
-    show natsuki 4c zorder 2 at t11
-    with wipeleft_scene
-    n "So I nearly broke my neck getting that box down. Thanks for asking."
-    n 1c "You looked busy."
-    menu:
-        "Apologise and give her your attention.":
-            $ attend("natsuki", 2)
-            mc "Sorry. I should have seen."
-            n 1g "...Yeah. You should've."
-            n 1l "Sit there. No, there. Where I can see you without turning round."
-        "Say the other one needed you.":
-            mc "I was helping someone else."
-            n 4w "Everybody needs help when you're standing there. Funny, that."
-        "Tease her for being jealous.":
-            $ attend("natsuki", 1)
-            mc "Are you jealous?"
-            n 4b "Of who? Name them. Go on."
-            "I open my mouth and, for one stupid second, can't think of a single name."
-            n 2c "That's what I thought."
-        "Change the subject.":
-            mc "Did you find volume two?"
-            n 5s "It's where I put it now."
+    "I'm not sure I am. But I don't tell her that."
     return
 
 label d3_sayori_poem:
     scene bg club_day
-    show sayori 1a zorder 2 at t11
     with wipeleft_scene
-    s "I fixed my poem. Look! It's better now."
+    "During the lull after the meeting a chair scrapes beside me."
+    "Sayori has pulled hers close, holding a page against her chest with both hands, and her smile is small and a little nervous."
+    show sayori 1a zorder 2 at t11
+    s "I fixed my poem. Look. I think it's better now."
     call afr_poem("sayori", "Window", "I left the window open.\n\nYou were on the other side of the room\nand then you were on the other side of the room.\n\nThat's fine.\nThat's fine.\n\nI have lots of mornings.\nYou can have one of hers.")
     show sayori 1a zorder 2 at t11
     mc "Who's 'her'?"
@@ -142,6 +123,7 @@ label d3_sayori_poem:
         "Tell her the words changed.":
             $ noticed += 1
             mc "It said something else a second ago."
+            "Her face goes very still."
             s 1k "Words don't do that."
             "She folds the page into quarters, then eighths."
             s 1d "If they did, you'd tell me first. Right?"
@@ -153,6 +135,7 @@ label d3_sayori_poem:
         "Ask what's been on her mind.":
             $ attend("sayori", 2)
             mc "What were you thinking about when you wrote it?"
+            "She picks at the folded edge, and looks at it rather than me."
             s 1h "That there's only so much of an afternoon."
             s 1k "And I'd like a big piece. Is that greedy?"
         "Suggest showing the others.":
@@ -163,6 +146,7 @@ label d3_sayori_poem:
 label d3_monika_redirect:
     scene bg club_day
     with wipeleft_scene
+    "I've been sitting with the same person for longer than I realised. When I look up, Monika is on her way across the room, clipboard in hand, wearing the face of someone who has timed this."
     $ fav = favourite()
     if fav == "monika":
         show monika 1a zorder 2 at t11
@@ -178,8 +162,10 @@ label d3_monika_redirect:
         else:
             m "Could I borrow you? You've been with Yuri quite a lot."
         m 2a "It's nothing bad. Things just go more smoothly when it's even."
+    "Her tone is kind. I can't say why my shoulders tighten."
     menu:
         "Go along with it.":
+            mc "Okay. I'll go and sit with them."
             $ attend("monika", 1)
             m 1k "Thank you. That makes it so much easier."
         "Push back.":
@@ -192,9 +178,9 @@ label d3_monika_redirect:
             mc "What happens if it isn't even?"
             "She looks past my shoulder, at the other three."
             m 1c "Someone gets thinner."
-            m 1k "Skips lunch, I mean! Gets upset. You know."
+            m 1k "Skips lunch, I mean. Gets upset. You know."
         "Make a joke of it.":
             mc "Should I use a timer?"
-            m 1k "Ha!"
+            m 1k "Ha."
             "The laugh arrives a fraction before I finish the sentence."
     return

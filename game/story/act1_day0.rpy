@@ -20,6 +20,7 @@ label act1_day0:
 
     menu:
         "Take over the toast.":
+            mc "Here. Let me take that."
             $ attend("sayori", 1)
             "I turn off the grill and open a window. She stands very straight in the smoke, hands tucked behind her back, her eyes on the floor."
             s 1l "I wanted to do something nice. I'm better at the thinking part than the doing part."

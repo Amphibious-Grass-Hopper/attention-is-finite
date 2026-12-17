@@ -114,6 +114,9 @@ label d2_argument:
     scene bg club_day
     with wipeleft_scene
     play music t7
+    "A raised voice cuts through the room's soft rustle. It's Natsuki, and it's not the usual kind of sharp."
+    "She and Yuri have ended up at the same desk, and a poem lies between them like something that's been dropped."
+    "I'm not sure whether to step in. I'm not sure it's my place, and I'm not sure they'd want it."
     show natsuki 4c zorder 2 at t21
     show yuri 1a zorder 2 at t22
     show natsuki 4b zorder 2 at f21
@@ -170,7 +173,9 @@ label d3_word_game:
     scene bg club_day
     with wipeleft_scene
     play music t8
+    "The last few minutes before the meeting are mostly chair noise and tea. Then the noise thins, and I realise Monika is waiting for it to."
     show monika 1b zorder 2 at t11
+    "She taps her marker twice against the board, and her smile is the kind that makes people sit up without knowing why."
     m "Meeting time. Today, everyone names one thing they want for the club."
     show monika 1a zorder 2 at t41
     show sayori 1a zorder 2 at t42
@@ -192,23 +197,27 @@ label d3_word_game:
     show monika 1a zorder 2 at t41
     menu:
         "For Sayori to smile like she means it.":
+            mc "I'd like Sayori to smile like she really means it."
             $ attend("sayori", 2)
             show sayori 1g zorder 2 at f42
             s "I do mean it! I'm doing it right now. Look, I'm..."
             "It takes her a second to find the smile."
             show sayori 1k zorder 2 at t42
         "To finish Natsuki's manga with her.":
+            mc "I'd like to finish Natsuki's manga with her."
             $ attend("natsuki", 2)
             show natsuki 1l zorder 2 at f43
             n "All of it? That's a lot of afternoons."
             "She is already counting them."
             show natsuki 1a zorder 2 at t43
         "To hear how Yuri's book ends.":
+            mc "I'd like to hear how Yuri's book ends."
             $ attend("yuri", 2)
             show yuri 3f zorder 2 at f44
             y "Then I shall have to read it to you. Somewhere quiet."
             show yuri 1a zorder 2 at t44
         "To know what Monika really thinks.":
+            mc "I'd like to know what Monika really thinks."
             $ attend("monika", 2)
             $ noticed += 1
             show monika 1d zorder 2 at f41
@@ -223,7 +232,7 @@ label d3_walk:
     with wipeleft_scene
     stop music fadeout 2.0
     play music t2
-    "At the school gate I slow down. It seems someone is going my way today."
+    "At the school gate I slow down. I'm not sure whether I'm waiting for someone, or whether someone has been waiting for me."
     $ fav = favourite()
     if fav == "sayori":
         show sayori 1a zorder 2 at t11
@@ -240,9 +249,11 @@ label d3_walk:
         s 1d "If you forget things, can I remember them for both of us? Even the ones that didn't happen to you?"
         menu:
             "Of course you can.":
+                mc "Of course you can."
                 $ attend("sayori", 1)
                 s 4r "Then I'll have loads. I'll never run out of you."
             "Just keep the real ones.":
+                mc "Just keep the real ones."
                 s 1g "Which ones are those?"
                 "I can't find a quick answer. She is still waiting at her door when she closes it."
     elif fav == "natsuki":
@@ -259,9 +270,11 @@ label d3_walk:
         n 5s "The club's the one place I thought there was enough shelf."
         menu:
             "There's room for you.":
+                mc "There's room for you."
                 $ attend("natsuki", 1)
                 n 1l "I didn't ask for room. I asked... whatever. Good."
             "There's room for everyone.":
+                mc "There's room for everyone."
                 n 2c "Everyone. Right."
                 "She takes the next turning without saying goodbye."
     elif fav == "yuri":
@@ -277,9 +290,11 @@ label d3_walk:
         y 1u "Forgive me. I don't know why I put it that way."
         menu:
             "I'd open it again.":
+                mc "I'd open it again."
                 $ attend("yuri", 1)
                 y 3f "Would you? Even knowing it can tell when you do?"
             "Characters can't wait.":
+                mc "Characters can't wait."
                 $ ignored += 1
                 y 4a "No. Naturally not."
                 "She holds her bag closer and speaks of nothing much until her street."
@@ -300,9 +315,11 @@ label d3_walk:
         m 1a "That's good. That's healthy. You should have plenty that isn't us."
         menu:
             "I could message you.":
+                mc "I could message you."
                 $ attend("monika", 1)
                 m 1c "Please don't offer. I'd get used to it."
             "Ask if she goes home too.":
+                mc "Monika, do you go home too?"
                 $ noticed += 1
                 "She stops at the corner. She doesn't seem to know which way to face."
                 m 1k "Everyone goes home, silly."
@@ -311,7 +328,8 @@ label d3_walk:
 label d4_lunch:
     scene bg class_day
     with wipeleft_scene
-    "At lunch I find a note folded inside my textbook. No name."
+    "At lunch I open my textbook and a note slides out of it and lands on my knee. I don't remember anyone coming near my desk."
+    "The paper is folded small. No name on the outside."
     "It's a list, in small neat writing."
     "S: 7. N: 6. Y: 6. M: 2."
     if attention["monika"] >= attention["yuri"]:
@@ -334,7 +352,8 @@ label d4_festival_talk:
     scene bg club_day
     with wipeleft_scene
     play music t6
-    "The desks are pushed together. There is coloured paper everywhere."
+    "The desks are pushed together and the floor is covered in coloured paper, scissors and half-finished lanterns."
+    "I pick my way through it toward the others, and I'm halfway there when I hear Sayori laugh, a real one this time."
     show sayori 4a zorder 2 at t21
     show natsuki 4c zorder 2 at t22
     show sayori 4r zorder 2 at f21

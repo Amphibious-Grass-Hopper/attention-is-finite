@@ -20,6 +20,7 @@ label start:
     $ noticed = 0
     $ ignored = 0
     $ control = 0
+    $ neglect = {"sayori": 0, "natsuki": 0, "yuri": 0, "monika": 0}
     $ aware = 0
 
     call act1_day0

@@ -5,14 +5,16 @@ label act1_day4:
     with dissolve_scene_full
     play music t3
 
-    "Friday. I checked three times on the way here."
+    "Friday. I checked three times on the way here, and each time the date seemed to be right. That should have been reassuring."
     call d4_lunch
     call d4_festival_talk
 
     scene bg club_day
     with wipeleft_scene
+    "The club has gone quiet in a purposeful way. Monika stands at the head of the room with a sheet of paper held against her chest, waiting for us to settle."
     show monika 1b zorder 2 at t11
-    m "Festival's coming up, so let's plan! One job each, and everyone gets a partner for a little while."
+    "She smiles, and I try to decide whether it's the same smile as yesterday."
+    m "Festival's coming up, so let's plan. One job each, and everyone gets a partner for a little while."
     m 2b "Sayori, posters. Natsuki, baking. Yuri, decorations."
     m 1a "And [player] floats."
     hide monika
@@ -29,21 +31,25 @@ label act1_day4:
     show yuri 2a zorder 2 at f33
     y "I would not presume to insist. However, the ladder is rather unsafe."
     show yuri 1a zorder 2 at t33
-    "All three are looking at me. Nobody blinks. I count four seconds, then six."
+    "All three are looking at me. Sayori's fingers are tangled in her sleeve, Natsuki is pretending to examine her nails, and Yuri's eyes are fixed on the middle distance. Nobody blinks. I count four seconds, then six."
     show sayori 1a zorder 2 at f32
     s "Choose!"
 
     menu:
         "Bake with Natsuki.":
+            mc "I'll bake with Natsuki."
             $ attend("natsuki", 3)
             call d4_natsuki
         "Make posters with Sayori.":
+            mc "I'll do the posters with Sayori."
             $ attend("sayori", 3)
             call d4_sayori
         "Hang decorations with Yuri.":
+            mc "I'll help Yuri with the decorations."
             $ attend("yuri", 3)
             call d4_yuri
         "Say you'll plan with Monika.":
+            mc "I'll plan with Monika."
             $ attend("monika", 3)
             call d4_monika
 
@@ -57,7 +63,8 @@ label d4_natsuki:
     scene bg club_day
     show natsuki 1a zorder 2 at t11
     with wipeleft_scene
-    n "Good. Obviously."
+    "Natsuki's mouth tightens, as if she's trying to stop it from doing anything else, and her eyes slide away to the ceiling."
+    n "Good. I mean, whatever. It's fine."
     "She marches me down to the cooking room, which she has apparently booked already."
     scene cg_natsuki_baking
     with dissolve_cg
@@ -76,7 +83,8 @@ label d4_sayori:
     scene bg club_day
     show sayori 4r zorder 2 at t11
     with wipeleft_scene
-    s "Yes! Sit, sit. You do the letters."
+    "Her whole face softens, slowly, like she can't quite believe it."
+    s "Yes. Sit, sit. You do the letters."
     scene cg_drawing
     with dissolve_cg
     "She draws five stick people holding books. Then she colours one of them in until it's only a shape."
@@ -95,6 +103,7 @@ label d4_yuri:
     scene bg club_day
     show yuri 1a zorder 2 at t11
     with wipeleft_scene
+    "She presses her hands together, and I think I see her breath catch."
     y "Thank you. Hold here, and don't let go until I say."
     "I hold the foot of the ladder. She hangs paper lanterns along the window, over the cold line."
     scene cg_yuri_ladder
@@ -113,6 +122,7 @@ label d4_monika:
     scene bg club_day
     show monika 1d zorder 2 at t11
     with wipeleft_scene
+    "She blinks, and the corners of her smile tilt a fraction slower than they should."
     m "With me? Planning is pretty boring."
     mc "I don't mind."
     m 1b "No. You didn't last time either."
