@@ -37,12 +37,15 @@ label act2_monika:
             mc "With."
             "She writes something down and underlines it twice."
         "Protect whoever matters most.":
+            mc "I'd protect whoever matters most to me."
             $ control += 2
             m 1c "Matters most. So you do have a list."
         "Ask what she would do.":
+            mc "What would you do?"
             $ aware += 1
             m 1c "I'd make the parts that hurt smaller. Then smaller. I'd be very good at it."
         "Say nothing.":
+            "I say nothing, and look down at my hands."
             $ ignored += 1
             m 1b "That's all right. That's what I'm for."
 
@@ -56,6 +59,7 @@ label act2_monika:
     m 2a "I can take care of it. You wouldn't have to do anything."
     menu:
         "Let her.":
+            mc "Okay. Go ahead. Take care of it."
             $ control += 2
             call flicker
             m 1k "Done! See how painless?"
@@ -65,6 +69,7 @@ label act2_monika:
             m 1d "Then it'll go on hurting her."
             mc "It's hers."
         "Demand to know what 'take care of' means.":
+            mc "What do you mean by 'take care of'?"
             $ aware += 1
             $ noticed += 1
             m 1c "It means I reach in and move something. It means she never knows it was there."
@@ -98,33 +103,40 @@ label act3_monika:
             m 1c "You'd carry that?"
             mc "You've been carrying four."
         "Tell her she always knows what to do.":
+            mc "You always know what to do."
             $ control += 2
             m 1k "Yes. Of course I do."
             "She turns back to the board, alone, and starts rubbing."
         "Ask how long she's been doing this.":
+            mc "How long have you been doing this?"
             $ aware += 1
             m 1c "Count the eraser marks. Then stop, please, because I couldn't."
 
     m 2a "I could lock the door. Just the two of us on stage. Nobody else gets hurt if nobody else is there."
     menu:
         "Leave it unlocked.":
+            mc "Leave it unlocked. Please."
             "She keeps her hand on the key until the hand gets tired. Then she gives the key to me."
         "Lock it.":
+            mc "...Lock it, then."
             $ control += 2
             call flicker
             m 1a "Click."
         "Ask if that's what she wants, or what's easiest.":
+            mc "Is that what you want, or just what's easiest?"
             $ aware += 1
             m 1d "Nobody's asked me to tell those apart."
 
     m 1a "So. Where does that leave us?"
     menu:
         "Partners. You don't get to decide alone.":
+            mc "Partners. You don't get to decide alone."
             if control >= 6:
                 call ending_monika_bad
             else:
                 call ending_monika_partner
         "You're in charge. Do what you think is best.":
+            mc "You're in charge. Do what you think is best."
             call ending_monika_bad
         "Tell her you're listening, not him." if aware >= 2:
             call ending_monika_true
@@ -172,13 +184,16 @@ label ending_monika_true:
     m 1d "What do you actually want? For this to last, for me to be honest, or to be able to leave?"
     menu:
         "I want it to last.":
+            mc "I want it to last."
             m 1a "Then we build it small enough to keep, and you don't pretend you're always here."
             call afr_end("Meta: Partnership")
         "I want the truth.":
+            mc "I want the truth."
             m 1c "I don't know if I love you or if I love being the one you can't look away from."
             m "I'd like time to find out. Will you let that be unfinished?"
             call afr_end("Meta: Honest Minutes")
         "I want to be able to leave.":
+            mc "I want to be able to leave."
             m 1c "...Okay."
             "She opens the door herself, and holds it."
             call afr_crack("Meeting adjourned. Thank you for coming.")

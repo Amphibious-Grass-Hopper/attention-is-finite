@@ -53,10 +53,12 @@ label side_visit:
         s "Oh! Don't mind me. I'm just practising being fine."
         menu:
             "Stop and talk with her.":
+                mc "Hey. Have you got a minute?"
                 $ attend("sayori", 1)
                 $ noticed += 1
                 s 1x "You stopped. Okay. That'll last me a while."
             "Say you have to get back.":
+                mc "Sorry, I need to get back."
                 $ ignored += 1
                 s 1a "Go on, then. I'll be exactly here."
                 "When I come back past, she is exactly there. Exactly."
@@ -65,10 +67,12 @@ label side_visit:
         n "If you're looking for her, she's inside. Obviously."
         menu:
             "Ask how she's been.":
+                mc "How have you been, Natsuki?"
                 $ attend("natsuki", 1)
                 $ noticed += 1
                 n 1g "...Nobody's asked that since the first Tuesday. Whichever one that was."
             "Walk past.":
+                "I mumble something about needing water and keep walking."
                 $ ignored += 1
                 n 5s "Yeah. Figures."
                 "In the window, her reflection stays facing me after she has turned."

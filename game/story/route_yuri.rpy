@@ -11,6 +11,7 @@ label act2_yuri:
     y 2a "I would like to talk about it properly. There is a reading room nobody uses."
     menu:
         "Go with her.":
+            mc "Okay. I'll come with you."
             $ control += 2
             y 1s "Thank you. I'll shut the door so it stays ours."
         "Stay with the group.":
@@ -18,9 +19,11 @@ label act2_yuri:
             y 4a "Here. Where they can lean in. Of course."
             "She writes the rest of the conversation on paper and passes it under the desk."
         "Offer ten minutes, then come back.":
+            mc "I can give you ten minutes. Then I'll come back."
             $ control += 1
             y 2v "Ten minutes. I shall try to make them large ones."
         "Ask what she really wants.":
+            mc "What is it you really want, Yuri?"
             $ aware += 1
             y 3f "To be understood by one person completely."
             y 1u "And to know which person that is. You, or the one holding you."
@@ -40,6 +43,7 @@ label act2_yuri:
             y 4a "Just."
             y 2v "A wound is also just a place where something went wrong."
         "Ask her to explain.":
+            mc "Can you explain what you mean?"
             $ aware += 1
             $ noticed += 1
             y 3a "There is a side of this that is made, and a side that watches it being made."
@@ -60,6 +64,7 @@ label act2_yuri:
     show yuri 1a zorder 2 at t11
     menu:
         "Lean in.":
+            "I lean in, closer than I meant to."
             $ control += 2
             $ aware += 1
             y 3f "You didn't hesitate. I will be thinking about that for a very long time."
@@ -76,11 +81,14 @@ label act2_yuri:
     y 1a "One more. If it were a choice between the room and me, which would you keep lit?"
     menu:
         "You.":
+            mc "You."
             $ control += 2
             "Behind her, one of the lanterns goes out, and then the wall it hung on."
         "Both.":
+            mc "Both."
             y 1u "Greedy. I had not expected that from you."
         "I wouldn't let it be a choice.":
+            mc "I wouldn't let it be a choice."
             $ aware += 1
             y 3a "Then you believe the one outside has more say than it does. I'd like to believe that."
     return
@@ -102,28 +110,34 @@ label act3_yuri:
             mc "Then we'll tell them to mind their step."
             "She almost laughs. Somewhere, a kettle is filled."
         "Close the door on the rest of the club.":
+            mc "Let's close the door on everyone else."
             $ control += 2
             y 1s "The sound of them goes so cleanly. Did you hear?"
         "Ask what she sees through it.":
+            mc "What do you see through it?"
             $ aware += 1
             y 2v "Light that moves like a face near a lamp. Someone deciding."
 
     y 2a "I cannot unknow it. Every time you turn to them, I will feel it open."
     menu:
         "That's not something I can fix for you.":
+            mc "That's not something I can fix for you."
             y 1a "No. It was kind of you not to pretend."
         "Then I won't turn away.":
+            mc "Then I won't turn away."
             $ control += 1
             y 3f "You will. But say it once more while it's true."
 
     y 1u "Tell me how you would like to stand at it."
     menu:
         "Beside you, with a door behind us both.":
+            mc "Beside you. And we both know where the door is."
             if control >= 6:
                 call ending_yuri_dark
             else:
                 call ending_yuri_together
         "With only you, and nothing behind.":
+            mc "Only you. Nothing behind us."
             call ending_yuri_bad
         "Look directly into the cut and answer her." if aware >= 2:
             call ending_yuri_true
@@ -179,14 +193,17 @@ label ending_yuri_true:
     y 3a "You are the only one who sees the whole of the cut. It is how we meet. It is why we can't."
     menu:
         "I accept it, as it is.":
+            mc "I accept it, as it is."
             y 1s "Then neither of us will call it healing."
             y "Come back when you like. It will be open."
             call afr_end("Meta: Held Open")
         "Only if the others stay in your life.":
+            mc "Only if the others stay in your life."
             y 4a "You bargain for them, even now."
             y 1u "...Very well. Tea on Tuesdays. I'll count five cups."
             call afr_end("Meta: Five Cups")
         "I can't be that for you.":
+            mc "I can't be that for you."
             y 2v "Thank you for saying it to my face. You were the first to find it."
             "She turns her chair back to the room, and asks Natsuki about her manga."
             call afr_end("Meta: Turned Toward The Room")

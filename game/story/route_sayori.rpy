@@ -22,16 +22,20 @@ label act2_sayori:
     s 1g "[player]? Why do you spend so much time with everyone else?"
     menu:
         "You're the one that matters most.":
+            mc "You're the one that matters most."
             $ control += 1
             $ attend("sayori", 2)
             s 4r "Say it again. No, don't. I want to keep the first one clean."
         "Everyone in the club matters.":
+            mc "Everyone in the club matters."
             s 1k "Equally."
             s 1a "That's a good answer. Monika would like that answer."
         "I have to, someone has to eat the cupcakes.":
+            mc "I have to. Someone has to eat the cupcakes."
             s 4p "Such a hero!"
             "She laughs until she notices I've stopped, and keeps going a little past that."
         "Are you jealous?":
+            mc "Are you jealous?"
             $ aware += 1
             s 1g "Is that what it is?"
             s 1h "I thought jealous was about people. This feels like it's about minutes."
@@ -70,6 +74,7 @@ label act2_sayori:
     s 4a "Let's skip the group reading. Just us, in the corner, with the snacks."
     menu:
         "Agree.":
+            mc "Okay. Just us."
             $ control += 2
             s 4r "Yes! I'll tell them. I'll tell them so they stay told."
         "Keep the group together.":
@@ -81,6 +86,7 @@ label act2_sayori:
             mc "Half with them, half with you."
             s 1b "Which half is mine? Can I have the second one? The end of things is better."
         "Let her decide.":
+            mc "You decide. I trust you."
             $ control += 2
             s 1l "Me? You shouldn't let me. I'm really good at deciding."
     s 1a "Here. I wrote it while I was waiting."
@@ -112,9 +118,11 @@ label act3_sayori:
             mc "They don't take. I give it."
             "Somewhere behind me a chair scrapes. One desk returns."
         "Tell her it's peaceful like this.":
+            mc "It's kind of peaceful like this."
             $ control += 2
             s 4r "Isn't it? Nothing to miss out on."
         "Ask why she's so afraid of missing out.":
+            mc "Why are you so afraid of missing out?"
             $ aware += 1
             s 1h "Because you have days I'm not in. Loads. I looked at how many."
 
@@ -122,9 +130,11 @@ label act3_sayori:
     s 1d "If I stop smiling for a bit, will you still be here when it comes back?"
     menu:
         "You don't have to smile for me to stay.":
+            mc "You don't have to smile for me to stay."
             s 1h "That's not one I've heard. I don't have anywhere to put it."
             "Then, for the first time all week, she cries without trying to look pleased about it."
         "I like it when you smile.":
+            mc "I like it when you smile."
             $ control += 1
             s 1a "Then I'll fix it."
             "The smile appears, exactly centred, and does not move again while we talk."
@@ -134,11 +144,13 @@ label act3_sayori:
     s "It's whoever keeps choosing what you say."
     menu:
         "Stay, and keep some room for the others.":
+            mc "I'm staying. But I want to keep some room for the others."
             if control >= 6:
                 call ending_sayori_bad
             else:
                 call ending_sayori_good
         "Give her the whole club, just the two of you.":
+            mc "Just the two of us, then. The whole club."
             call ending_sayori_bad
         "Answer her as yourself, not as [player]." if aware >= 2:
             call ending_sayori_true
@@ -188,16 +200,19 @@ label ending_sayori_true:
     s "I've been jealous of you. You can leave. You have a whole outside to leave into."
     menu:
         "I'll come back.":
+            mc "I'll come back."
             s 1k "You can't promise that for all of the times."
             s 1x "You can promise it for the next one, though."
             "She writes NEXT on the board and underlines it. It's the only date there."
             call afr_end("Meta: The Next One")
         "I can't promise that.":
+            mc "I can't promise that."
             s 1h "Thank you for not making one up."
             s 1a "Then I'll have today properly, while you're looking."
             "She smiles. It arrives on time. She holds it until the window goes dark."
             call afr_end("Meta: While You're Looking")
         "What would you want, if I weren't watching?":
+            mc "What would you want, if I weren't watching?"
             "She thinks for so long that the screen dims."
             s 1x "A morning I didn't have to be good at."
             call afr_crack("Close the game gently, okay?")
