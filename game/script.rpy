@@ -19,9 +19,17 @@ label start:
     $ attention = {"sayori": 0, "natsuki": 0, "yuri": 0, "monika": 0}
     $ noticed = 0
     $ ignored = 0
+    $ control = 0
+    $ aware = 0
 
     call act1_day1
     call act1_day2
     call act1_day3
     call act1_day4
+    call act2_open
+    call expression "act2_" + route
+    if ignored >= 8:
+        call collapse_ending
+    else:
+        call expression "act3_" + route
     return
