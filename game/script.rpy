@@ -22,6 +22,7 @@ label start:
     $ control = 0
     $ aware = 0
 
+    call act1_day0
     call act1_day1
     call act1_day2
     call act1_day3
