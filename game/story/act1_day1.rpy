@@ -1,8 +1,10 @@
 # Act 1, Day 1 - "Tuesday" (first draft)
 
 label act1_day1:
+    call d1_classroom
+
     scene bg club_day
-    with dissolve_scene_full
+    with wipeleft_scene
     play music t3
 
     "Tuesday afternoon. The clubroom smells like tea and warm paper."
@@ -37,6 +39,21 @@ label act1_day1:
     s "Oh... Did I?"
     s 4a "Then I'll write the window one tonight! Easy."
 
+    show sayori 4a zorder 2 at f21
+    s "Anyway, I brought snacks. One each. I counted."
+    "She lays them out on the desk. There are six."
+    show sayori 1b zorder 2 at f21
+    s "Huh. Who did I count twice?"
+    show sayori 1a zorder 2 at t21
+    show monika 2b zorder 2 at f22
+    m "A spare, then. Lucky us."
+    "Monika puts the sixth one in her bag before anyone can reach for it."
+    show monika 1a zorder 2 at t22
+    show sayori 1x zorder 2 at f21
+    s "You can have first pick, [player]. Don't tell the others it's because you're my favourite."
+    mc "You said that out loud. In front of the others."
+    s 4p "Then they'd better act surprised!"
+
     scene bg club_day
     show natsuki 4c zorder 2 at t11
     with wipeleft_scene
@@ -57,11 +74,21 @@ label act1_day1:
             n 5s "Whatever. It's not like it matters."
             "She doesn't open the book. She squares it against the edge of the desk, twice."
 
+    n 1a "Okay, so. The girl in this one runs a bakery, and there's this customer who keeps coming back."
+    mc "For the bread?"
+    n 4w "For the bread, obviously! And also not for the bread."
+    n 1c "She saves him the last roll every day. She acts like it's just left over."
+    mc "Does he figure it out?"
+    n 2c "He'd better. It's been three volumes."
+
     "On the cover, the volume number says three."
     "When I look again, it says three."
     "I don't know why I looked again."
 
+    call d1_story_game
+
     scene bg club_day
+    play music t3
     show yuri 1a zorder 2 at t11
     with wipeleft_scene
     y "Oh. I made a little too much tea."
@@ -86,6 +113,14 @@ label act1_day1:
         "Talk about the tea instead.":
             $ ignored += 1
             y 4a "Yes. The tea. Of course."
+
+    y 1a "Do you read much at home? You needn't impress me."
+    mc "Less than I'd like."
+    y 3a "That's an honest answer. I have a book for people who say that."
+    "She takes a paperback from her bag. It has a black cover and a cracked spine."
+    y 2a "It's about a house with one more window inside than outside."
+    "A window. I glance across at Sayori, who is trying to balance a pencil on her nose."
+    y 1u "You may borrow it when I've finished. I've been on the last page for a while."
 
     scene bg club_day
     show monika 1a zorder 2 at t11
@@ -112,6 +147,8 @@ label act1_day1:
             m 1a "Only that you're more observant than I expected."
         "Change the subject.":
             m 1a "Sure. We can talk about anything you like."
+
+    call d1_cleanup
 
     scene bg club_day
     show sayori 1a zorder 2 at t11
@@ -142,14 +179,16 @@ label act1_day1:
     with wipeleft_scene
     show sayori 1a zorder 2 at t11
     "At the corner she stops, the way she always does."
+    scene cg_sayori_corner
+    with dissolve_cg
     s 1x "Today was nice. It felt like the first one."
     mc "The first what?"
     s 1l "Tuesday, silly."
     s 1a "See you yesterday!"
-    hide sayori
+    scene bg residential_day
+    with dissolve_cg
     "She's halfway down the street before I hear it."
 
     stop music fadeout 3.0
     scene black with dissolve_cg
-    "End of draft."
     return

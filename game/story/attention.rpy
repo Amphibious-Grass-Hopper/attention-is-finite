@@ -16,3 +16,26 @@ label flicker:
     stop sound
     hide screen tear
     return
+
+# Show a poem on paper, then carry on
+label afr_poem(who, title, text):
+    window hide
+    show screen poem(Poem(who, text=text, title=title))
+    with Dissolve(1.0)
+    $ renpy.pause()
+    hide screen poem
+    with Dissolve(0.5)
+    window auto
+    return
+
+# One line in the glitched text style
+label afr_crack(line):
+    call flicker
+    $ style.say_dialogue = style.edited
+    "[line]"
+    $ style.say_dialogue = style.normal
+    return
+
+init python:
+    def favourite():
+        return max(attention, key=attention.get)
