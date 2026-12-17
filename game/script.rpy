@@ -16,5 +16,12 @@ label start:
     $ allow_skipping = True
     $ config.allow_skipping = True
 
+    $ attention = {"sayori": 0, "natsuki": 0, "yuri": 0, "monika": 0}
+    $ noticed = 0
+    $ ignored = 0
+
     call act1_day1
+    call act1_day2
+    call act1_day3
+    call act1_day4
     return
