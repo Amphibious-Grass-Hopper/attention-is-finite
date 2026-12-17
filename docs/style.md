@@ -1,0 +1,16 @@
+# Writing style rules (from playtest feedback, Dec 2026)
+
+1. No girl appears out of nowhere. Every entrance gets a few lines of situation first
+   (what she is doing, what the MC notices), then she speaks.
+2. The MC thinks while others talk. His thoughts are warm but uncertain: "I think...", "maybe",
+   "I can't tell if...". He rarely knows what is going on.
+3. Narration carries facial expressions and body language: a look, a flush, a hand that stops.
+   Each girl's reply is also tied to an expression line where it matters.
+4. Sayori: warm, sleepy, a bit dreamy and self-deprecating. Cheerful but not childish. Few
+   exclamation marks. Clumsy and loves sweets, with the tiredness underneath.
+5. Natsuki: tsundere. Flustered, defensive, softens against her will. Never cocky or bossy
+   from nowhere. Denies she wants help, then accepts it.
+6. Yuri: shy, careful, trails off, intense about books; apologises for herself.
+7. Monika: warm and polished; steers conversations so gently the MC only notices later.
+8. Between characters, move the camera with the room: a sound, a smell, a glance, a person
+   crossing the floor.

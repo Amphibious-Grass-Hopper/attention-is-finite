@@ -4,8 +4,12 @@ label d1_story_game:
     scene bg club_day
     with wipeleft_scene
     play music t6
+    "The room has settled into its usual hum: pages turning, a spoon against a cup, Sayori's pencil tapping."
+    "Then the tapping stops. Monika has stood up at the head of the desks, and she waits with her hands loosely clasped until all of us look up."
     show monika 2b zorder 2 at t11
-    m "Before anyone escapes, a warm-up! A story, one line each, around the circle."
+    "Her expression is bright, but I notice she checks each of our faces in turn, as if counting."
+    m "Before anyone escapes, a warm-up. A story, one line each, around the circle."
+    "Natsuki's mouth twists, and she glances at her manga like it might rescue her."
     n "That's for little kids."
     m 1a "Then you'll be brilliant at it."
     hide monika
@@ -73,7 +77,10 @@ label d1_cleanup:
     with wipeleft_scene
     play music t8
     "Near the end of the hour, Natsuki produces a tin from her bag."
+    "Natsuki has been rummaging in her bag for a while, and she keeps glancing over her shoulder, like she's hoping nobody notices."
+    "Eventually she sets a tin on the desk with a decisive clack, then pretends to be very interested in the ceiling."
     show natsuki 4c zorder 2 at t11
+    "Her ears have gone red. I decide not to say anything about it."
     n "I had spare ingredients. That's the only reason these exist."
     scene cg_cupcakes
     with dissolve_cg
