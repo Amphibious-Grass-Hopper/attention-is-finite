@@ -1,0 +1,27 @@
+# Attention Is a Finite Resource (DDLC mod)
+
+A private, fan-made DDLC (Doki Doki Literature Club) mod for two friends. Never publish it.
+Ren'Py 8 on the DDLC Mod Template 2.0, Python 3 edition. DDLC's own files (`audio.rpa`,
+`fonts.rpa`, `images.rpa`) are Team Salvato's and must never be committed.
+
+## Read these first
+- `docs/style.md`: voice rules for every girl and the MC. Follow them for all new writing.
+- `docs/sayori_outline.md`: the 12-chapter plan for Sayori's route (first of four routes).
+- `docs/HANDOFF.md`: what is done, what is next, how to test.
+
+## Structure
+- `game/script.rpy`: entry point and the order of days, perspective scenes, acts.
+- `game/story/attention.rpy`: hidden attention tracking, free-time hub, poem display.
+- `game/story/act1_*.rpy`, `day1_visits.rpy`, `act1_scenes.rpy`: shared Act 1.
+- `game/story/sayori_ch1..3.rpy`: Sayori route chapters (more to come).
+- `game/story/route_*.rpy`: older short Acts 2 and 3 and the endings for each girl.
+- `game/story/minigame_poem.rpy`: poem draft minigame. `perspective.rpy`: perspective scenes.
+- `game/story/menu_art.rpy`: custom main menu and choice-button position. Delete it to get the template menu.
+- `game/mod_assets/`: user-supplied AI artwork (CGs, menu, perspective cards).
+
+## Rules
+- Narrator and MC thoughts carry expression and uncertainty. No girl enters without a lead-in.
+- When the player picks something the MC says, show the spoken line first, then the reply.
+- Valid sprite codes and transitions come from the template. Do not invent names; run lint.
+- Test with `renpy <project> lint` and a random-choice playthrough harness (see `docs/HANDOFF.md`).
+- Commit on the `full-draft` branch. Say plainly what was tested and what was not.

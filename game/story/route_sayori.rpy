@@ -1,23 +1,20 @@
 # Sayori - "The Smile That Won't Stay"
+# Chapters 1-3 are in sayori_ch1/2/3.rpy. The rest of Act 2 below is the older draft,
+# kept as a bridge until chapters 4-6 replace it.
 
 label act2_sayori:
-    scene bg club_day
-    with wipeleft_scene
-    play music t2
-    show sayori 4r zorder 2 at t11
-    s "You picked me! I mean, you sat. Sitting counts."
-    s 1a "I made a list of things for us to do. It's only forty things."
-    mc "Before the festival?"
-    s 1x "Before whenever."
-    "Halfway through the list her face stays cheerful while her voice carries on without it."
-    "Then the voice stops, and the smile arrives, a whole second late."
-    s 1a "Sorry. Where was I?"
-    s 4a "Right. Number twelve. I moved Natsuki's baking to Wednesday, so you're free."
-    mc "Did she agree?"
-    s 1b "She will have."
-    s "No, you don't need to check. She said it was fine."
-    "I hadn't asked. I was about to."
+    call sayori_ch1
+    call sayori_ch2
+    call sayori_ch3
+    call sayori_legacy_act2
+    return
 
+label sayori_legacy_act2:
+    scene bg club_day
+    with dissolve_scene_full
+    play music t2
+    show sayori 1a zorder 2 at t11
+    "A few days on, the festival is close enough to smell: paint, tape, warm cardboard."
     "A little later she sits very still, watching me watch the others."
     s 1g "[player]? Why do you spend so much time with everyone else?"
     menu:
