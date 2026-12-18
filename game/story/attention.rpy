@@ -99,3 +99,27 @@ label left_out(g, day):
         else:
             "Monika is writing on her clipboard. When she catches me looking she smiles, easy and warm, and turns the page over."
     return
+
+# A broken status window that flashes the hidden attention numbers for a moment.
+screen afr_meter(vals, glitchy=True):
+    zorder 190
+    frame:
+        xalign 0.98
+        yalign 0.05
+        background Solid("#000000cc")
+        padding (16, 12)
+        vbox:
+            spacing 4
+            text "ATTENTION" size 16 color "#ff4466" outlines []
+            for nm in ["sayori", "natsuki", "yuri", "monika"]:
+                text ("%s  %d" % (nm.upper(), vals[nm])) size 18 color "#ffffff" outlines []
+            if glitchy:
+                text "#@!_ ERR" size 14 color "#ff4466" outlines []
+
+label afr_meter_flash(hold=0.9):
+    play sound "sfx/s_kill_glitch1.ogg"
+    show screen afr_meter(attention, True)
+    $ renpy.pause(hold, hard=True)
+    hide screen afr_meter
+    stop sound
+    return

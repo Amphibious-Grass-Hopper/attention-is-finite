@@ -132,3 +132,73 @@ label pg_react_monika:
     "I say yes. It doesn't occur to me until later that she never asked what the poem meant."
     hide monika
     return
+
+# ---------------------------------------------------------------
+# Sayori's word list: sweet, sky, small, bright, heavy.
+# Words tagged "light" lift the poem; "heavy" ones weigh it down. Her reply poem is
+# built out of whatever you chose, as if she had already read it.
+# ---------------------------------------------------------------
+define sayori_rounds = [
+    ("The sky this morning was ___.", [
+        ("bright", "light"), ("sweet and pink", "light"),
+        ("a wet, low grey", "heavy"), ("too big to look at", "heavy"), ("paused", None)]),
+    ("I kept something ___ in my pocket.", [
+        ("sweet", "light"), ("small", "heavy"),
+        ("bright", "light"), ("heavy", "heavy"), ("that wasn't mine", None)]),
+    ("The afternoon felt ___.", [
+        ("like a biscuit tin", "light"), ("like a held breath", "heavy"),
+        ("warm", "light"), ("a little far away", "heavy"), ("rewound", None)]),
+    ("When you smile, it is ___.", [
+        ("sunshine", "light"), ("a door left open", "light"),
+        ("work", "heavy"), ("something small I'm keeping", "heavy"), ("late", None)]),
+    ("I would like to be ___.", [
+        ("brave", "light"), ("sweet to be around", "light"),
+        ("lighter", "heavy"), ("less trouble", "heavy"), ("saved", None)]),
+    ("Please remember ___.", [
+        ("the good part", "light"), ("the strawberries", "light"),
+        ("the rain", "heavy"), ("the keys", "heavy"), ("just before", None)]),
+]
+
+label sayori_poem_game(day):
+    $ pg_lines = []
+    $ sw = []
+    $ sp_light = 0
+    $ sp_heavy = 0
+    $ pg_glitch = 0
+    $ pg_i = 0
+    scene bg notebook
+    with dissolve_scene_full
+    "I stare at the page. Sayori's pen is already moving beside me, quick and sure, and I'm not sure what I'm supposed to be afraid of."
+    while pg_i < len(sayori_rounds):
+        $ pg_stem = sayori_rounds[pg_i][0]
+        $ pg_opts = list(sayori_rounds[pg_i][1])
+        $ renpy.random.shuffle(pg_opts)
+        call screen afr_wordpick(pg_i + 1, len(sayori_rounds), pg_stem, pg_opts, pg_lines)
+        $ pg_pick = pg_opts[_return]
+        $ pg_lines.append(pg_stem.replace("___", pg_pick[0]))
+        $ sw.append(pg_pick[0])
+        python:
+            if pg_pick[1] == "light":
+                sp_light += 1
+            elif pg_pick[1] == "heavy":
+                sp_heavy += 1
+            else:
+                pg_glitch += 1
+        $ pg_i += 1
+    $ noticed += pg_glitch
+    $ attend("sayori", 1)
+    $ Poem("", text="\n".join(pg_lines), title="For Sayori, Day %d" % day, color="#000000").show()
+    scene bg club_day
+    with dissolve_scene_full
+    return
+
+# Her reply, composed from the words you picked.
+label sayori_reply_poem:
+    $ sr_text = ("You said " + sw[0] + ".\nI wrote it down so it would stay.\n\n"
+        + "You kept something " + sw[1] + " for later.\nI kept you, mostly.\n\n"
+        + "The afternoon felt " + sw[2] + ".\nI wasn't there for the first half of it.\nI was already writing this.\n\n"
+        + "When you smile, it is " + sw[3] + ".\nI'm not asking it to stay.\nI'm asking it to come back.\n\n"
+        + "You would like to be " + sw[4] + ".\nSo would I. We can be it together.\n\n"
+        + "Please remember " + sw[5] + ".\nI wrote that one last, so it would be true.")
+    $ Poem("sayori", text=sr_text, title="Reply").show()
+    return

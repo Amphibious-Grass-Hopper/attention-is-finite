@@ -13,7 +13,7 @@ Ren'Py 8 on the DDLC Mod Template 2.0, Python 3 edition. DDLC's own files (`audi
 - `game/script.rpy`: entry point and the order of days, perspective scenes, acts.
 - `game/story/attention.rpy`: hidden attention tracking, free-time hub, poem display.
 - `game/story/act1_*.rpy`, `day1_visits.rpy`, `act1_scenes.rpy`: shared Act 1.
-- `game/story/sayori_ch1..3.rpy`: Sayori route chapters (more to come).
+- `game/story/sayori_ch1..6.rpy`: Sayori route chapters (more to come).
 - `game/story/route_*.rpy`: older short Acts 2 and 3 and the endings for each girl.
 - `game/story/minigame_poem.rpy`: poem draft minigame. `perspective.rpy`: perspective scenes.
 - `game/story/menu_art.rpy`: custom main menu and choice-button position. Delete it to get the template menu.

@@ -23,6 +23,9 @@ label start:
     $ neglect = {"sayori": 0, "natsuki": 0, "yuri": 0, "monika": 0}
     $ aware = 0
     $ sayori_done = []
+    $ ch4_natsuki_taste = False
+    $ ch5_swings = ""
+    $ ch6_skipped_group = False
     $ invited_natsuki = False
     $ walked_home = True
     $ visited = []
