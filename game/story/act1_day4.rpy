@@ -29,7 +29,7 @@ label act1_day4:
     s "Posters need two people too. One to draw and one to say it's good."
     show sayori 1a zorder 2 at t32
     show yuri 2a zorder 2 at f33
-    y "I would not presume to insist. However, the ladder is rather unsafe."
+    y "I don't want to push, but... that ladder looks really wobbly."
     show yuri 1a zorder 2 at t33
     "All three are looking at me. Sayori's fingers are tangled in her sleeve, Natsuki is pretending to examine her nails, and Yuri's eyes are fixed on the middle distance. Nobody blinks. I count four seconds, then six."
     show sayori 1a zorder 2 at f32
@@ -104,7 +104,7 @@ label d4_yuri:
     show yuri 1a zorder 2 at t11
     with wipeleft_scene
     "She presses her hands together, and I think I see her breath catch."
-    y "Thank you. Hold here, and don't let go until I say."
+    y "Thanks. Hold it right here, and don't let go until I say, okay?"
     "I hold the foot of the ladder. She hangs paper lanterns along the window, over the cold line."
     scene cg_yuri_ladder
     with dissolve_cg
@@ -113,7 +113,7 @@ label d4_yuri:
     "She doesn't point at the door, or the window."
     y 2v "That one."
     "She is looking straight out of the room."
-    y 1s "You may let go now. Unless you prefer not to."
+    y 1s "You can let go now. Unless... you don't want to."
     scene bg club_day
     with dissolve_cg
     return "yuri"

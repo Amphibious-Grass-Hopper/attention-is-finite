@@ -18,14 +18,11 @@ label flicker:
     return
 
 # Show a poem on paper, then carry on
+# Show a poem on paper using the template's own Poem.show(), which handles the
+# paper sound, the dismiss prompt and the music. The poem stays up until you click.
 label afr_poem(who, title, text):
-    window hide
-    show screen poem(Poem(who, text=text, title=title))
-    with Dissolve(1.0)
-    $ renpy.pause()
-    hide screen poem
-    with Dissolve(0.5)
-    window auto
+    $ afr_p = Poem(who, text=text, title=title)
+    $ afr_p.show()
     return
 
 # One line in the glitched text style
@@ -47,6 +44,7 @@ init python:
 default girls = ["sayori", "natsuki", "yuri", "monika"]
 default neglect = {"sayori": 0, "natsuki": 0, "yuri": 0, "monika": 0}
 default visited = []
+default walked_home = True
 default hub_left = 0
 default hub_pick = ""
 default hub_idx = 0

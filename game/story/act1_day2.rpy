@@ -1,8 +1,13 @@
 # Act 1, Day 2 - poems that don't match (revised)
 
 label act1_day2:
-    scene bg residential_day
+    scene bg bedroom
     with dissolve_scene_full
+    "I wake to light across the floor and the sound of someone, somewhere, setting a plate down."
+    "My shoes are still on. I don't remember lying down, and I don't remember not lying down."
+    "The window shows Sayori's curtains drawn. I don't know what I expected."
+    scene bg residential_day
+    with wipeleft_scene
     play music t2
 
     "Sayori is waiting at the corner. That alone is strange, because I'm usually the one who waits."
@@ -32,8 +37,12 @@ label act1_day2:
     "Monika stands by the whiteboard, tapping the cap of her marker against her palm."
     show monika 1b zorder 2 at t11
     "She waits until the rustling stops. Her smile is bright and patient."
-    m "Poems out, everyone. Share with whoever you like."
-    m 2b "Though it'd be nice if nobody got left until last."
+    "Monika claps her hands together once, softly, and the whole room turns toward her without being asked. It's the way she does everything, easily, as if she's been doing it all her life."
+    m 2b "Okay, poems out, everyone! I've been looking forward to this all week."
+    m 1a "Share with whoever you like... though I'll admit I'm curious who'll get you first."
+    "She says it lightly, and then her smile slips for half a second, like she's heard herself say it."
+    m 2b "I mean, it'd be nice if nobody got left until last."
+    "I can't tell if that was a joke. I'm not sure she can either."
     "She says it to the room. Her eyes find me, and then go politely elsewhere."
     hide monika
 
@@ -176,13 +185,13 @@ label d2_yuri:
     "I hesitate behind her chair. She hasn't noticed me, and I realise I don't know how to approach someone that carefully still."
     "I clear my throat as quietly as I can. She starts anyway, and a tuft of long hair slips over her shoulder."
     show yuri 1a zorder 2 at t11
-    y "Oh. I didn't hear you. I'm sorry. I hoped you might come to me. Not that I was watching for you."
+    y "Oh! I didn't hear you come over. Sorry... I was kind of hoping you would. Not that I was watching for you or anything."
     "Her fingers fidget at the edge of her sleeve, and I get the sense she's rehearsed this."
     "She takes my poem by the edges, carefully, and reads it with her head tilted."
     y 3a "You end before the thing happens. The bus never arrives. I like that you let it stay missing."
     mc "I ran out of ideas."
     y 1s "Sometimes that's where the honest part begins."
-    y 2a "Mine is... rather personal. Please don't look at me while you read."
+    y 2a "Mine is... kind of personal. Um, could you not look at me while you read it?"
     "I look at the page. I can feel her not looking at me."
     call afr_poem("yuri", "Seam", "There is a seam in the afternoon.\nI ran my thumb along it\nand it did not give.\n\nOn my side: tea, dust, my own breathing.\nOn yours:\nI cannot say.\n\nYou, who are not quite in the chair.\nYou, holding him still so he can read this.\n\nDo you take sugar?")
     show yuri 2v zorder 2 at t11
@@ -200,13 +209,13 @@ label d2_yuri:
             $ ignored += 1
             mc "The tea details are good."
             "She blinks, as if something has been pulled shut."
-            y 4a "Oh. Yes. Thank you."
+            y 4a "Oh. Y-yes. Thank you."
         "Compliment the writing.":
             $ attend("yuri", 2)
             mc "It's the best thing I've read here."
             "Her eyes go round. A flush climbs from her collar to her hairline."
-            y 3f "You shouldn't say that where the others can hear."
-            y 1s "...Would you say it again, quietly?"
+            y 3f "Maybe don't say that where the others can hear..."
+            y 1s "...Could you say it again? Quieter, this time?"
         "Change the subject.":
             mc "How's that last page going?"
             "She's almost relieved, and almost disappointed."
