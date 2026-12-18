@@ -1,0 +1,25 @@
+# Handoff
+
+## Where things stand (Dec 2026)
+- Shared Act 1 (Day 0 to Day 4) is written in the new style, with free-time hubs, a poem
+  draft minigame (Days 1 and 3) and four perspective scenes (Monika, Sayori, Natsuki, Yuri).
+- Sayori route chapters 1 to 3 are written (`sayori_ch1..3.rpy`). `route_sayori.rpy` still holds
+  an older, short bridge (`sayori_legacy_act2`) and the Act 3 and endings.
+- The other three routes (`route_natsuki/yuri/monika.rpy`) are short old drafts and need the same treatment.
+- Act 1 is about 8,000 words on one path. Target per route is 5 to 6 hours (about 75,000 to
+  90,000 words), later 10 to 12 hours.
+
+## Next steps
+1. Write Sayori chapters 4 to 12 per `docs/sayori_outline.md`, replacing `sayori_legacy_act2` and the old Act 3.
+2. Then Natsuki, Yuri and Monika, one route at a time.
+3. Add shared Act 1 Days 5 to 8 (festival prep, rainy day, first real jealousy).
+4. Rework the old route files into the same voice and chapter format.
+
+## Testing
+- Lint: copy `game/` into a Ren'Py project with the template's stand-in assets, run `renpy <project> lint`.
+- The only expected lint note is `sfx/s_kill_glitch1.ogg is not loadable` (it lives in DDLC's `.rpa`).
+- Nothing here has been checked against the real template by Claude. The user plays it on Windows.
+- Menu pictures and minigame screens have not been viewed on screen by Claude.
+
+## Distribution
+The user builds a ZIP with Build Distributions, then the Mac friend extracts it over his own DDLC.
