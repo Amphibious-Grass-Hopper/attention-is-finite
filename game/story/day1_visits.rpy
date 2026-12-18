@@ -77,11 +77,11 @@ label d1_yuri:
     show yuri 1a zorder 2 at t11
     "When I glance up, she flinches, then smiles apologetically, as if she'd been caught at something."
     y "Oh. I... I made a little too much tea."
-    y 2a "That is, I made exactly enough. If you'd like some. You needn't."
+    y 2a "I mean, I made exactly enough. If you want some. You don't have to."
     "She pours without looking at the cup. The tea stops precisely below the rim."
     "Her eyes flick to me, then to the window, then back to the cup. I'm not sure what to say, so I wait."
-    y 1u "May I tell you something slightly strange?"
-    y 1a "Some rooms have a thin place in them. Where it feels as though the silence is... listening."
+    y 1u "Can I tell you something kind of weird?"
+    y 1a "Some rooms have this thin spot in them. Where it feels like the quiet is... listening."
     y 2v "I never noticed one here until today."
     "She says it so quietly that I lean in without meaning to. I can't tell whether she's frightened or fascinated. Probably both."
 
@@ -92,11 +92,11 @@ label d1_yuri:
             $ noticed += 1
             y 3f "You have?"
             "Her whole face opens for a second, then she pulls it back behind her hair."
-            y 1s "Then please don't describe it yet. I'd like to find the words together."
+            y 1s "Then don't describe it yet, okay? I want to find the words together."
         "Ask why she's telling you.":
             mc "Why are you telling me?"
             $ attend("yuri", 1)
-            y 2v "Because... you were looking, when I noticed it."
+            y 2v "Because... you were looking at it when I noticed."
             "She says it as if it's a confession."
         "Stay quiet and listen.":
             $ attend("yuri", 2)
@@ -109,13 +109,13 @@ label d1_yuri:
             y 4a "Yes. The tea. Of course."
 
     "She lingers. It takes her a while to find a way to say whatever comes next."
-    y 1a "Do you read much at home? You needn't pretend."
+    y 1a "Do you read much at home? Be honest, I won't mind."
     mc "Less than I'd like."
-    y 3a "That is a very honest answer. I have a book for people who say that."
+    y 3a "That's a really honest answer. I have a book for people who say that."
     "She takes a paperback from her bag. It has a black cover and a cracked spine, and she holds it carefully, like something that might bruise."
     y 2a "It's about a house with one more window inside than outside."
     "A window. I look across at Sayori, who is trying to balance a pencil on her nose, and then back."
-    y 1u "You may borrow it when I've finished. I've been on the last page for a while."
+    y 1u "You can borrow it when I'm done. I've been stuck on the last page for a while."
     "She laughs, short and embarrassed, and covers her mouth. I think she doesn't notice that she's smiling at me."
 
     return

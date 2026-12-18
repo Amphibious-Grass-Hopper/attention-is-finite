@@ -22,14 +22,19 @@ label act1_day3:
     "A light touch lands on my sleeve. Yuri has crossed the room without a sound, and she's looking at me as though she's still deciding whether to speak."
     show yuri 1a zorder 2 at t11
     "She tucks her hair behind her ear, then lets it fall again, and she keeps her voice low."
-    y "Would you stand here a moment? Please."
+    y "Can you stand here for a second? Just... here."
     y 2a "Do you feel it? It's warmer on one side."
     "I don't, at first. Then I do: a thin line of cold in the air, no wider than a page."
     y 2v "It was a thin place on Tuesday. Today I think it's a cut."
     mc "Cut by what?"
     "She looks at me for a long moment, and I can't tell whether she's afraid I'll laugh or afraid I won't."
-    y 1u "I don't know. But it seems as though it was made from the outside."
-    y 1s "Please don't tell the others. They would only stand in it."
+    y 1u "I don't know. But it feels like it was made from the outside."
+    y 1s "Please don't tell the others. They'd just stand in it."
+
+    scene bg club_day
+    with wipeleft_scene
+    "Before the meeting ends Monika hands out paper again. The little ritual is already starting to feel like part of the furniture."
+    call afr_poem_game(3)
 
     call d3_walk
 
@@ -62,7 +67,7 @@ label d3_yuri:
     "The tap runs steadily. Yuri is rinsing cups with slow, almost reverent care, and she doesn't look up as I come to stand beside her."
     "I should say something. The silence is not unfriendly, but it's heavy, and I can't tell whether she wants it."
     show yuri 1a zorder 2 at t11
-    y "You needn't. I like the warm water."
+    y "Oh, you don't have to. I like the warm water."
     "I pick up a cloth anyway. Her eyes flick to my hands, then away, and the corners of her mouth lift a little."
     "She hands me the cups one at a time, and waits for each to come back before passing the next."
     y 3a "Five cups. Mine, yours, and three."

@@ -5,6 +5,7 @@ default control = 0     # how far the player lets her take over
 default aware = 0       # how far she is allowed to know
 
 label act2_open:
+    $ persistent.afr_act2 = True
     scene black
     with dissolve_scene_full
     "Act 2: Tightening"

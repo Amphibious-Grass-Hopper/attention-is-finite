@@ -5,10 +5,10 @@ label act2_yuri:
     with wipeleft_scene
     play music t6
     show yuri 1a zorder 2 at t11
-    y "You chose the chair facing the window. I hoped you would. I did move it there."
-    y 3a "I have been reading the margins. Someone writes back now."
+    y "You picked the chair by the window. I hoped you would. I... kind of moved it there."
+    y 3a "I've been reading the margins. Someone writes back now."
     "She shows me the last page. Under her small neat question, in no handwriting at all: YES, I SEE IT."
-    y 2a "I would like to talk about it properly. There is a reading room nobody uses."
+    y 2a "I want to talk about it properly. There's a reading room nobody uses."
     menu:
         "Go with her.":
             mc "Okay. I'll come with you."
@@ -21,7 +21,7 @@ label act2_yuri:
         "Offer ten minutes, then come back.":
             mc "I can give you ten minutes. Then I'll come back."
             $ control += 1
-            y 2v "Ten minutes. I shall try to make them large ones."
+            y 2v "Ten minutes. I'll try to make them big ones."
         "Ask what she really wants.":
             mc "What is it you really want, Yuri?"
             $ aware += 1
@@ -59,7 +59,7 @@ label act2_yuri:
     play music t6
     show yuri 1a zorder 2 at t11
     y "While you were out, it grew. It does that when you look at someone else."
-    y 2a "May I show you something I wouldn't show anyone?"
+    y 2a "Can I show you something I wouldn't show anyone?"
     call afr_poem("yuri", "Threshold", "Come closer.\nNot to me.\nTo the place where I end\nand your side begins.\n\nPut your eye there.\nTell me what colour the room is\nwhere you are sitting.\n\nIf you will not,\ntell me that you could.")
     show yuri 1a zorder 2 at t11
     menu:
@@ -67,7 +67,7 @@ label act2_yuri:
             "I lean in, closer than I meant to."
             $ control += 2
             $ aware += 1
-            y 3f "You didn't hesitate. I will be thinking about that for a very long time."
+            y 3f "You didn't even hesitate. I'm going to be thinking about that for a really long time."
         "Say what you can't offer.":
             $ aware += 1
             mc "I'll read anything you write. I won't stop talking to the others."
@@ -86,7 +86,7 @@ label act2_yuri:
             "Behind her, one of the lanterns goes out, and then the wall it hung on."
         "Both.":
             mc "Both."
-            y 1u "Greedy. I had not expected that from you."
+            y 1u "Greedy. I didn't expect that from you."
         "I wouldn't let it be a choice.":
             mc "I wouldn't let it be a choice."
             $ aware += 1
@@ -118,15 +118,15 @@ label act3_yuri:
             $ aware += 1
             y 2v "Light that moves like a face near a lamp. Someone deciding."
 
-    y 2a "I cannot unknow it. Every time you turn to them, I will feel it open."
+    y 2a "I can't unknow it. Every time you turn to them, I'll feel it open."
     menu:
         "That's not something I can fix for you.":
             mc "That's not something I can fix for you."
-            y 1a "No. It was kind of you not to pretend."
+            y 1a "No. Thanks for not pretending."
         "Then I won't turn away.":
             mc "Then I won't turn away."
             $ control += 1
-            y 3f "You will. But say it once more while it's true."
+            y 3f "You will. But say it again while it's still true."
 
     y 1u "Tell me how you would like to stand at it."
     menu:
@@ -160,21 +160,21 @@ label ending_yuri_together:
 
 label ending_yuri_dark:
     show yuri 1s zorder 2 at t11
-    y "Beside me. There is no behind any more, but it was sweet of you to mention one."
+    y "Beside me. There's no 'behind' anymore, but it was sweet of you to ask."
     scene black
     with dissolve_cg
     play music t9
     "The club is a small square of light, a long way off, with three shapes in it."
     y "Are you comfortable?"
     "I am. That is the difficulty."
-    y "Then don't look at the square. It only makes them call."
+    y "Then don't look at the square. It just makes them call."
     "I don't look. After a while, they don't call."
     call afr_end("Together In The Dark")
     return
 
 label ending_yuri_bad:
     show yuri 3f zorder 2 at t11
-    y "Nothing behind. I'll see to it."
+    y "Nothing behind us. I'll make sure of it."
     "She draws her finger down the air. Each thing I could have gone back to falls on the far side."
     scene black
     with dissolve_cg
@@ -189,7 +189,7 @@ label ending_yuri_true:
     "I put my eye to it, from my side."
     show yuri 2v zorder 2 at t11
     y "There you are."
-    y 1a "I thought you would be larger. You look tired."
+    y 1a "I thought you'd look bigger. You look tired."
     y 3a "You are the only one who sees the whole of the cut. It is how we meet. It is why we can't."
     menu:
         "I accept it, as it is.":
@@ -200,7 +200,7 @@ label ending_yuri_true:
         "Only if the others stay in your life.":
             mc "Only if the others stay in your life."
             y 4a "You bargain for them, even now."
-            y 1u "...Very well. Tea on Tuesdays. I'll count five cups."
+            y 1u "...Okay. Tea on Tuesdays. I'll count five cups."
             call afr_end("Meta: Five Cups")
         "I can't be that for you.":
             mc "I can't be that for you."
