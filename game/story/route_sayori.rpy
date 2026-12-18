@@ -1,99 +1,14 @@
 # Sayori - "The Smile That Won't Stay"
-# Chapters 1-3 are in sayori_ch1/2/3.rpy. The rest of Act 2 below is the older draft,
-# kept as a bridge until chapters 4-6 replace it.
+# Chapters 1-6 (Act 2) are in sayori_ch1 to sayori_ch6.rpy. Act 3 and the endings below
+# are the older draft, to be replaced by chapters 7-12.
 
 label act2_sayori:
     call sayori_ch1
     call sayori_ch2
     call sayori_ch3
-    call sayori_legacy_act2
-    return
-
-label sayori_legacy_act2:
-    scene bg club_day
-    with dissolve_scene_full
-    play music t2
-    show sayori 1a zorder 2 at t11
-    "A few days on, the festival is close enough to smell: paint, tape, warm cardboard."
-    "A little later she sits very still, watching me watch the others."
-    s 1g "[player]? Why do you spend so much time with everyone else?"
-    menu:
-        "You're the one that matters most.":
-            mc "You're the one that matters most."
-            $ control += 1
-            $ attend("sayori", 2)
-            s 4r "Say it again. No, don't. I want to keep the first one clean."
-        "Everyone in the club matters.":
-            mc "Everyone in the club matters."
-            s 1k "Equally."
-            s 1a "That's a good answer. Monika would like that answer."
-        "I have to, someone has to eat the cupcakes.":
-            mc "I have to. Someone has to eat the cupcakes."
-            s 4p "Such a hero!"
-            "She laughs until she notices I've stopped, and keeps going a little past that."
-        "Are you jealous?":
-            mc "Are you jealous?"
-            $ aware += 1
-            s 1g "Is that what it is?"
-            s 1h "I thought jealous was about people. This feels like it's about minutes."
-
-    s 1x "Remember what you told me at the swings? That you'd always push if I asked."
-    "We have had no such conversation. Not this week. Not that I know of."
-    call flicker
-    menu:
-        "Play along.":
-            $ control += 1
-            mc "Of course I remember."
-            s 4a "I knew it stuck!"
-            "Now that I've said it, I can almost see the swings."
-        "Gently correct her.":
-            mc "I don't think we had that conversation."
-            s 1k "No. You wouldn't have. You closed it before the end."
-            s 1a "Closed your eyes, I mean."
-        "Ask how she knows that.":
-            $ aware += 1
-            $ noticed += 1
-            mc "Sayori, how do you know that?"
-            s 1g "I remember you saying it. I remember your name going green while you thought about it."
-            s 1d "That's a weird thing to remember, isn't it?"
-        "Say nothing.":
-            $ ignored += 1
-            "I let it sit. She takes the silence and files it under yes."
-
-    call side_visit
-
-    scene bg club_day
-    with wipeleft_scene
-    play music t2
-    show sayori 1a zorder 2 at t11
-    s "I had an idea while you were gone. You were gone a really long time."
-    "It was two minutes."
-    s 4a "Let's skip the group reading. Just us, in the corner, with the snacks."
-    menu:
-        "Agree.":
-            mc "Okay. Just us."
-            $ control += 2
-            s 4r "Yes! I'll tell them. I'll tell them so they stay told."
-        "Keep the group together.":
-            mc "We promised to read together."
-            s 1g "Okay. Together."
-            "She holds my sleeve under the table for the whole reading, where nobody can see."
-        "Offer half and half.":
-            $ control += 1
-            mc "Half with them, half with you."
-            s 1b "Which half is mine? Can I have the second one? The end of things is better."
-        "Let her decide.":
-            mc "You decide. I trust you."
-            $ control += 2
-            s 1l "Me? You shouldn't let me. I'm really good at deciding."
-    s 1a "Here. I wrote it while I was waiting."
-    call afr_poem("sayori", "Saving", "I saved you a seat.\nI saved you the last biscuit.\nI saved you the good part of the afternoon.\n\nI saved, and saved, and saved,\n\nand if you have to go\nI can put you back\nto just before.")
-    show sayori 1a zorder 2 at t11
-    mc "Put me back where?"
-    s 4a "Just before what? You're doing the face again."
-    scene bg residential_day
-    with wipeleft_scene
-    "On the way home she asks what I'm doing tonight, then answers for me, correctly."
+    call sayori_ch4
+    call sayori_ch5
+    call sayori_ch6
     return
 
 label act3_sayori:
