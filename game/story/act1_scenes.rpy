@@ -123,7 +123,7 @@ label d2_argument:
     n "I'm just saying. A poem should end. Yours just stops and stares at people."
     show natsuki 1c zorder 2 at t21
     show yuri 2a zorder 2 at f22
-    y "Some things are not finished. To pretend they are would be dishonest."
+    y "Some things aren't finished, though. It feels wrong to pretend they are."
     show yuri 1a zorder 2 at t22
     show natsuki 4w zorder 2 at f21
     n "Ask him! He read both. Which is better, an ending or no ending?"
@@ -137,7 +137,7 @@ label d2_argument:
             n "See? Some things have edges."
             show natsuki 1a zorder 2 at t21
             show yuri 4a zorder 2 at f22
-            y "Of course. Edges are very safe."
+            y "Right. Edges are safe, I suppose."
             show yuri 4a zorder 2 at t22
         "Leaving it open is better.":
             $ attend("yuri", 1)
@@ -188,7 +188,7 @@ label d3_word_game:
     n "I want people to stop moving my things."
     show natsuki 1c zorder 2 at t43
     show yuri 3a zorder 2 at f44
-    y "I would like... one conversation that is allowed to finish."
+    y "I just want... one conversation that gets to finish."
     show yuri 1a zorder 2 at t44
     show monika 1a zorder 2 at f41
     m "I want everybody to have a nice time. An equally nice time."
@@ -214,7 +214,7 @@ label d3_word_game:
             mc "I'd like to hear how Yuri's book ends."
             $ attend("yuri", 2)
             show yuri 3f zorder 2 at f44
-            y "Then I shall have to read it to you. Somewhere quiet."
+            y "Then I'll have to read it to you. Somewhere quiet, maybe."
             show yuri 1a zorder 2 at t44
         "To know what Monika really thinks.":
             mc "I'd like to know what Monika really thinks."
@@ -279,7 +279,7 @@ label d3_walk:
                 "She takes the next turning without saying goodbye."
     elif fav == "yuri":
         show yuri 1a zorder 2 at t11
-        y "Would it be an imposition if I walked with you? I have rehearsed asking."
+        y "Could I walk with you? I... practiced asking that."
         scene bg residential_day
         show yuri 1a zorder 2 at t11
         with wipeleft_scene
@@ -287,7 +287,7 @@ label d3_walk:
         y 2a "When I was small I believed a story stopped when I shut the book. That they waited for me."
         mc "That's a nice thought."
         y 2v "Is it? Imagine being the one who waits. In the dark between pages, unsure whether you'll be opened."
-        y 1u "Forgive me. I don't know why I put it that way."
+        y 1u "Sorry. I don't know why I said it like that."
         menu:
             "I'd open it again.":
                 mc "I'd open it again."
@@ -296,7 +296,7 @@ label d3_walk:
             "Characters can't wait.":
                 mc "Characters can't wait."
                 $ ignored += 1
-                y 4a "No. Naturally not."
+                y 4a "No. Of course not."
                 "She holds her bag closer and speaks of nothing much until her street."
     else:
         show monika 1a zorder 2 at t11
@@ -368,7 +368,7 @@ label d4_festival_talk:
     show yuri 2a zorder 2 at f31
     show sayori 1g zorder 2 at t32
     show natsuki 1c zorder 2 at t33
-    y "I remember them also. Red ones. Someone held the ladder."
+    y "I remember them too. The red ones. Someone was holding the ladder."
     show yuri 1a zorder 2 at t31
     show natsuki 1g zorder 2 at f33
     n "...There was lemon icing. I threw a whole batch out."
@@ -449,13 +449,13 @@ label d4_goodbyes:
     n 1g "...And don't forget which ones were mine. Somebody might tell you different."
     hide natsuki
     show yuri 1a zorder 2 at t11
-    y "Here. The book. I've finished with it, for the moment."
+    y "Here, the book. I'm done with it for now."
     scene cg_bookmark
     with dissolve_cg
     "The bookmark is at the very back. On it she has drawn a small window, shaded from the far side."
-    y 2a "If you find writing in the margins that isn't mine, please don't answer it."
+    y 2a "If you find writing in the margins that isn't mine, please don't write back."
     mc "Is that likely?"
-    y 1u "I have been answering it for some days."
+    y 1u "I've been writing back for days now."
     scene bg club_day
     with dissolve_cg
     return

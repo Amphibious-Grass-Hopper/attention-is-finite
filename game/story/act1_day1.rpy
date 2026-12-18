@@ -67,6 +67,15 @@ label act1_day1:
     "I can feel the afternoon in front of me like a short, bright bridge. I only have time to cross part of it, and I'm not sure whose side I want to end up on."
     call club_hub(1, 3, "Who do I want to spend my free time with?")
 
+    scene bg club_day
+    with wipeleft_scene
+    show monika 1a zorder 2 at t11
+    m 2b "Before we pack up, everyone writes a short poem for tomorrow. Anything you like."
+    m 1a "Don't overthink it. Just pick the words that feel right."
+    "I take the paper she hands me. I'm not sure what kind of poem I'd write, or who I'd be writing it for."
+    hide monika
+    call afr_poem_game(1)
+
     call d1_cleanup
 
     scene bg club_day
@@ -80,6 +89,7 @@ label act1_day1:
     s "Walk home with me?"
     "She asks it lightly, but her eyes stay on me a little too long."
 
+    $ walked_home = True
     menu:
         "Of course.":
             mc "Of course."
@@ -93,20 +103,34 @@ label act1_day1:
             s 1a "I mean, sure. The more the merrier."
             "She doesn't ask them. Neither do I."
         "I can't today.":
-            mc "I can't today."
+            mc "Sorry, I can't today."
+            $ walked_home = False
+            $ neglect["sayori"] += 1
             s 1k "That's okay."
             "She smiles. It stays there a moment too long."
             s 1d "That's okay."
             call flicker
             s 1a "Tomorrow, then?"
+            mc "Tomorrow."
+            "She nods and slips out first. I wait a minute so it doesn't look like I'm following her, then pick up my bag."
         "Only if you can keep up.":
             mc "Only if you can keep up."
             $ attend("sayori", 1)
             s 4p "Careful. I'm very fast when there are snacks involved."
 
+    if walked_home:
+        call d1_walk_together
+    else:
+        call d1_walk_alone
+    call d1_home
+    return
+
+label d1_walk_together:
     scene bg residential_day
     with wipeleft_scene
     show sayori 1a zorder 2 at t11
+    "We take the long way, past the shuttered florist and the bus stop with the broken bench."
+    "Sayori hums half a tune and loses it, then finds it again, then loses it. I don't say anything. It's nice not to say anything."
     "At the corner she stops, the way she always does."
     scene cg_sayori_corner
     with dissolve_cg
@@ -118,8 +142,61 @@ label act1_day1:
     s 1a "See you yesterday."
     scene bg residential_day
     with dissolve_cg
-    "She's halfway down the street before I hear it."
+    "She's halfway down the street before the words reach me."
+    scene bg house
+    with wipeleft_scene
+    "Her house is next to mine, close enough that our gutters nearly touch. I watch her cross the little front garden."
+    show sayori 1a zorder 2 at t11
+    "She fishes for her key, drops it, picks it up, and drops it again. I almost go over to help."
+    s 4r "I'm okay! Go in, go in. Your dinner's getting cold."
+    mc "You can't know that."
+    s 1b "I always know that."
+    hide sayori
+    "The door closes behind her. A light comes on upstairs a few seconds later."
+    return
 
+label d1_walk_alone:
+    scene bg residential_day
+    with wipeleft_scene
+    "The street is quiet without her. I realise I've been listening for the sound of her humming, even though she isn't here."
+    "I try to remember why I said no. I had a reason, I think. It was probably small."
+    "The corner comes up. I walk past it quickly, like it's something I shouldn't stare at."
+    scene bg house
+    with wipeleft_scene
+    "Her house is next to mine. I'm halfway across the front garden when I notice the porch light is already on."
+    show sayori 1a zorder 2 at t11
+    "Sayori is standing at her gate. Not at the door. At the gate, one hand on the latch, as if she'd been there a while."
+    mc "How did you get here before me?"
+    s 1l "I walked."
+    mc "I left after you."
+    s 1x "Yes. I know."
+    "She says it like it's the most ordinary thing in the world. I look back down the street. There's nobody on it."
+    s 1a "See you yesterday."
+    hide sayori
+    "She goes inside before I can ask what she means. The latch clicks, and then clicks again, a second after the first."
+    return
+
+label d1_home:
     stop music fadeout 3.0
-    scene black with dissolve_cg
+    scene bg kitchen
+    with wipeleft_scene
+    "The house is dim when I get in. There's a note on the fridge, held up by a magnet shaped like a lemon."
+    "Working late, plate in the oven. Be good. There's no name on it, only a heart."
+    "I think that's Mum's handwriting. I look at it for longer than I mean to."
+    "Dinner is lukewarm and a bit dry, but it's something to do with my hands. The clock on the stove says 7:12."
+    "I wash the plate and set it on the rack. When I look up, the clock still says 7:12."
+    "I wait. A minute passes, I'm fairly sure, and then the numbers change to 7:13, like nothing happened."
+    scene bg bedroom
+    with wipeleft_scene
+    "My room is the way I left it. Bed made, bag dumped by the desk, curtains open."
+    "From the window I can see straight into Sayori's room, across the gap between our houses. Her lamp is on."
+    "She's sitting at her desk with her back to me, writing. Or maybe not writing. Her hand isn't moving."
+    "I tell myself I shouldn't be watching. I keep watching anyway."
+    "She stops, and after a moment she turns her head. Not toward the window, just toward the room, like someone listening for a noise."
+    "Then her lamp goes out. Mine stays on. I'm not sure why that feels like a decision."
+    "I lie down with my shoes still on, thinking about the poem I'll have to bring tomorrow."
+    "My eyes close before I get as far as the first line."
+    scene black
+    with dissolve_cg
+    $ renpy.pause(1.0)
     return

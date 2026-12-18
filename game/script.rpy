@@ -25,9 +25,13 @@ label start:
 
     call act1_day0
     call act1_day1
+    call persp_monika_day1
     call act1_day2
+    call persp_sayori_day2
     call act1_day3
+    call persp_natsuki_day3
     call act1_day4
+    call persp_yuri_day4
     call act2_open
     call expression "act2_" + route
     if ignored >= 8:
