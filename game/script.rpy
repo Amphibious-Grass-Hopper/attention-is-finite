@@ -29,6 +29,12 @@ label start:
     $ invited_natsuki = False
     $ walked_home = True
     $ visited = []
+    $ switches = []
+    $ left_girls = []
+    $ left_state = {}
+    $ switch_pending = None
+    $ legacy_played = []
+    $ act2_ch = 1
 
     call act1_day0
     call act1_day1
@@ -40,9 +46,11 @@ label start:
     call act1_day4
     call persp_yuri_day4
     call act2_open
-    call expression "act2_" + route
+    call act2_driver
     if ignored >= 8:
         call collapse_ending
+    elif mixed_ending_ready():
+        call ending_mixed
     else:
         call expression "act3_" + route
     return
