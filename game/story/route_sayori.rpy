@@ -2,15 +2,6 @@
 # Chapters 1-6 (Act 2) are in sayori_ch1 to sayori_ch6.rpy. Act 3 and the endings below
 # are the older draft, to be replaced by chapters 7-12.
 
-label act2_sayori:
-    call sayori_ch1
-    call sayori_ch2
-    call sayori_ch3
-    call sayori_ch4
-    call sayori_ch5
-    call sayori_ch6
-    return
-
 label act3_sayori:
     scene black
     with dissolve_scene_full

@@ -152,6 +152,18 @@ label sayori_ch4:
     "She goes back to the whiteboard. As she turns, I hear her say something quietly to herself. It might be 'still just before.' It might be nothing at all."
     "Sayori's hand finds mine under the table. Her fingers are cold. She squeezes once, hard, and then lets go."
 
+    # A pull from Natsuki
+    show natsuki 1c zorder 2 at t21
+    "Natsuki has come over with the page she wrote with Yuri. She holds it against her chest at first, then puts it down in front of me, face up."
+    n 5s "Yuri answered mine properly. She read it like she meant it. Nobody does that."
+    "She says it to the paper. Then she looks at Sayori's poem, then at mine, then straight at me, and her chin lifts a fraction."
+    n 1g "I'm just saying. Some people actually listen. Some people don't just write what you were going to say."
+    "She walks away before anyone can answer. At the door she stops, with her hand on the frame, like she'll turn around, and then she doesn't."
+    hide natsuki
+    call switch_offer("natsuki")
+    if switch_pending:
+        return
+
     # Night
     scene bg bedroom
     with wipeleft_scene

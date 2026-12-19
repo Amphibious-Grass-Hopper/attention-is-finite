@@ -23,3 +23,12 @@
 
 ## Distribution
 The user builds a ZIP with Build Distributions, then the Mac friend extracts it over his own DDLC.
+
+## Working with a local model (when Claude's limit is used up)
+- Work on a separate branch: `git checkout -b local-draft` from `full-draft`. Never commit to `full-draft` directly.
+- Start every commit message with `[local]` so it is easy to find and review later.
+- Good jobs for a local model: lint errors, typos, sprite or label name fixes, mechanical edits,
+  tidying choice lines, small scene rewrites with the style guide pasted in.
+- Riskier jobs: drafting whole chapters. If you do, give it `docs/style.md`, the outline and the
+  previous chapter, and keep chapters short.
+- When Claude is back, ask it to review `git diff full-draft..local-draft` before merging.

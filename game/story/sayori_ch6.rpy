@@ -157,6 +157,17 @@ label sayori_ch6:
         "The group reading goes on around us, and for once everything stays where it is. I stay between two people at all times, and nobody counts."
         "Natsuki catches my eye over her notebook and gives me a sharp little nod. It could mean thanks. It could mean don't push your luck."
 
+    # A pull from Yuri
+    show yuri 1u zorder 2 at t11
+    "As the room empties, Yuri comes up beside me with her book held against her chest. She waits, as she always does, until there's a gap in the noise."
+    y 1u "I only wanted to say... the thing you said about the margins. I haven't stopped thinking about it."
+    y 2a "It's silly. I wrote a reply in the book, and I don't know whether to leave it there. Would you mind reading it? Only if you've time."
+    "She isn't asking for anything. That's what makes it so hard to refuse. She's already half-turned, to make it easy to say no."
+    hide yuri
+    call switch_offer("yuri")
+    if switch_pending:
+        return
+
     scene bg residential_day
     with wipeleft_scene
     "On the way home she asks what I'm doing tonight, then answers for me, correctly."
