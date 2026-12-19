@@ -34,7 +34,7 @@ init python:
 # ---------------------------------------------------------------
 label act2_driver:
     $ act2_ch = 1
-    while act2_ch <= 6:
+    while act2_ch <= 9:
         $ switch_pending = None
         call route_chapter(route, act2_ch)
         if switch_pending:
