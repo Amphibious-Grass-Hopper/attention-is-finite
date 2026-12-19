@@ -43,6 +43,12 @@ label start:
     $ y5_stayed_late = False
     $ y5_said_hello = False
     $ y6_agreed_to_share = False
+    $ y7_went_to_house = False
+    $ y7_reaction = ""
+    $ y8_listened = 0
+    $ y8_pushed = 0
+    $ y9_accepted_gift = False
+    $ y9_asked_about_drawer = False
     $ invited_natsuki = False
     $ walked_home = True
     $ visited = []
