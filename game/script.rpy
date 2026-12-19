@@ -32,6 +32,9 @@ label start:
     $ ch8_pushed = 0
     $ ch9_helped_tidy = False
     $ ch9_asked_others = False
+    $ ch10_stance = ""
+    $ ch10_stayed_late = False
+    $ ch11_watched_all = False
     $ invited_natsuki = False
     $ walked_home = True
     $ visited = []
