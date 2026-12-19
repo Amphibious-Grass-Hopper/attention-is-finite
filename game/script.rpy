@@ -39,6 +39,10 @@ label start:
     $ y2_took_book = False
     $ y3_wrote_back = False
     $ y3_note_choice = ""
+    $ y4_shared_poem = False
+    $ y5_stayed_late = False
+    $ y5_said_hello = False
+    $ y6_agreed_to_share = False
     $ invited_natsuki = False
     $ walked_home = True
     $ visited = []

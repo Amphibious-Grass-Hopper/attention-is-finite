@@ -12,8 +12,9 @@
   90,000 words), later 10 to 12 hours.
 
 ## Yuri route (started)
-- Plan in `docs/yuri_outline.md`. Chapters 1 to 3 written (`yuri_ch1..3.rpy`). From chapter 4 the driver falls back to the
-  old short `act2_yuri` once, then the old `act3_yuri` and endings, until chapters 4 to 12 exist.
+- Plan in `docs/yuri_outline.md`. Chapters 1 to 6 written (`yuri_ch1..6.rpy`, Act 2 up to Equal Shares, with Yuri's poem game in
+  `minigame_poem.rpy`). From chapter 7 the driver falls back to the
+  old short `act2_yuri` once, then the old `act3_yuri` and endings, until chapters 7 to 12 exist.
 - Chapter 1 uses local labels (`.book`, `.tea`, ...) for its pick-two menu. Lint accepted them.
 
 ## Next steps
