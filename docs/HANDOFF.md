@@ -27,6 +27,9 @@ The user builds a ZIP with Build Distributions, then the Mac friend extracts it 
 ## Working with a local model (when Claude's limit is used up)
 - Work on a separate branch: `git checkout -b local-draft` from `full-draft`. Never commit to `full-draft` directly.
 - Start every commit message with `[local]` so it is easy to find and review later.
+- Run `python tools/quickcheck.py` before every commit. It needs only Python and catches `::`, unbalanced quotes,
+  tabs, odd indentation and missing colons, the usual local-model slips. Ren'Py's own lint is still needed for names.
+- Local models tested by the user: Qwen3-Coder-30B made logic and fact errors and Ren'Py syntax slips. Keep its tasks tiny.
 - Good jobs for a local model: lint errors, typos, sprite or label name fixes, mechanical edits,
   tidying choice lines, small scene rewrites with the style guide pasted in.
 - Riskier jobs: drafting whole chapters. If you do, give it `docs/style.md`, the outline and the
