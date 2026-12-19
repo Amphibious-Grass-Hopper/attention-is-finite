@@ -26,6 +26,12 @@ label start:
     $ ch4_natsuki_taste = False
     $ ch5_swings = ""
     $ ch6_skipped_group = False
+    $ ch7_went_to_house = False
+    $ ch7_poem_seen = False
+    $ ch8_listened = 0
+    $ ch8_pushed = 0
+    $ ch9_helped_tidy = False
+    $ ch9_asked_others = False
     $ invited_natsuki = False
     $ walked_home = True
     $ visited = []
