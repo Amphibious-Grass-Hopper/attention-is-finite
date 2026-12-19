@@ -46,13 +46,13 @@ label act2_driver:
         call switch_fade
     return
 
-label route_chapter(girl, n):
-    $ lbl = "%s_ch%d" % (girl, n)
+label route_chapter(rc_girl, rc_num):
+    $ lbl = "%s_ch%d" % (rc_girl, rc_num)
     if renpy.has_label(lbl):
         call expression lbl
-    elif girl not in legacy_played:
-        $ legacy_played.append(girl)
-        call expression "act2_" + girl
+    elif rc_girl not in legacy_played:
+        $ legacy_played.append(rc_girl)
+        call expression "act2_" + rc_girl
     return
 
 label switch_fade:
