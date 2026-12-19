@@ -10,7 +10,10 @@
    exclamation marks. Clumsy and loves sweets, with the tiredness underneath.
 5. Natsuki: tsundere. Flustered, defensive, softens against her will. Never cocky or bossy
    from nowhere. Denies she wants help, then accepts it.
-6. Yuri: shy, careful, trails off, intense about books; apologises for herself.
-7. Monika: warm and polished; steers conversations so gently the MC only notices later.
+6. Yuri: shy, careful, trails off, intense about books; apologises for herself. Modern, hesitant
+   speech, not posh or Victorian. Avoid "needn't", "may I tell you", "shall", "rather", "forgive me".
+   Prefer "you don't have to", "can I tell you something", "I'll", "sorry".
+7. Monika: warm and polished; steers conversations so gently the MC only notices later. She is
+   never flat: small slips show feeling (a smile that lags, hands that tighten, a line said too early).
 8. Between characters, move the camera with the room: a sound, a smell, a glance, a person
    crossing the floor.

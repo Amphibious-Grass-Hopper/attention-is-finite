@@ -4,6 +4,9 @@ A private, fan-made DDLC (Doki Doki Literature Club) mod for two friends. Never 
 Ren'Py 8 on the DDLC Mod Template 2.0, Python 3 edition. DDLC's own files (`audio.rpa`,
 `fonts.rpa`, `images.rpa`) are Team Salvato's and must never be committed.
 
+## Per-job briefings
+Each AI job has a self-contained file in `docs/jobs/`. Start with `docs/jobs/00-start-here.md`.
+
 ## Read these first
 - `docs/style.md`: voice rules for every girl and the MC. Follow them for all new writing.
 - `docs/sayori_outline.md`: the 12-chapter plan for Sayori's route (first of four routes).
