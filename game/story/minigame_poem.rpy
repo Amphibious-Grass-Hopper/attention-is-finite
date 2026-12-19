@@ -202,3 +202,69 @@ label sayori_reply_poem:
         + "Please remember " + sw[5] + ".\nI wrote that one last, so it would be true.")
     $ Poem("sayori", text=sr_text, title="Reply").show()
     return
+
+# ---------------------------------------------------------------
+# Yuri's version: her word list leans toward "open" (letting someone see) or "hidden" (keeping it back).
+define yuri_rounds = [
+    ("Tonight the library felt ___.", [
+        ("like a held breath", "hidden"), ("warm", "open"),
+        ("very thin in one corner", None), ("full of small doors", "open"), ("closed", "hidden")]),
+    ("I keep a ___ in the margin.", [
+        ("question", "open"), ("secret", "hidden"),
+        ("name", "open"), ("lie, but a kind one", "hidden"), ("second handwriting", None)]),
+    ("When you read my poem, I want you to ___.", [
+        ("stay", "open"), ("look away, then look back", "hidden"),
+        ("tell me which line", "open"), ("not tell anyone", "hidden"), ("keep counting", None)]),
+    ("The quiet between us is ___.", [
+        ("not empty", "open"), ("a room I'm learning", "open"),
+        ("easier than speaking", "hidden"), ("a curtain", "hidden"), ("watched", None)]),
+    ("If a seam opened, I would ___.", [
+        ("look through it", "open"), ("hold your hand", "open"),
+        ("close it quietly", "hidden"), ("pretend I hadn't seen", "hidden"), ("wave", None)]),
+    ("Please keep ___.", [
+        ("reading", "open"), ("this page", "open"),
+        ("it between us", "hidden"), ("the lamp low", "hidden"), ("the thin place", None)]),
+]
+
+label yuri_poem_game(day):
+    $ pg_lines = []
+    $ yw = []
+    $ yp_open = 0
+    $ yp_hidden = 0
+    $ pg_glitch = 0
+    $ pg_i = 0
+    scene bg notebook
+    with dissolve_scene_full
+    "I look at the blank page. Beside me, Yuri's pencil hovers over her own, then lowers, then lifts again, as though the page were a pond she can't decide whether to step into."
+    while pg_i < len(yuri_rounds):
+        $ pg_stem = yuri_rounds[pg_i][0]
+        $ pg_opts = list(yuri_rounds[pg_i][1])
+        $ renpy.random.shuffle(pg_opts)
+        call screen afr_wordpick(pg_i + 1, len(yuri_rounds), pg_stem, pg_opts, pg_lines)
+        $ pg_pick = pg_opts[_return]
+        $ pg_lines.append(pg_stem.replace("___", pg_pick[0]))
+        $ yw.append(pg_pick[0])
+        python:
+            if pg_pick[1] == "open":
+                yp_open += 1
+            elif pg_pick[1] == "hidden":
+                yp_hidden += 1
+            else:
+                pg_glitch += 1
+        $ pg_i += 1
+    $ noticed += pg_glitch
+    $ attend("yuri", 1)
+    $ Poem("", text="\n".join(pg_lines), title="For Yuri, Day %d" % day, color="#000000").show()
+    scene bg club_day
+    with dissolve_scene_full
+    return
+
+label yuri_reply_poem:
+    $ yr_text = ("The library felt " + yw[0] + ".\nI noticed, and I did not say.\n\n"
+        + "I keep a " + yw[1] + " in the margin.\nYou found it before I'd finished hiding it.\n\n"
+        + "When you read my poem, I want you to " + yw[2] + ".\nI wrote that line three times.\nThis is the third.\n\n"
+        + "The quiet between us is " + yw[3] + ".\nI've started to listen to it.\n\n"
+        + "If a seam opened, I would " + yw[4] + ".\nThat is the truest thing on this page.\n\n"
+        + "Please keep " + yw[5] + ".\nI'm not asking for more than that.\nI'm asking for exactly that.")
+    $ Poem("yuri", text=yr_text, title="Reply").show()
+    return
