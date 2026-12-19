@@ -20,6 +20,7 @@ Ren'Py 8 on the DDLC Mod Template 2.0, Python 3 edition. DDLC's own files (`audi
 - `game/mod_assets/`: user-supplied AI artwork (CGs, menu, perspective cards).
 
 ## Rules
+- Local models: also read `docs/renpy_cheatsheet.md` and run `python tools/quickcheck.py` after every edit.
 - Narrator and MC thoughts carry expression and uncertainty. No girl enters without a lead-in.
 - When the player picks something the MC says, show the spoken line first, then the reply.
 - Valid sprite codes and transitions come from the template. Do not invent names; run lint.
