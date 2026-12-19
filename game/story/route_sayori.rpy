@@ -1,62 +1,13 @@
 # Sayori - "The Smile That Won't Stay"
-# Chapters 1-6 (Act 2) are in sayori_ch1 to sayori_ch6.rpy. Act 3 and the endings below
-# are the older draft, to be replaced by chapters 7-12.
+# Chapters 1-12 are in sayori_ch1 to sayori_ch12.rpy. This file holds the Act 3 entry point
+# and the ending labels (called from sayori_ch11).
 
 label act3_sayori:
     scene black
     with dissolve_scene_full
     "Act 3: Fracture"
-    scene bg club_day
-    with dissolve_scene_full
-    play music t9
-    show sayori 1a zorder 2 at t11
-    "Festival morning. The room is decorated and nearly empty."
-    s 4a "Look! Only the important things showed up."
-    "Three desks are missing. The floor where they stood is very clean."
-    s 1x "I didn't do it on purpose. I just wished really tidily."
-    menu:
-        "Ask her to bring the others back.":
-            mc "I want them here too."
-            s 1g "Even if they take some of you?"
-            mc "They don't take. I give it."
-            "Somewhere behind me a chair scrapes. One desk returns."
-        "Tell her it's peaceful like this.":
-            mc "It's kind of peaceful like this."
-            $ control += 2
-            s 4r "Isn't it? Nothing to miss out on."
-        "Ask why she's so afraid of missing out.":
-            mc "Why are you so afraid of missing out?"
-            $ aware += 1
-            s 1h "Because you have days I'm not in. Loads. I looked at how many."
-
-    s 1k "My face keeps doing the thing. Where it's late."
-    s 1d "If I stop smiling for a bit, will you still be here when it comes back?"
-    menu:
-        "You don't have to smile for me to stay.":
-            mc "You don't have to smile for me to stay."
-            s 1h "That's not one I've heard. I don't have anywhere to put it."
-            "Then, for the first time all week, she cries without trying to look pleased about it."
-        "I like it when you smile.":
-            mc "I like it when you smile."
-            $ control += 1
-            s 1a "Then I'll fix it."
-            "The smile appears, exactly centred, and does not move again while we talk."
-
-    s 1x "There's something else. It isn't you I'm jealous of sharing."
-    "She looks past me. Past the wall behind me."
-    s "It's whoever keeps choosing what you say."
-    menu:
-        "Stay, and keep some room for the others.":
-            mc "I'm staying. But I want to keep some room for the others."
-            if control >= 6:
-                call ending_sayori_bad
-            else:
-                call ending_sayori_good
-        "Give her the whole club, just the two of you.":
-            mc "Just the two of us, then. The whole club."
-            call ending_sayori_bad
-        "Answer her as yourself, not as [player]." if aware >= 2:
-            call ending_sayori_true
+    call sayori_ch10
+    call sayori_ch11
     return
 
 label ending_sayori_good:
@@ -74,6 +25,7 @@ label ending_sayori_good:
     s 4a "Okay. I will. Gently. Only once."
     "Behind her the date on a shop window flickers, settles, flickers. We've stopped checking."
     call residual
+    call sayori_after("good")
     call afr_end("Fragile Good")
     return
 
@@ -89,6 +41,7 @@ label ending_sayori_bad:
     s 4r "Perfect!"
     call flicker
     "She has not blinked since I answered. Her smile is the same size it was, to the pixel."
+    call sayori_after("bad")
     s 1a "Walk home with me?"
     s "Walk home with me?"
     s "Walk home with me?"
@@ -107,17 +60,20 @@ label ending_sayori_true:
             s 1k "You can't promise that for all of the times."
             s 1x "You can promise it for the next one, though."
             "She writes NEXT on the board and underlines it. It's the only date there."
+            call sayori_after("next")
             call afr_end("Meta: The Next One")
         "I can't promise that.":
             mc "I can't promise that."
             s 1h "Thank you for not making one up."
             s 1a "Then I'll have today properly, while you're looking."
             "She smiles. It arrives on time. She holds it until the window goes dark."
+            call sayori_after("looking")
             call afr_end("Meta: While You're Looking")
         "What would you want, if I weren't watching?":
             mc "What would you want, if I weren't watching?"
             "She thinks for so long that the screen dims."
             s 1x "A morning I didn't have to be good at."
             call afr_crack("Close the game gently, okay?")
+            call sayori_after("quiet")
             call afr_end("Meta: A Quiet Morning")
     return
