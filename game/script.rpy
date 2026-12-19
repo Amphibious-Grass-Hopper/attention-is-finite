@@ -35,6 +35,10 @@ label start:
     $ ch10_stance = ""
     $ ch10_stayed_late = False
     $ ch11_watched_all = False
+    $ yuri_done = []
+    $ y2_took_book = False
+    $ y3_wrote_back = False
+    $ y3_note_choice = ""
     $ invited_natsuki = False
     $ walked_home = True
     $ visited = []

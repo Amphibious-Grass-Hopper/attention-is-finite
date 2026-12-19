@@ -11,6 +11,11 @@
 - Act 1 is about 8,000 words on one path. Target per route is 5 to 6 hours (about 75,000 to
   90,000 words), later 10 to 12 hours.
 
+## Yuri route (started)
+- Plan in `docs/yuri_outline.md`. Chapters 1 to 3 written (`yuri_ch1..3.rpy`). From chapter 4 the driver falls back to the
+  old short `act2_yuri` once, then the old `act3_yuri` and endings, until chapters 4 to 12 exist.
+- Chapter 1 uses local labels (`.book`, `.tea`, ...) for its pick-two menu. Lint accepted them.
+
 ## Next steps
 1. Review and polish Sayori's route after the user's playtest (voices, Ch 8 tone, endings), then lengthen it
    toward the 5 to 6 hour target (about 22,000 words now of a 75,000 to 90,000 target).
