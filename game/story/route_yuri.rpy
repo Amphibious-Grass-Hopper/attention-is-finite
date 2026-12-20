@@ -97,50 +97,8 @@ label act3_yuri:
     scene black
     with dissolve_scene_full
     "Act 3: Fracture"
-    scene bg club_day
-    with dissolve_scene_full
-    play music t9
-    show yuri 1a zorder 2 at t11
-    "Festival morning. The lanterns are lit in daylight. The cut runs floor to ceiling, thin and black."
-    y "It won't close. I've stopped expecting it to."
-    menu:
-        "Call the others over to see.":
-            mc "You shouldn't have to look at it by yourself, or only with me."
-            y 4a "They'll stand in it."
-            mc "Then we'll tell them to mind their step."
-            "She almost laughs. Somewhere, a kettle is filled."
-        "Close the door on the rest of the club.":
-            mc "Let's close the door on everyone else."
-            $ control += 2
-            y 1s "The sound of them goes so cleanly. Did you hear?"
-        "Ask what she sees through it.":
-            mc "What do you see through it?"
-            $ aware += 1
-            y 2v "Light that moves like a face near a lamp. Someone deciding."
-
-    y 2a "I can't unknow it. Every time you turn to them, I'll feel it open."
-    menu:
-        "That's not something I can fix for you.":
-            mc "That's not something I can fix for you."
-            y 1a "No. Thanks for not pretending."
-        "Then I won't turn away.":
-            mc "Then I won't turn away."
-            $ control += 1
-            y 3f "You will. But say it again while it's still true."
-
-    y 1u "Tell me how you would like to stand at it."
-    menu:
-        "Beside you, with a door behind us both.":
-            mc "Beside you. And we both know where the door is."
-            if control >= 6:
-                call ending_yuri_dark
-            else:
-                call ending_yuri_together
-        "With only you, and nothing behind.":
-            mc "Only you. Nothing behind us."
-            call ending_yuri_bad
-        "Look directly into the cut and answer her." if aware >= 2:
-            call ending_yuri_true
+    call yuri_ch10
+    call yuri_ch11
     return
 
 label ending_yuri_together:
@@ -155,6 +113,7 @@ label ending_yuri_together:
     y "I've left the last page blank. For whatever you say when you're not certain."
     y 1s "I find I can wait, if I know the waiting ends sometimes."
     call residual
+    call yuri_after("together")
     call afr_end("Together, With A Door")
     return
 
@@ -169,6 +128,7 @@ label ending_yuri_dark:
     "I am. That is the difficulty."
     y "Then don't look at the square. It just makes them call."
     "I don't look. After a while, they don't call."
+    call yuri_after("dark")
     call afr_end("Together In The Dark")
     return
 
@@ -181,6 +141,7 @@ label ending_yuri_bad:
     "Sayori's voice. The smell of icing. The sound of chairs."
     y "You won't need those. I remember them for you. Briefly."
     call afr_crack("There is no one else to choose.")
+    call yuri_after("bad")
     y "Now. Tell me everything. We have the only afternoon."
     call afr_end("Isolation")
     return
@@ -196,15 +157,18 @@ label ending_yuri_true:
             mc "I accept it, as it is."
             y 1s "Then neither of us will call it healing."
             y "Come back when you like. It will be open."
+            call yuri_after("held")
             call afr_end("Meta: Held Open")
         "Only if the others stay in your life.":
             mc "Only if the others stay in your life."
             y 4a "You bargain for them, even now."
             y 1u "...Okay. Tea on Tuesdays. I'll count five cups."
+            call yuri_after("cups")
             call afr_end("Meta: Five Cups")
         "I can't be that for you.":
             mc "I can't be that for you."
             y 2v "Thank you for saying it to my face. You were the first to find it."
             "She turns her chair back to the room, and asks Natsuki about her manga."
+            call yuri_after("turned")
             call afr_end("Meta: Turned Toward The Room")
     return
