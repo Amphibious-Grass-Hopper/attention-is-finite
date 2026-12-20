@@ -25,13 +25,23 @@
 - Natsuki's home life is handled gently and by implication (ch7, ch8). Listening helps; fixing and pity do not.
   Ch8 suggests a trusted adult. Keep it that way. The user will finalise the dark and special endings after all routes.
 
+## Monika route (first draft complete)
+- Plan in `docs/monika_outline.md`. Chapters 1 to 12 written (`monika_ch1..12.rpy`), with Monika's poem game
+  (tidy vs true words) in `minigame_poem.rpy`. The driver loops chapters 1 to 9. `act3_monika` (in
+  `route_monika.rpy`) calls ch10 and ch11, which end in an ending label (partner, bad, true). Each ending calls
+  `monika_after(kind)` from ch12 (kinds: partner, bad, partnership, honest, adjourned).
+- Monika is never flat: slips show feeling. Perspective scenes: `persp_monika_ch3`, `persp_monika_ch8`,
+  `persp_yuri_monika9`. Switch offers at the end of ch4 (Sayori) and ch6 (Natsuki).
+- The user will finalise the dark and special endings after all routes are built and playtested.
+
 ## Next steps
-1. Review and polish Sayori's route after the user's playtest (voices, Ch 8 tone, endings), then lengthen it
-   toward the 5 to 6 hour target (about 22,000 words now of a 75,000 to 90,000 target).
-   Ch 8 is a low-mood day handled with care (listening good, fixing bad); keep that tone.
-2. Then Natsuki, Yuri and Monika, one route at a time.
-3. Add shared Act 1 Days 5 to 8 (festival prep, rainy day, first real jealousy).
-4. Rework the old route files into the same voice and chapter format.
+1. All four routes now have a first draft. The user playtests everything in the real game; fix what they report.
+2. Then lengthen every route toward the 5 to 6 hour target (each is about 20,000 to 29,000 words now, against
+   75,000 to 90,000). Add chapters, free-time scenes and minigames. Keep Sayori ch8, Natsuki ch7/8 and Yuri ch8
+   tones (listening helps, fixing hurts; trusted adult suggested, never graphic).
+3. Then the dark and special endings, as the user directs.
+4. Optional: shared Act 1 Days 5 to 8 (festival prep, rainy day, first real jealousy).
+5. Optional: rework the old `act2_*` fallback labels in the `route_*.rpy` files.
 
 ## Testing
 - Lint: copy `game/` into a Ren'Py project with the template's stand-in assets, run `renpy <project> lint`.

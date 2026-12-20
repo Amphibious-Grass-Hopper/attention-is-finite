@@ -340,3 +340,76 @@ label natsuki_reply_poem:
         + "Please " + nw[5] + ".\nThat's the whole poem.\nThat's all I wanted to ask.")
     $ Poem("natsuki", text=nr_text, title="Reply").show()
     return
+
+# ---------------------------------------------------------------
+# Monika's version: her words lean "tidy" (neat, controlled, agenda-shaped) or "true" (what she means).
+define monika_rounds = [
+    ("Item one: the room feels ___.", [
+        ("in order", "tidy"), ("well run", "tidy"),
+        ("like it could still go wrong", "true"), ("smaller every week", "true"),
+        ("rehearsed", None)]),
+    ("Item two: I am ___.", [
+        ("fine", "tidy"), ("on top of it", "tidy"),
+        ("very tired", "true"), ("holding something up", "true"),
+        ("the only one who remembers", None)]),
+    ("Item three: please do not ___.", [
+        ("interrupt", "tidy"), ("be late", "tidy"),
+        ("look at the clock", "true"), ("tell me it's fine", "true"),
+        ("count the marks on the board", None)]),
+    ("Item four: what I would like is ___.", [
+        ("a good turnout", "tidy"), ("everyone to arrive", "tidy"),
+        ("one person to stay", "true"), ("to be allowed to stop", "true"),
+        ("a different ending", None)]),
+    ("Item five: if I could rewrite one thing, it would be ___.", [
+        ("the timetable", "tidy"), ("the weather", "tidy"),
+        ("the first day", "true"), ("how I'm seen", "true"),
+        ("the last loop", None)]),
+    ("Any other business: ___.", [
+        ("none", "tidy"), ("snacks", "tidy"),
+        ("thank you for sitting here", "true"), ("please stay for six", "true"),
+        ("please don't close the window", None)]),
+]
+
+label monika_poem_game(day):
+    $ pg_lines = []
+    $ mw = []
+    $ mp_tidy = 0
+    $ mp_true = 0
+    $ pg_glitch = 0
+    $ pg_i = 0
+    scene bg notebook
+    with dissolve_scene_full
+    "She's given me a numbered sheet, ruled in green, with the items already typed. 'It's an agenda poem,' she says. 'It's a thing I do. If I put it in a list, it can't get away from me.'"
+    while pg_i < len(monika_rounds):
+        $ pg_stem = monika_rounds[pg_i][0]
+        $ pg_opts = list(monika_rounds[pg_i][1])
+        $ renpy.random.shuffle(pg_opts)
+        call screen afr_wordpick(pg_i + 1, len(monika_rounds), pg_stem, pg_opts, pg_lines)
+        $ pg_pick = pg_opts[_return]
+        $ pg_lines.append(pg_stem.replace("___", pg_pick[0]))
+        $ mw.append(pg_pick[0])
+        python:
+            if pg_pick[1] == "tidy":
+                mp_tidy += 1
+            elif pg_pick[1] == "true":
+                mp_true += 1
+            else:
+                pg_glitch += 1
+        $ pg_i += 1
+    $ noticed += pg_glitch
+    $ attend("monika", 1)
+    $ Poem("", text="\n".join(pg_lines), title="Minutes, Day %d" % day, color="#000000").show()
+    scene bg club_day
+    with dissolve_scene_full
+    return
+
+label monika_reply_poem:
+    $ mr_text = ("MINUTES\n\n"
+        + "1. The room feels " + mw[0] + ".\n   Noted. Not for circulation.\n\n"
+        + "2. I am " + mw[1] + ".\n   I have never put that in writing.\n\n"
+        + "3. Please do not " + mw[2] + ".\n   (I'm aware I'm asking.)\n\n"
+        + "4. What I would like is " + mw[3] + ".\n   Proposed: you.\n   Seconded: me.\n\n"
+        + "5. If I could rewrite one thing, it would be " + mw[4] + ".\n   Motion carried, privately.\n\n"
+        + "Any other business: " + mw[5] + ".\n\nMeeting adjourned.\nPlease don't leave the room.")
+    $ Poem("monika", text=mr_text, title="Reply").show()
+    return
