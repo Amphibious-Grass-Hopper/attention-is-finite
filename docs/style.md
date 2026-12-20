@@ -17,3 +17,12 @@
    never flat: small slips show feeling (a smile that lags, hands that tighten, a line said too early).
 8. Between characters, move the camera with the room: a sound, a smell, a glance, a person
    crossing the floor.
+
+## Dynamic rule (from the user's playtest)
+Nothing may be rehearsed or scripted against what the player actually did.
+- Reactions, perspectives and notes only mention things that happened in THIS playthrough (check `visited`,
+  `d4_chosen`, route flags and the player's real poem picks before writing a line that refers to them).
+- Poems and sentences are drawn at random from banks where every word belongs to a girl (see `poem_bank.rpy`).
+- Affection numbers shown to the player come from `attention`, never typed in by hand.
+- A question option ("Ask why...") is answered, then the original question is asked again without that option.
+- Ask the player's name at the start. Never hard-code a name; use `[player]`.

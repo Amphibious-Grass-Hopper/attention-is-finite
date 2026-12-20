@@ -70,11 +70,15 @@ label act1_day1:
     scene bg club_day
     with wipeleft_scene
     show monika 1a zorder 2 at t11
-    m 2b "Before we pack up, everyone writes a short poem for tomorrow. Anything you like."
-    m 1a "Don't overthink it. Just pick the words that feel right."
-    "I take the paper she hands me. I'm not sure what kind of poem I'd write, or who I'd be writing it for."
+    m 2b "Before we pack up, a quick exercise. Nothing to hand in. I'll say a line, and you finish it out loud."
+    m 1a "Don't overthink it. Just say the first thing that feels right."
+    "She says it as a warm-up, but I notice she's watching each of us as we think."
     hide monika
-    call afr_poem_game(1)
+    call afr_class_exercise(1)
+    show monika 1a zorder 2 at t11
+    m 2b "Lovely. Now, a little homework. A short poem for tomorrow, whatever you like."
+    "She holds out a sheet of paper. I'm not sure what kind of poem I'd write, or who I'd be writing it for."
+    hide monika
 
     call d1_cleanup
 
@@ -194,8 +198,12 @@ label d1_home:
     "I tell myself I shouldn't be watching. I keep watching anyway."
     "She stops, and after a moment she turns her head. Not toward the window, just toward the room, like someone listening for a noise."
     "Then her lamp goes out. Mine stays on. I'm not sure why that feels like a decision."
-    "I lie down with my shoes still on, thinking about the poem I'll have to bring tomorrow."
-    "My eyes close before I get as far as the first line."
+    "I sit at the desk instead, with my shoes still on, and take out the sheet of paper Monika gave me. The poem for tomorrow."
+    call afr_poem_game(1)
+    scene bg bedroom
+    with dissolve_scene_full
+    "I lie down without bothering with the light. I can still see the page behind my eyes."
+    "My eyes close before I get as far as reading it back."
     scene black
     with dissolve_cg
     $ renpy.pause(1.0)

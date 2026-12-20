@@ -56,6 +56,8 @@ label act2_driver:
     return
 
 label route_chapter(rc_girl, rc_num):
+    if rc_girl not in ["sayori", "natsuki", "yuri", "monika"]:
+        return
     $ lbl = "%s_ch%d" % (rc_girl, rc_num)
     if renpy.has_label(lbl):
         call expression lbl

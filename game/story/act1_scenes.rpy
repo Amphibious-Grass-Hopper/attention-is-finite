@@ -125,8 +125,31 @@ label d2_argument:
     show yuri 2a zorder 2 at f22
     y "Some things aren't finished, though. It feels wrong to pretend they are."
     show yuri 1a zorder 2 at t22
+    $ d2_read_n = "natsuki" in visited
+    $ d2_read_y = "yuri" in visited
     show natsuki 4w zorder 2 at f21
-    n "Ask him! He read both. Which is better, an ending or no ending?"
+    if d2_read_n and d2_read_y:
+        n "Ask him! He read both. Which is better, an ending or no ending?"
+    elif d2_read_n:
+        n "Ask him! He read mine. Which is better, an ending or no ending?"
+        show natsuki 1c zorder 2 at t21
+        show yuri 2a zorder 2 at f22
+        y "He hasn't read mine yet. That isn't really fair."
+        show yuri 1a zorder 2 at t22
+        show natsuki 4w zorder 2 at f21
+        n "Fine. He can answer for what he's actually read."
+    elif d2_read_y:
+        n "Ask him! He read hers, and he hasn't read mine. So he can't say I'm biased."
+        show natsuki 1c zorder 2 at t21
+        show yuri 2a zorder 2 at f22
+        y "He's only read mine. I don't think that counts as a fair test."
+        show yuri 1a zorder 2 at t22
+    else:
+        n "Ask him! He hasn't read either of ours, so he's the only one in the room who can't be biased."
+        show natsuki 1c zorder 2 at t21
+        show yuri 2a zorder 2 at f22
+        y "That's... actually a fair point. Sorry. Go on, then."
+        show yuri 1a zorder 2 at t22
     show natsuki 1c zorder 2 at t21
     "I hadn't noticed them both turn to me."
     menu:

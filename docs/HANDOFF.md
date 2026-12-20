@@ -40,6 +40,16 @@
   that chapter if the usual gates are met (`can_switch_to("monika")`), else it retries after the next chapter.
   It ends in `switch_offer("monika")`. Each playthrough is different. Tune the gates after playtesting.
 
+## Playtest feedback status (first user playtest, Dec 20)
+Done: Day 2 argument now checks who was actually read; name prompt at the start; "Ask why" re-asks and then asks who
+to sit with; poems moved to bedtime (Days 1 and 3) with a classroom exercise in their place; random poem bank with
+girl-tagged words; reactions quote only lines the player picked; ties are broken at random; Act 1 perspective scenes
+depend on what happened; perspective cards shown at two thirds size (`persp_zoom`).
+Still to do: (1) perspectives inside Sayori, Natsuki, Yuri and Monika routes are still scripted; (2) the girls' own
+poems (Day 2, route poems) are still fixed text; (3) distinct backgrounds for each girl's home and other places;
+(4) the "obsessive and argumentative with horror" reaction when you pick one girl (jealousy spike);
+(5) other menus with an "Ask..." option that never re-asks (only the Day 3 one is fixed).
+
 ## Next steps
 1. All four routes now have a first draft. The user playtests everything in the real game; fix what they report.
 2. Then lengthen every route toward the 5 to 6 hour target (each is about 20,000 to 29,000 words now, against

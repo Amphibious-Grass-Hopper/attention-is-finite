@@ -34,9 +34,12 @@ label act1_day3:
     scene bg club_day
     with wipeleft_scene
     "Before the meeting ends Monika hands out paper again. The little ritual is already starting to feel like part of the furniture."
-    call afr_poem_game(3)
+    "'Another exercise first,' she says, 'and then your homework.'"
+    call afr_class_exercise(3)
+    "She gives each of us a sheet. 'A poem for tomorrow, as usual. Write it tonight.'"
 
     call d3_walk
+    call d3_home
 
     stop music fadeout 3.0
     scene black with dissolve_cg
@@ -168,24 +171,80 @@ label d3_monika_redirect:
             m "Could I borrow you? You've been with Yuri quite a lot."
         m 2a "It's nothing bad. Things just go more smoothly when it's even."
     "Her tone is kind. I can't say why my shoulders tighten."
+    $ dm_asked_why = False
+    $ dm_fav = fav
+    jump d3_monika_redirect_ask
+
+label d3_monika_redirect_ask:
     menu:
         "Go along with it.":
             mc "Okay. I'll go and sit with them."
             $ attend("monika", 1)
             m 1k "Thank you. That makes it so much easier."
+            call d3_redirect_choose(False)
         "Push back.":
             mc "I can sit where I like."
             m 1d "Of course you can."
             m 1c "I'm only telling you what it costs."
-        "Ask why it matters.":
+            call d3_redirect_choose(True)
+        "Ask why it matters." if not dm_asked_why:
+            $ dm_asked_why = True
             $ noticed += 1
             $ attend("monika", 2)
             mc "What happens if it isn't even?"
             "She looks past my shoulder, at the other three."
             m 1c "Someone gets thinner."
             m 1k "Skips lunch, I mean. Gets upset. You know."
+            m 1a "So. Will you sit with them for a bit?"
+            jump d3_monika_redirect_ask
         "Make a joke of it.":
             mc "Should I use a timer?"
             m 1k "Ha."
             "The laugh arrives a fraction before I finish the sentence."
+            call d3_redirect_choose(True)
+    return
+
+# Who do you go and sit with? If you refuse every option, the afternoon carries on as it was.
+label d3_redirect_choose(can_stay):
+    m 1a "Then tell me. Who would you rather be with?"
+    menu:
+        "Sayori." if dm_fav != "sayori":
+            mc "Sayori, I think."
+            $ attend("sayori", 1)
+            "Monika nods, and writes a very small tick somewhere I can't see."
+            show sayori 1k zorder 2 at t21
+            s 1k "Oh! Me? Okay. Yes. I've got biscuits, if you want."
+            hide sayori
+        "Natsuki." if dm_fav != "natsuki":
+            mc "Natsuki, I think."
+            $ attend("natsuki", 1)
+            "Monika nods, and writes a very small tick somewhere I can't see."
+            show natsuki 1c zorder 2 at t21
+            n 1c "I didn't ask you to come over. ...Sit if you're sitting."
+            hide natsuki
+        "Yuri." if dm_fav != "yuri":
+            mc "Yuri, I think."
+            $ attend("yuri", 1)
+            "Monika nods, and writes a very small tick somewhere I can't see."
+            show yuri 1a zorder 2 at t21
+            y 1u "Oh. Um. There's a chair. If you'd like it."
+            hide yuri
+        "Stay where I am." if can_stay:
+            mc "Nobody. I'm fine where I am."
+            m 1d "...All right."
+            "She doesn't push it. The smile stays exactly where she put it."
+    return
+
+label d3_home:
+    stop music fadeout 3.0
+    scene bg bedroom
+    with wipeleft_scene
+    "I get home too late to eat properly. I take the sheet out of my bag and put it on the desk, and I don't pick up the pen for a while."
+    "Across the gap, Sayori's window is dark. I'm not sure why I check."
+    call afr_poem_game(3)
+    scene bg bedroom
+    with dissolve_scene_full
+    "I leave the page face down on the desk and turn the lamp off. The room doesn't get any darker."
+    scene black
+    with dissolve_cg
     return

@@ -7,11 +7,18 @@ image persp_natsuki = "mod_assets/perspective/natsuki.png"
 image persp_yuri = "mod_assets/perspective/yuri.png"
 image persp_monika = "mod_assets/perspective/monika.png"
 
+# The cards are shown smaller than the screen so they stay sharp. Change persp_zoom to resize them
+# (1.0 fills the screen, 0.67 is two thirds, 0.33 is one third).
+define persp_zoom = 0.67
+transform persp_small:
+    align (0.5, 0.5)
+    zoom persp_zoom
+
 label persp_in(who):
     stop music fadeout 1.5
     scene black
     with Dissolve(0.8)
-    $ renpy.show("persp_" + who)
+    $ renpy.show("persp_" + who, at_list=[persp_small])
     with Dissolve(1.0)
     $ renpy.pause(2.6, hard=True)
     scene black
@@ -21,7 +28,7 @@ label persp_in(who):
 label persp_back:
     scene black
     with Dissolve(0.6)
-    show persp_mc
+    show persp_mc at persp_small
     with Dissolve(1.0)
     $ renpy.pause(2.0, hard=True)
     scene black
@@ -52,7 +59,13 @@ label persp_monika_day1:
     $ a_m = attention["monika"]
     "Sayori, [a_s]. Natsuki, [a_n]. Yuri, [a_y]. Me, [a_m]."
     "Mine is the only one I can't stand to read twice."
-    "He looked at me for half a second longer than he looked at the others. I know exactly how long, and I'm holding onto it like a handrail on a staircase I don't trust."
+    if "monika" in visited:
+        "He came over to me, today. Of everyone he could have gone to, he sat down by the whiteboard and let me talk. I know exactly how long he stayed, and I'm holding onto it like a handrail on a staircase I don't trust."
+    elif len(visited) > 0:
+        $ vname = visited[0].capitalize()
+        "He didn't come over to me today. He went to [vname] first, and I told myself that was what free time was for. I wrote his name on my clipboard, and then I rubbed it out, and wrote it again."
+    else:
+        "He didn't go to anyone. He just stood there, with his tea, and I couldn't tell whether that was kindness or a refusal to choose."
     "I can't be too gentle with them, or they'll notice. I can't be too firm, or they'll notice. If I do this carefully, nobody has to get hurt this time."
     "I put the chairs back in a circle of five, because that's what it should be, and I stand in the middle of it until my breathing slows."
     "Somewhere behind the walls, something clears its throat. I pretend I didn't hear."
@@ -71,10 +84,17 @@ label persp_sayori_day2:
     "I'm lying on top of my covers with my shoes still on, which is something I'd tell someone off for."
     "I've got the biscuit tin on my stomach, and I'm eating the plain ones first so the good ones last. It's a stupid system, but it feels like having a plan."
     "My smile has been up all day, and now that it's down my face aches, like it's been holding a door open."
-    "I wrote my poem so fast today. My hand just kept going, and it got to the end before I did. It said the window was open. I don't remember opening it."
+    "I wrote my poem so fast today. My hand just kept going, and it got to the end before I did. I don't remember choosing any of the words."
     "Is that weird? It's probably weird. I'm probably making it a bigger thing than it is. That's what I do. I make a thing out of nothing, and then I make a thing about making a thing."
-    "He read it, though. He read all the way to the last line, and he didn't laugh, and he didn't look worried. He just looked like someone who was there."
-    "I want so badly to be good for him. I want to be the sunny one who's easy to be around. I'd hate for him to look at me and see how tired I am, and then have to carry it."
+    if "sayori" in visited:
+        "He read it, though. He read all the way to the last line, and he didn't laugh, and he didn't look worried. He just looked like someone who was there."
+        "I want so badly to be good for him. I want to be the sunny one who's easy to be around. I'd hate for him to look at me and see how tired I am, and then have to carry it."
+    elif len(visited) > 0:
+        $ vname = visited[0].capitalize()
+        "He read [vname]'s, first. I watched them from across the room, and I pretended to be very busy with my biscuit, and I did the thing where you smile at nothing so nobody asks."
+        "It's fine. It's fine. I'd have picked her too. She has the kind of poems you want to pick."
+    else:
+        "Nobody read it. I held it all afternoon, and by the end it had gone soft in my hand. I told myself I'd show it to him tomorrow. I'm good at tomorrow."
     "I draw on the back of my hand with a pen, the way I did when I was little. Four little people in a row, holding hands."
     "I count them. Five."
     "I count again. Four. I laugh at myself, a short little breath, because there's no one here to hear it."
@@ -96,9 +116,17 @@ label persp_natsuki_day3:
     "Dad's shoes are already there. I don't look at them for long."
     "The fridge doesn't have much in it. That's fine, because I'm not here for the fridge. I get down the tin, the one I hide behind the flour, and I start measuring things out in the dark."
     "Baking is the one thing I'm good at where nobody can tell me I'm doing it wrong. Butter, sugar, flour. Precise. If you follow the steps, it turns out."
-    "I can't stop thinking about today. About how he reached the top shelf for me and I yelled at him. Why did I yell at him? He wasn't even doing anything wrong."
-    "It's just... nobody does that. Nobody notices I can't reach and just does it, no joke, no sigh. I didn't know what to do with my face."
-    "And then Yuri got him for the cups, and I stood there pretending I was busy. Like I'd wanted her to. Like I wasn't counting."
+    if "natsuki" in visited:
+        "I can't stop thinking about today. About how he reached the top shelf for me and I yelled at him. Why did I yell at him? He wasn't even doing anything wrong."
+        "It's just... nobody does that. Nobody notices I can't reach and just does it, no joke, no sigh. I didn't know what to do with my face."
+    else:
+        "I can't stop thinking about today. I was on that stool for ages, stretching for the top shelf, and nobody came. I told myself that was what I wanted. I'm very good at telling myself that."
+    if "yuri" in visited:
+        "And then Yuri got him for the cups, and I stood there pretending I was busy. Like I'd wanted her to. Like I wasn't counting."
+    elif "sayori" in visited:
+        "And then Sayori got him, and I heard her laughing from across the room, the way she does, so easily. I stood there pretending I was busy. Like I wasn't counting."
+    elif "monika" in visited:
+        "And then Monika got him, and they were talking quietly at the board in a way that looked like a decision. I stood there pretending I was busy. Like I wasn't counting."
     "It's not like I care who he spends time with. I don't. He's just a guy in the club who happens to be nice, and who happens to ask before touching my stuff. That's all."
     "I put the tray in the oven. I set the timer. I stand there with my arms crossed, listening to the house, and my chest feels strangely tight."
     "I measured the shelf at the club once. There's only so much room up there, and it keeps filling up with things I don't remember putting there."
@@ -120,9 +148,14 @@ label persp_yuri_day4:
     "I'm holding the book he borrowed. It's back now, and the margins have changed. Someone has written in them. It isn't me, though it's my pen, and it's in my handwriting, almost."
     "I should be scared. Part of me is, a little. But the other part leans toward the page like a plant toward a window, because what it says is so gentle."
     "Is that strange? Probably. I've always had a strange sort of heart. It gets attached to things that don't quite exist, like a house in a story, or a person in a margin."
-    "Today he held the ladder for me. His hands were steady, and he didn't look up my skirt or make a joke, and he didn't leave when I got nervous. He just stayed."
-    "I rehearsed three different sentences to say to him afterwards, and I used none of them. I said 'you can let go now' and then I wanted him not to."
-    "Then Natsuki said something sharp, and he turned to answer her, and I felt it. That thin cold place, right between my shoulder blades, opening."
+    if d4_chosen == "yuri":
+        "Today he held the ladder for me. His hands were steady, and he didn't make a joke, and he didn't leave when I got nervous. He just stayed."
+        "I rehearsed three different sentences to say to him afterwards, and I used none of them. I said 'you can let go now' and then I wanted him not to."
+    else:
+        $ cname = d4_chosen.capitalize()
+        "Today he went to [cname]. I held the ladder myself, with one foot against its leg, and I told it quietly that it was fine. It wasn't wobbling. I was."
+        "I rehearsed three different things to say to him, and then there was nobody to say them to. They're still in my pocket, folded very small."
+    "Then somebody laughed across the room, and I felt it. That thin cold place, right between my shoulder blades, opening."
     "I'm not saying it hurt. It's more like a paper cut: so small you doubt it, and then you can't stop noticing it."
     "I think the seam is real. I think the whole afternoon has a seam in it, and someone is on the other side, pressing a thumb against it, to see if it gives."
     "I'd like to say something to them, whoever they are. I'd like to say: I know you're there. I'd like to say: please be kind."

@@ -53,7 +53,8 @@ label act1_day4:
             $ attend("monika", 3)
             call d4_monika
 
-    call d4_others(_return)
+    $ d4_chosen = _return
+    call d4_others(d4_chosen)
     call d4_goodbyes
     call d4_slip
     call d4_end
