@@ -34,6 +34,12 @@
   `persp_yuri_monika9`. Switch offers at the end of ch4 (Sayori) and ch6 (Natsuki).
 - The user will finalise the dark and special endings after all routes are built and playtested.
 
+## Monika's pull (random)
+- In the Sayori, Natsuki and Yuri routes, Monika steers the MC toward her once. `act2_driver` picks a random chapter
+  (3 to 8) and a random style (schedule, note, errand) each playthrough, then `monika_pull_check` plays it after
+  that chapter if the usual gates are met (`can_switch_to("monika")`), else it retries after the next chapter.
+  It ends in `switch_offer("monika")`. Each playthrough is different. Tune the gates after playtesting.
+
 ## Next steps
 1. All four routes now have a first draft. The user playtests everything in the real game; fix what they report.
 2. Then lengthen every route toward the 5 to 6 hour target (each is about 20,000 to 29,000 words now, against

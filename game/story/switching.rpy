@@ -15,6 +15,9 @@ default left_state = {}       # girl -> "gentle" or "abrupt"
 default switch_pending = None
 default legacy_played = []
 default act2_ch = 1
+default monika_pull_ch = 5
+default monika_pull_style = "schedule"
+default monika_pull_done = False
 
 init python:
     def can_switch_to(girl):
@@ -34,9 +37,15 @@ init python:
 # ---------------------------------------------------------------
 label act2_driver:
     $ act2_ch = 1
+    # Monika never steals anyone loudly. She steers. When and how is random each playthrough.
+    $ monika_pull_ch = renpy.random.randint(3, 8)
+    $ monika_pull_style = renpy.random.choice(["schedule", "note", "errand"])
+    $ monika_pull_done = False
     while act2_ch <= 9:
         $ switch_pending = None
         call route_chapter(route, act2_ch)
+        if not switch_pending:
+            call monika_pull_check
         if switch_pending:
             call switch_execute(switch_pending)
             $ switch_pending = None
@@ -385,4 +394,64 @@ label ending_mixed:
     "It's Tuesday. It was Tuesday before, and it's Tuesday again, and I'm sitting in the middle of five chairs with nobody left to pull one out for."
     call residual
     call afr_end("Half and Half")
+    return
+
+# ---------------------------------------------------------------
+# Monika's pull. Random chapter (3 to 8) and random style each playthrough.
+# It only plays on the three routes that are not hers, and only when the usual gates are met.
+# If the gates are not met at the chosen chapter, it is tried again after the next chapter.
+# ---------------------------------------------------------------
+label monika_pull_check:
+    if route == "monika" or monika_pull_done:
+        return
+    if act2_ch < monika_pull_ch:
+        return
+    if not can_switch_to("monika"):
+        return
+    $ monika_pull_done = True
+    call expression "monika_pull_" + monika_pull_style
+    call switch_offer("monika")
+    return
+
+label monika_pull_schedule:
+    $ cur_name = route.capitalize()
+    scene bg corridor
+    with wipeleft_scene
+    play music t8
+    "There's a new sheet on the corkboard. It isn't the big colourful one from before. It's small, in pencil, and it only has my name on it."
+    "The boxes are different. Fewer of them. Wider. Every one of them has been left a little blank, and in the corner, in her small neat handwriting: 'Flexible. Ask me.'"
+    show monika 1a zorder 2 at t11
+    m 1a "I hope you don't mind. I moved a few things so you'd have more room. I thought you looked tired."
+    "She says it so kindly that I can't find anything to push against. It's a gift. It's also, I notice, a gift that happens to remove [cur_name]'s Thursday."
+    m 1b "You don't have to use it. It's just there. Like a door that's been left on the latch."
+    hide monika
+    return
+
+label monika_pull_note:
+    $ cur_name = route.capitalize()
+    scene bg residential_day
+    with wipeleft_scene
+    play music t8
+    "There's a green sticky note on my front door. It's the same green as the ones at the club, and it's stuck dead centre, at exactly my eye level."
+    "'You looked like you could use a quiet evening. No agenda. If you'd like company, I'll be at the usual bench by six. If not, I understand completely. M.'"
+    "I stand there, with the note on my finger. It's very polite. It's so polite that it's hard to see where the weight is."
+    show monika 1a zorder 2 at t11
+    m 1a "Oh! I wasn't expecting you to find it so fast. I was just passing."
+    "She's holding a paper bag from the bakery. It's got two pastries in it. She doesn't try to explain the second one."
+    "I think of [cur_name], and the plans we had. I think of the bench."
+    hide monika
+    return
+
+label monika_pull_errand:
+    $ cur_name = route.capitalize()
+    scene bg club_day
+    with wipeleft_scene
+    play music t8
+    show monika 1a zorder 2 at t11
+    m 1a "Oh good, you're here. Would you mind carrying something for me? It's only a box. It looks heavier than it is."
+    "It's heavier than it looks. We carry it down three flights, and across the courtyard, and along a path I've never used. She talks the whole way, easily, about nothing. About a teacher who hums. About a cat. I realise, halfway, that I'm laughing."
+    m 1b "Thank you. That was exactly what I needed."
+    "I put the box down. It isn't anywhere in particular. There's nothing to deliver. She looks at the box, and then at me, and does me the courtesy of looking a bit embarrassed."
+    m 1c "Fine. I just wanted an hour. I know it's not the done thing. I know you're in the middle of something with [cur_name]."
+    hide monika
     return
