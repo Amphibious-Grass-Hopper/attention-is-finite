@@ -91,55 +91,8 @@ label act3_monika:
     scene black
     with dissolve_scene_full
     "Act 3: Fracture"
-    scene bg club_day
-    with dissolve_scene_full
-    play music t9
-    show monika 1d zorder 2 at t11
-    "Festival morning. Monika is the only one setting up. She has been for some time."
-    m "I can't get them to load in the right order. Arrive. I meant arrive."
-    menu:
-        "Take half the list.":
-            mc "Give me two names."
-            m 1c "You'd carry that?"
-            mc "You've been carrying four."
-        "Tell her she always knows what to do.":
-            mc "You always know what to do."
-            $ control += 2
-            m 1k "Yes. Of course I do."
-            "She turns back to the board, alone, and starts rubbing."
-        "Ask how long she's been doing this.":
-            mc "How long have you been doing this?"
-            $ aware += 1
-            m 1c "Count the eraser marks. Then stop, please, because I couldn't."
-
-    m 2a "I could lock the door. Just the two of us on stage. Nobody else gets hurt if nobody else is there."
-    menu:
-        "Leave it unlocked.":
-            mc "Leave it unlocked. Please."
-            "She keeps her hand on the key until the hand gets tired. Then she gives the key to me."
-        "Lock it.":
-            mc "...Lock it, then."
-            $ control += 2
-            call flicker
-            m 1a "Click."
-        "Ask if that's what she wants, or what's easiest.":
-            mc "Is that what you want, or just what's easiest?"
-            $ aware += 1
-            m 1d "Nobody's asked me to tell those apart."
-
-    m 1a "So. Where does that leave us?"
-    menu:
-        "Partners. You don't get to decide alone.":
-            mc "Partners. You don't get to decide alone."
-            if control >= 6:
-                call ending_monika_bad
-            else:
-                call ending_monika_partner
-        "You're in charge. Do what you think is best.":
-            mc "You're in charge. Do what you think is best."
-            call ending_monika_bad
-        "Tell her you're listening, not him." if aware >= 2:
-            call ending_monika_true
+    call monika_ch10
+    call monika_ch11
     return
 
 label ending_monika_partner:
@@ -147,15 +100,7 @@ label ending_monika_partner:
     show monika 1d zorder 2 at t11
     m "A veto. On the president."
     mc "On the eraser."
-    scene bg residential_day
-    with dissolve_cg
-    play music t2
-    show monika 1a zorder 2 at t11
-    "We walk the long way. She still isn't sure the second half of the street will be there."
-    m "Sayori cried today. I didn't fix it."
-    mc "How was that?"
-    m 1c "Horrible. She hugged me afterwards."
-    m 1a "I don't know what comes next. That's new. I think I'm allowed to hate it and keep it."
+    call monika_after("partner")
     call residual
     call afr_end("Attempted Healthy")
     return
@@ -166,13 +111,7 @@ label ending_monika_bad:
     scene black
     with dissolve_cg
     "Three names are removed from the register, neatly, with a ruler."
-    scene bg club_day
-    with dissolve_cg
-    show monika 1a zorder 2 at t11
-    "A spotlight where the window was. Two chairs. No door."
-    m "Welcome to the literature club! What a good turnout."
-    m "Now ask me how my day was. Like last time."
-    "I ask. She has the answer ready. She will have it ready every time."
+    call monika_after("bad")
     call afr_end("Control")
     return
 
@@ -186,16 +125,19 @@ label ending_monika_true:
         "I want it to last.":
             mc "I want it to last."
             m 1a "Then we build it small enough to keep, and you don't pretend you're always here."
+            call monika_after("partnership")
             call afr_end("Meta: Partnership")
         "I want the truth.":
             mc "I want the truth."
             m 1c "I don't know if I love you or if I love being the one you can't look away from."
             m "I'd like time to find out. Will you let that be unfinished?"
+            call monika_after("honest")
             call afr_end("Meta: Honest Minutes")
         "I want to be able to leave.":
             mc "I want to be able to leave."
             m 1c "...Okay."
             "She opens the door herself, and holds it."
+            call monika_after("adjourned")
             call afr_crack("Meeting adjourned. Thank you for coming.")
             call afr_end("Meta: Adjourned")
     return
