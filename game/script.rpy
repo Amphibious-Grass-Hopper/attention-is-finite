@@ -49,6 +49,9 @@ label start:
     $ y8_pushed = 0
     $ y9_accepted_gift = False
     $ y9_asked_about_drawer = False
+    $ y10_stance = ""
+    $ y10_key_used = False
+    $ y11_heard_her_read = False
     $ invited_natsuki = False
     $ walked_home = True
     $ visited = []

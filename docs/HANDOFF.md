@@ -11,12 +11,12 @@
 - Act 1 is about 8,000 words on one path. Target per route is 5 to 6 hours (about 75,000 to
   90,000 words), later 10 to 12 hours.
 
-## Yuri route (started)
-- Plan in `docs/yuri_outline.md`. Chapters 1 to 9 written (`yuri_ch1..9.rpy`, with Yuri's poem game in
-  `minigame_poem.rpy`). The driver loops chapters 1 to 9; Act 3 and the endings are still the
-  old short `act3_yuri` and `ending_yuri_*`, then the old `act3_yuri` and endings, until chapters 10 to 12 (Festival Eve, Festival, After) exist. Note: Yuri ch8 is an overwhelmed-day scene
-  handled with care (listening good, fixing bad); the 'cut' stays symbolic and never refers to self-harm.
-- Chapter 1 uses local labels (`.book`, `.tea`, ...) for its pick-two menu. Lint accepted them.
+## Yuri route (first draft complete)
+- Plan in `docs/yuri_outline.md`. Chapters 1 to 12 written (`yuri_ch1..12.rpy`), with Yuri's poem game in
+  `minigame_poem.rpy`. The driver loops chapters 1 to 9. `act3_yuri` (in `route_yuri.rpy`) calls ch10 (Festival Eve)
+  and ch11 (Festival), which end in an ending label. Each ending calls `yuri_after(kind)` from ch12.
+- Yuri ch8 is an overwhelmed-day scene handled with care (listening good, fixing bad); the 'cut' stays symbolic
+  and never refers to self-harm. The user will darken and finalise the special endings after all routes are built.
 
 ## Next steps
 1. Review and polish Sayori's route after the user's playtest (voices, Ch 8 tone, endings), then lengthen it
