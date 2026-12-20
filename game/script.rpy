@@ -89,6 +89,9 @@ label start:
     $ m10_door = ""
     $ m10_stayed_late = False
     $ m11_took_stage = False
+    $ monika_pull_ch = 5
+    $ monika_pull_style = "schedule"
+    $ monika_pull_done = False
     $ invited_natsuki = False
     $ walked_home = True
     $ visited = []
