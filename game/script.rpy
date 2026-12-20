@@ -1,5 +1,8 @@
 # Attention Is a Finite Resource - entry point
 
+# Set True only by the automatic test harness, so the name prompt is skipped there.
+define afr_testing = False
+
 label start:
     $ anticheat = persistent.anticheat
     $ chapter = 0
@@ -95,12 +98,24 @@ label start:
     $ invited_natsuki = False
     $ walked_home = True
     $ visited = []
+    $ d4_chosen = ""
     $ switches = []
     $ left_girls = []
     $ left_state = {}
     $ switch_pending = None
     $ legacy_played = []
     $ act2_ch = 1
+
+    if not afr_testing:
+        "Before we begin..."
+        python:
+            player = renpy.input("What's your name?", default=persistent.playername or "", length=12, allow=" abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-'").strip()
+        while not player:
+            python:
+                player = renpy.input("You'll need a name. What should everyone call you?", default="", length=12, allow=" abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-'").strip()
+        $ persistent.playername = player
+    else:
+        $ player = persistent.playername or "Test"
 
     call act1_day0
     call act1_day1
@@ -118,5 +133,7 @@ label start:
     elif mixed_ending_ready():
         call ending_mixed
     else:
+        if route not in ["sayori", "natsuki", "yuri", "monika"]:
+            $ route = favourite()
         call expression "act3_" + route
     return

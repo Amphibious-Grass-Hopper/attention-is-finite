@@ -35,7 +35,10 @@ label afr_crack(line):
 
 init python:
     def favourite():
-        return max(attention, key=attention.get)
+        """The girl with the most attention. If several are tied, one is picked at random."""
+        top = max(attention.values())
+        tied = [g for g in ["sayori", "natsuki", "yuri", "monika"] if attention[g] == top]
+        return renpy.random.choice(tied)
 
 # ---------------------------------------------------------------
 # Free-time hub: the player chooses who to spend each slot with.
@@ -44,6 +47,7 @@ init python:
 default girls = ["sayori", "natsuki", "yuri", "monika"]
 default neglect = {"sayori": 0, "natsuki": 0, "yuri": 0, "monika": 0}
 default visited = []
+default d4_chosen = ""
 default walked_home = True
 default hub_left = 0
 default hub_pick = ""
