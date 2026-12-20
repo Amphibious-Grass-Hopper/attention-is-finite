@@ -11,7 +11,7 @@ label yuri_ch9:
     "I only notice because I'm a messy person, and it's a little strange to have a tidier bag than I started with."
     "On Thursday I find a folded note tucked into the zip pocket, in tiny, careful writing: 'I took the mint wrapper. I'm sorry. I'll explain if you want. Please don't be cross.'"
     "I read it twice. Then I go and find her."
-    scene bg class_day
+    scene bg library
     with wipeleft_scene
     show yuri 1u zorder 2 at t11
     "She's at the back of the library, in the green lamplight, with her hands in her lap. She's clearly been waiting. She stands up when I come in, and then sits down again, and then stands, as though she isn't sure which she's allowed."

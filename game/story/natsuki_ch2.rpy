@@ -15,7 +15,7 @@ label natsuki_ch2:
     n 1l "It's... fine. It's not hard to find. I should have said. I should have made a map."
     "She says it with such stiff honesty that I almost laugh. She turns away and shoves the key in the lock, with more force than the lock needs."
 
-    scene bg kitchen
+    scene bg cooking_room
     with wipeleft_scene
     "The room smells of old spice and floor polish, and a faint ghost of toast. It's all steel counters and hanging pans, with a row of tall windows that let in a pale square of sunlight. It's the first time I've seen her in a space that's entirely hers."
     "She unpacks the bags in a swift, practised way, every item landing in its place. Flour, sugar, eggs, a small glass bottle of vanilla, a bag of strawberries so red they look painted."
@@ -51,7 +51,7 @@ label natsuki_ch2:
     "The first batch goes in at ten past eleven. She sets the timer, and stands in front of the oven, watching it, as if she can influence the rising by force of will. The light through the windows falls on the counter in long gold bars."
     "For a few minutes, neither of us speaks. There's the low tick of the oven, and a bird somewhere outside. I realise I've been holding my breath."
     "I look at her, in profile. There's a smudge of flour across her cheekbone. She hasn't noticed. Her face, with nobody watching it, is soft and absorbed and not at all the face she shows the club."
-    scene bg kitchen
+    scene bg cooking_room
     with dissolve_scene_full
     show natsuki 1c zorder 2 at t11
     "The timer goes. She opens the oven, and a wave of heat and vanilla rolls out, and the tray comes out, and she looks at it, and her face falls."

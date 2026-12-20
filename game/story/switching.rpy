@@ -103,6 +103,7 @@ label switch_execute(new):
     $ route = new
     $ attend(new, 2)
     call expression "bridge_" + new
+    call jealousy_spike(new, old, "switch%d" % len(switches))
     return
 
 # ---------------------------------------------------------------

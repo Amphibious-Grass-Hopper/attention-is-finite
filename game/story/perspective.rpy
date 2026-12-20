@@ -14,7 +14,29 @@ transform persp_small:
     align (0.5, 0.5)
     zoom persp_zoom
 
+screen persp_caption(txt):
+    zorder 150
+    text txt xalign 0.5 yalign 0.06 size 28 color "#ffffff" outlines [(2, "#000000", 0, 0)]
+
+# Before we cut to someone else's head, the player gets a reason, taken from what is really happening.
+label persp_leadin(who):
+    if who not in girls:
+        return
+    $ pl_name = who.capitalize()
+    $ pl_top = max(attention.values())
+    if attention[who] >= pl_top and attention[who] > 0:
+        "[pl_name] hasn't left my head all day. I keep wondering what she's thinking right now."
+    elif neglect[who] >= 2:
+        "I realise I've barely spoken to [pl_name] lately. I wonder what that looks like from where she's standing."
+    elif attention[who] == 0:
+        "I don't think I've really spoken to [pl_name] properly yet. I wonder what the day looked like to her."
+    else:
+        "My thoughts keep drifting to [pl_name], and how today must have looked from her side."
+    "For a moment, I can almost see it."
+    return
+
 label persp_in(who):
+    call persp_leadin(who)
     stop music fadeout 1.5
     scene black
     with Dissolve(0.8)
@@ -23,9 +45,12 @@ label persp_in(who):
     $ renpy.pause(2.6, hard=True)
     scene black
     with Dissolve(0.8)
+    $ pi_cap = who.capitalize() + ", a little later"
+    show screen persp_caption(pi_cap)
     return
 
 label persp_back:
+    hide screen persp_caption
     scene black
     with Dissolve(0.6)
     show persp_mc at persp_small
@@ -77,7 +102,7 @@ label persp_monika_day1:
 # ---------------------------------------------------------------
 label persp_sayori_day2:
     call persp_in("sayori")
-    scene bg sayori_bedroom
+    scene bg sayori_room
     with dissolve_scene_full
     play music t2
     "The sky is heavy again. It does that sometimes, like someone's put a damp blanket over the whole town and forgotten to take it off."
@@ -109,7 +134,7 @@ label persp_sayori_day2:
 # ---------------------------------------------------------------
 label persp_natsuki_day3:
     call persp_in("natsuki")
-    scene bg kitchen
+    scene bg natsuki_kitchen
     with dissolve_scene_full
     play music t8
     "Home is quiet in the way that means don't make it louder. I take my shoes off by the door and line them up properly, because it's easier to have them neat than to explain them."
@@ -141,7 +166,7 @@ label persp_natsuki_day3:
 # ---------------------------------------------------------------
 label persp_yuri_day4:
     call persp_in("yuri")
-    scene bg bedroom
+    scene bg yuri_bedroom
     with dissolve_scene_full
     play music t6
     "The candle is nearly down to the wick, and I've forgotten to light the lamp. I like reading by one small flame. It makes the rest of the room leave me alone."

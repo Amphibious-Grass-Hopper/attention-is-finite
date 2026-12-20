@@ -4,7 +4,7 @@ default ch10_stance = ""
 default ch10_stayed_late = False
 
 label sayori_ch10:
-    scene bg club_day
+    scene bg club_festival
     with dissolve_scene_full
     play music t8
     "The night before the festival, the club room looks the way a stage looks from the wings. Every banner is up. Every desk has a little card on it. The poems are laid out in a row, in order, ready to be read."

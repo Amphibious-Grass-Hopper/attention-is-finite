@@ -42,7 +42,7 @@ label sayori_ch5:
             mc "It's Friday."
             s 1l "Is it? Yes. Of course. I know that. I just, forget which one we're in."
 
-    scene bg residential_day
+    scene bg park_day
     with wipeleft_scene
     "The park is smaller than I remember, and quieter. The swings are still there, a pair of them, hanging in a row. The chains are rusted, and one seat is lower than the other."
     "There's a puddle under each swing, perfectly round. I can see the sky in both."
@@ -152,7 +152,7 @@ label sayori_ch5:
             s 1h "It feels like more."
             s 1x "Like I keep getting handed the same afternoon and told to enjoy it."
 
-    scene bg house
+    scene bg sayori_house_out
     with wipeleft_scene
     "At the gate she turns and walks backwards, the way she does, one step, two, three. The gnome watches over her shoulder with its puddle of a hat."
     show sayori 1a zorder 2 at t11

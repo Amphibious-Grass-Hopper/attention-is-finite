@@ -41,7 +41,7 @@ label sayori_ch7:
         jump ch7_shop
 
 label ch7_shop:
-    scene bg residential_day
+    scene bg store_day
     with wipeleft_scene
     play music t7
     "I get to the stationery shop at five to ten, and the others are already outside under the awning, huddled against a thin drizzle."
@@ -81,14 +81,14 @@ label ch7_shop:
     jump ch7_poem
 
 label ch7_house:
-    scene bg house
+    scene bg sayori_house_out
     with wipeleft_scene
     play music t7
     "Sayori's house is the one next to mine, and I've crossed that gap so many times that my feet do it without me. Today I stop at the gate anyway."
     "The curtains are drawn in her room. The garden's got that look gardens get when nobody's looked at them for a few days."
     "Her mum opens the door before I knock. She has a tea towel over one shoulder and her eyes look worried and relieved at the same time."
     "She doesn't say much. She just says, 'She'll be glad,' and steps aside."
-    scene bg sayori_bedroom
+    scene bg sayori_room
     with dissolve_scene_full
     show sayori 1l zorder 2 at t11
     "Sayori is sitting on the floor with her back against the bed, wearing an oversized jumper that I think was mine once. Her hair isn't brushed. There's a half-built sandcastle of cushions around her, as if she meant to make a fort and lost interest."

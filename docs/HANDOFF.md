@@ -79,3 +79,9 @@ The user builds a ZIP with Build Distributions, then the Mac friend extracts it 
 - Riskier jobs: drafting whole chapters. If you do, give it `docs/style.md`, the outline and the
   previous chapter, and keep chapters short.
 - When Claude is back, ask it to review `git diff full-draft..local-draft` before merging.
+
+
+## Second playtest batch (status)
+- Done: jealousy spikes after big choices (jealousy.rpy), perspective lead-in and caption, perspective cards at 0.67 size, route perspective scenes for Natsuki ch3/ch8/ch9 now depend on the choices made, 38 custom backgrounds installed (see docs/art_shotlist.md).
+- Still to do: make the other route perspective scenes (Sayori, Yuri, Monika) depend on choices; semi-random girls' own poems with relevant reactions; audit every "Ask why" menu so it re-asks; audit hard-coded affection numbers.
+- Not tested in the real game: jealousy scenes, perspective caption, name prompt, new backgrounds.

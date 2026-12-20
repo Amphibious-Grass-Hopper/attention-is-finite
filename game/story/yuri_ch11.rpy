@@ -55,7 +55,7 @@ label yuri_ch11:
     "In the afternoon, when the crowds have thinned and the paper lanterns are limp in the heat, she finds me by the stairs. She's holding her shoebox, and a small brass key I hadn't realised she'd taken back."
     show yuri 1u zorder 2 at t11
     y 1u "Would you come to the library? One more time. I know it's silly. I just... I want to do this where it started."
-    scene bg club_day
+    scene bg library
     with wipeleft_scene
     "The library's empty. The sound of the festival comes through the windows, thinned out, like music from a long way off. The green lamp's lit. The corner's waiting."
     show yuri 1a zorder 2 at t11

@@ -109,12 +109,17 @@ label natsuki_ch3:
 
 label persp_natsuki_ch3:
     call persp_in("natsuki")
-    scene bg bedroom
+    scene bg natsuki_bedroom
     with Dissolve(0.5)
     play music t7
     "I always draw the background girl last. It's a habit. I don't know why I do it. She's never in the plan. She's never in the script. She just turns up, at the end of the day, on a stool in the corner, and looks out."
     "I've started to think she might be me. Not a character. Just a bit of me that I couldn't fit anywhere else, so she sits in the margin, and waits."
-    "He noticed her. He's the first. I want to say that I don't care, that it's just a manga, that anyone can look. But my chest's going like a drum, and I'm sitting on my bed with my knees pulled up, and I can't remember the last time I felt this seen."
+    if n3_said_about_panel == "bread":
+        "He remembered the bit with the dough. The bit nobody ever mentions. He's the first. I want to say that I don't care, that it's just a manga, that anyone can look. But my chest's going like a drum, and I'm sitting on my bed with my knees pulled up, and I can't remember the last time I felt this seen."
+    elif n3_said_about_panel == "cry":
+        "He said it got to him. A manga about bread. I told him he was lying and he wasn't, and now I don't know where to put my hands. My chest's going like a drum."
+    else:
+        "He argued with me about the first volume for ten minutes, like it mattered. Nobody argues with me like it matters. I'm sitting on my bed with my knees pulled up, and my chest's going like a drum."
     "It's really annoying. I'd like it to stop. I'd like it to never stop."
     "I take out my pencil, and I add a tiny bubble beside her, and I write in it: 'Thanks.' And then I rub it out, because it's too much. And then I draw it again, smaller."
     call persp_back

@@ -44,7 +44,7 @@ label yuri_after(kind):
         y 1u "It's only us now. It's what you said you wanted."
         "I did say that. I remember saying it. I don't remember what I meant."
     elif kind == "held":
-        scene bg club_day
+        scene bg library
         with dissolve_cg
         "The library, late. The lamp is low. The line in the corner is a clear bright seam now, and it doesn't frighten me."
         show yuri 1a zorder 2 at t11

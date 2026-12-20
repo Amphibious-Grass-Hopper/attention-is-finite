@@ -84,6 +84,12 @@ label persp_monika_natsuki9:
     "The quiet ones, the late ones, the ones who've left a space. It's not cruel. It's just where the weight is lightest."
     "I could put the things back. I've done it before. I know where each of them goes. I stand in front of that shelf in the empty club room, with a jar in each hand, and I realise I'm not sure it would be kind."
     "If I put them back, she'll count again. She'll count the same loop for the same three weeks. I could give her the shelf, and take away the one thing that's actually changed."
+    if n9_confronted:
+        "He told her he'd noticed too. I watched the moment it became real for her. I couldn't take it back, and I couldn't make it smaller."
+    elif n9_helped_search:
+        "He offered to help her look. It was kind, and it was exactly the wrong thing, because there's nothing to find."
+    else:
+        "He stood there while she counted, and he didn't say a word. I don't know if that was kindness or if he just didn't know what to say."
     "I put the jar down, and I leave. It's a kind of mercy, I tell myself. I'm becoming good at telling myself things."
     call persp_back
     return

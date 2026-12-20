@@ -4,7 +4,7 @@ default n10_stance = ""
 default n10_saw_cards = False
 
 label natsuki_ch10:
-    scene bg kitchen
+    scene bg cooking_room
     with dissolve_scene_full
     play music t7
     "The night before the festival, every light in the cooking room is on. I can see it from the end of the corridor, a yellow square of warmth in a long dark building, with steam on the windows and the faint, deep smell of baking that seeps out under the door."

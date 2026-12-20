@@ -79,7 +79,7 @@ label .read:
 
 label .shelf:
     $ attend("yuri", 1)
-    scene bg corridor
+    scene bg library
     with wipeleft_scene
     "The library's at the end of a corridor I've never walked down. It smells of dust and old paper and radiator, and the light slants through tall windows in long pale bars."
     show yuri 1a zorder 2 at t11

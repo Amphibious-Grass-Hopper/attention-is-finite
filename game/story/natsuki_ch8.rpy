@@ -2,6 +2,7 @@
 
 default n8_listened = 0
 default n8_pushed = 0
+default n8_said_np = False
 
 label natsuki_ch8:
     scene bg residential_day
@@ -15,7 +16,7 @@ label natsuki_ch8:
     scene bg corridor
     with wipeleft_scene
     "I find her at the cooking room at half past six. The door's unlocked. The light's on in the kitchen, a single, yellow rectangle in the dusk, and the windows are fogged from the inside."
-    scene bg kitchen
+    scene bg cooking_room
     with wipeleft_scene
     show natsuki 1g zorder 2 at t11
     "She's sitting on the floor, with her back against the cupboards and her knees up. She's still in her school uniform. Her hair's come out of its ties. In front of her there's a cooling rack of cupcakes, every one of them perfect, and she isn't touching any."
@@ -50,6 +51,7 @@ label natsuki_ch8:
     menu:
         "Say it's not pathetic. Listen.":
             mc "It's not pathetic. It's a really sensible thing to do. You found somewhere safe."
+            $ n8_said_np = True
             $ n8_listened += 2
             $ attend("natsuki", 2)
             n 1g "...Safe."
@@ -86,7 +88,7 @@ label natsuki_ch8:
         "She pulls herself up, finally, and starts to clear the plates. She's a little steadier. She still isn't looking at me, but she says, 'Thanks. For coming,' to the sink."
 
     call persp_natsuki_ch8
-    scene bg kitchen
+    scene bg cooking_room
     with dissolve_scene_full
     show natsuki 1c zorder 2 at t11
     "We lock up together. She tries the door twice, and a third time. Outside, the night is clear and very cold, with every star out."
@@ -116,13 +118,18 @@ label natsuki_ch8:
 
 label persp_natsuki_ch8:
     call persp_in("natsuki")
-    scene bg kitchen
+    scene bg cooking_room
     with Dissolve(0.5)
     play music t7
     "The tiles are cold through my skirt. There's sugar on my sleeve. I can hear the oven ticking as it cools. These are the things I'm holding on to."
     "He's sitting across from me, and he isn't fixing anything. He's just there. He's holding a plate in both hands as if he's afraid to put it down."
     "I keep waiting for him to say the thing. The one people always say. 'It'll be fine.' 'Have you tried?' 'You should.' I've got my answer ready. I've had it ready for years."
-    "He doesn't say it. He says, 'It's not pathetic.' And the answer I've been holding goes soft and runs out of my hands."
+    if n8_said_np:
+        "He doesn't say it. He says, 'It's not pathetic.' And the answer I've been holding goes soft and runs out of my hands."
+    elif n8_pushed > n8_listened:
+        "He says the thing. Not the whole thing, but enough of it. He means well. I nod, and the answer I've been holding stays exactly where it is, in my hands, and I put it away again."
+    else:
+        "He doesn't say it. He doesn't say much of anything, and the answer I've been holding gets heavier, and then, slowly, it goes soft."
     "I don't know what to do with a person who does that. I think I'll have to keep him. I'm going to pretend that I didn't think that."
     call persp_back
     return

@@ -99,6 +99,7 @@ label start:
     $ walked_home = True
     $ visited = []
     $ d4_chosen = ""
+    $ jl_done = []
     $ switches = []
     $ left_girls = []
     $ left_state = {}
