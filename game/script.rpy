@@ -61,6 +61,15 @@ label start:
     $ n5_helped_count = False
     $ n5_moved_things = False
     $ n6_agreed_to_share = False
+    $ n7_walked_her = False
+    $ n7_asked_about_home = False
+    $ n8_listened = 0
+    $ n8_pushed = 0
+    $ n9_confronted = False
+    $ n9_helped_search = False
+    $ n10_stance = ""
+    $ n10_saw_cards = False
+    $ n11_opened_door = False
     $ invited_natsuki = False
     $ walked_home = True
     $ visited = []
