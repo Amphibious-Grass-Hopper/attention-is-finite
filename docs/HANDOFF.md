@@ -18,6 +18,11 @@
 - Yuri ch8 is an overwhelmed-day scene handled with care (listening good, fixing bad); the 'cut' stays symbolic
   and never refers to self-harm. The user will darken and finalise the special endings after all routes are built.
 
+## Natsuki route (in progress)
+- Plan in `docs/natsuki_outline.md`. Chapters 1 to 6 written (`natsuki_ch1..6.rpy`), plus Natsuki's poem game in
+  `minigame_poem.rpy`. From chapter 7 the driver falls back to the old short `act2_natsuki` once, then the old
+  `act3_natsuki` and endings, until chapters 7 to 12 exist.
+
 ## Next steps
 1. Review and polish Sayori's route after the user's playtest (voices, Ch 8 tone, endings), then lengthen it
    toward the 5 to 6 hour target (about 22,000 words now of a 75,000 to 90,000 target).
