@@ -18,10 +18,12 @@
 - Yuri ch8 is an overwhelmed-day scene handled with care (listening good, fixing bad); the 'cut' stays symbolic
   and never refers to self-harm. The user will darken and finalise the special endings after all routes are built.
 
-## Natsuki route (in progress)
-- Plan in `docs/natsuki_outline.md`. Chapters 1 to 6 written (`natsuki_ch1..6.rpy`), plus Natsuki's poem game in
-  `minigame_poem.rpy`. From chapter 7 the driver falls back to the old short `act2_natsuki` once, then the old
-  `act3_natsuki` and endings, until chapters 7 to 12 exist.
+## Natsuki route (first draft complete)
+- Plan in `docs/natsuki_outline.md`. Chapters 1 to 12 written (`natsuki_ch1..12.rpy`), with Natsuki's poem game in
+  `minigame_poem.rpy`. The driver loops chapters 1 to 9. `act3_natsuki` (in `route_natsuki.rpy`) calls ch10 and
+  ch11, which end in an ending label. Each ending calls `natsuki_after(kind)` from ch12.
+- Natsuki's home life is handled gently and by implication (ch7, ch8). Listening helps; fixing and pity do not.
+  Ch8 suggests a trusted adult. Keep it that way. The user will finalise the dark and special endings after all routes.
 
 ## Next steps
 1. Review and polish Sayori's route after the user's playtest (voices, Ch 8 tone, endings), then lengthen it
