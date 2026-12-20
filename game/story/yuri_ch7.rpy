@@ -10,7 +10,7 @@ label yuri_ch7:
     "It's raining on Saturday, the steady grey kind that has no plans to stop. I stand at the end of a street I've never walked down, holding an umbrella with a bent spoke and a slip of paper with an address in tiny, curved handwriting."
     "She asked me in the margin of the book, three days ago. 'Would you like to come to my house? My mother's out. I'd make tea. You can say no. You can say it by not writing anything.'"
     "I wrote 'yes' so hard that the pencil nearly went through the page."
-    scene bg house
+    scene bg yuri_house
     with wipeleft_scene
     "Her house is narrow and tidy, with a porch light that's come on early and a doormat that says nothing at all. Before I've knocked, the door opens. She must have been standing behind it."
     show yuri 1u zorder 2 at t11
@@ -20,7 +20,7 @@ label yuri_ch7:
     y 2a "It's... I mean, thank you for coming. It's very small."
     "It's not small. It's full. There are books in every room, in neat leaning towers, on the stairs, on the sideboard, under a window seat. The whole place smells of paper and bergamot."
 
-    scene bg bedroom
+    scene bg yuri_bedroom
     with dissolve_scene_full
     "Her room is at the top of the stairs. She hesitates with her hand on the door, as though it might not be a good idea, and then pushes it open all at once, so she can't take it back."
     "It's neat in a way that feels deliberate. The bed is made, the desk is clear, and every book on the shelf is lined up by height. The window looks out on rain and a long grey wall. On the sill there's a single candle, unlit, in a saucer."

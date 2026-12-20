@@ -4,7 +4,7 @@ default y2_fed_cat = False
 default y2_took_book = False
 
 label yuri_ch2:
-    scene bg residential_day
+    scene bg city_street_day
     with dissolve_scene_full
     play music t6
     "Saturday, and the bookshop is at the bottom of a street that I've walked past a hundred times without ever really seeing. It's narrow, with a bay window piled with paperbacks, and a bell over the door that rings a half-second late."
@@ -18,7 +18,7 @@ label yuri_ch2:
     y 1a "Me too."
     "She holds the door. The bell rings, a beat late, and a smell of old paper and warm dust spills out into the street."
 
-    scene bg corridor
+    scene bg bookshop
     with wipeleft_scene
     "Inside, it's all shelves, from the floor to a ceiling I can barely see, with a rolling ladder, and green-shaded lamps, and a tiny staircase that goes nowhere. Yuri goes quiet, the way people do in churches."
     "A grey cat is lying on top of a stack of atlases like a draped coat. It opens one eye as we pass, and shuts it again, unimpressed."
@@ -74,7 +74,7 @@ label yuri_ch2:
             "I don't know if it's true. I don't think it matters."
 
     # The tearoom
-    scene bg kitchen
+    scene bg cafe_day
     with wipeleft_scene
     "The tearoom has four tables and one waiter, who looks about sixteen and keeps dropping his pen. We get the window table. The window's slightly steamed."
     show yuri 1a zorder 2 at t11

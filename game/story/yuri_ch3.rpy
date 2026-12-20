@@ -103,7 +103,7 @@ label yuri_ch3:
 
 label persp_yuri_ch3:
     call persp_in("yuri")
-    scene bg bedroom
+    scene bg yuri_bedroom
     with Dissolve(0.5)
     play music t6
     "I wrote it in pencil, because pencil can be taken back. I'm good at taking things back. I'm much worse at leaving them."

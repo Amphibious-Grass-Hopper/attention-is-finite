@@ -35,7 +35,7 @@ label sayori_ch2:
             s 1k "...Just us?"
             s 4r "Okay. Just us. I'll try to make it good."
 
-    scene bg club_day
+    scene bg bakery
     with wipeleft_scene
     "The bakery is on the little street behind the station, wedged between a dry cleaner and a shop that sells nothing but umbrellas."
     "It smells of warm sugar and butter before you even get the door open. Inside there's a glass counter, three tables, and a chalkboard that says STRAWBERRY SEASON in swirling pink letters."

@@ -15,7 +15,7 @@ label monika_ch7:
     mc "What is this place?"
     m 1b "A piano room. I found it in the first week. The key's in the office, behind the register. Nobody else asks for it."
     "She opens the door. It sticks, then gives. Inside, there's a dust sheet over something large, and a window with the blind half down, so the light comes in as long yellow stripes."
-    scene bg club_day
+    scene bg piano_room
     with dissolve_scene_full
     "She pulls the sheet off with a small flourish, and dust goes up like a startled bird. The piano underneath is old and black and very well kept. There's a pencil on the music stand, and a pile of loose pages, held down by a paperweight shaped like a green glass leaf."
     show monika 1a zorder 2 at t11

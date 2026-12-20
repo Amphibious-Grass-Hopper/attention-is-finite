@@ -14,7 +14,7 @@ label yuri_ch5:
     "She walks a half-step ahead of me, with the key held in front of her like a small lantern. She doesn't speak. I think she's listening to the building."
     y 1a "It's quieter than it should be. Can you hear it? There's usually a hum. From the lights. It's stopped."
     "I listen. She's right. It's quiet in a thick way, like snow on the ground, or the pause before somebody speaks."
-    scene bg club_day
+    scene bg library
     with wipeleft_scene
     "The library's in near-darkness when we reach it. She doesn't turn on the main lights. She switches on one green-shaded lamp at the far end, and the books around it come up out of the dark like the heads of swimmers."
     y 2a "I come here to think. Not to read. It's different. I come here to feel where it's thin."

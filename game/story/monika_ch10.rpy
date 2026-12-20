@@ -4,7 +4,7 @@ default m10_door = ""
 default m10_stayed_late = False
 
 label monika_ch10:
-    scene bg club_day
+    scene bg club_festival
     with dissolve_scene_full
     play music t8
     "The night before the festival, the club room looks like a stage set. Paper lanterns on a string. A banner that says WELCOME in four colours. A table of snacks arranged by height. Everything is exactly where the sheet says it should be."

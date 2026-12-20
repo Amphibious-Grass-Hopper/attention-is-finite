@@ -147,7 +147,7 @@ label d1_walk_together:
     scene bg residential_day
     with dissolve_cg
     "She's halfway down the street before the words reach me."
-    scene bg house
+    scene bg sayori_house_out
     with wipeleft_scene
     "Her house is next to mine, close enough that our gutters nearly touch. I watch her cross the little front garden."
     show sayori 1a zorder 2 at t11
@@ -165,7 +165,7 @@ label d1_walk_alone:
     "The street is quiet without her. I realise I've been listening for the sound of her humming, even though she isn't here."
     "I try to remember why I said no. I had a reason, I think. It was probably small."
     "The corner comes up. I walk past it quickly, like it's something I shouldn't stare at."
-    scene bg house
+    scene bg sayori_house_out
     with wipeleft_scene
     "Her house is next to mine. I'm halfway across the front garden when I notice the porch light is already on."
     show sayori 1a zorder 2 at t11

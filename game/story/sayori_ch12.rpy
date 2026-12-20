@@ -61,7 +61,7 @@ label sayori_after(kind):
         "At the corner she stops, and she turns, and she looks straight out of the world."
         s 1x "Thank you for looking."
     else:
-        scene bg sayori_bedroom
+        scene bg sayori_room
         with dissolve_cg
         "It's a quiet morning. There's no alarm. The light comes through the curtains in a plain stripe on the floor."
         show sayori 1l zorder 2 at t11

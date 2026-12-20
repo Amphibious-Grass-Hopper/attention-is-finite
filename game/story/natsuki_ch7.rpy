@@ -15,7 +15,7 @@ label natsuki_ch7:
     mc "I'll find out."
     "She stares at me with the exasperated look of a woman who's lost an argument she started. Then she turns on her heel, and says, over her shoulder, 'Keep up, then.'"
 
-    scene bg residential_day
+    scene bg riverbank_day
     with wipeleft_scene
     "The canal path is narrow and green and smells of wet stone. The water's very still. There are ducks, and a bike with no front wheel, and a bench with a plaque nobody's cleaned. She walks fast, with her hands in her pockets, and I match her pace without being asked."
     "For a while we don't talk. It's the comfortable kind of quiet, with the sound of our feet and the faint slap of water against the bank. I notice that she walks nearer to me than she did the first week."

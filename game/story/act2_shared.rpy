@@ -42,6 +42,7 @@ label act2_open:
             $ route = "monika"
     $ attend(route, 3)
     "I sit down. Three other chairs are pushed in, all at once."
+    call jealousy_spike(route, None, "chair")
     return
 
 # A short visit to someone who isn't the primary girl

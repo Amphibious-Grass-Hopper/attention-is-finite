@@ -55,6 +55,7 @@ label act1_day4:
 
     $ d4_chosen = _return
     call d4_others(d4_chosen)
+    call jealousy_spike(d4_chosen, None, "day4")
     call d4_goodbyes
     call d4_slip
     call d4_end

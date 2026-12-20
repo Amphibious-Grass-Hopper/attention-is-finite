@@ -30,7 +30,7 @@ label sayori_ch8:
     "She keeps her voice low. 'It's one of her quiet days. She's been in bed since morning. I didn't want to push.'"
     "She says it like she's asking whether she did the right thing. I nod, and I hope I'm right, because I don't know."
 
-    scene bg sayori_bedroom
+    scene bg sayori_room
     with dissolve_scene_full
     "The room is dim, with the curtains closed and one lamp on low. Sayori is lying on her side facing the wall, with the duvet pulled up to her ear. The shape of her under it is so small."
     "On the pillow beside her is the green notebook, shut. On the bedside table, a glass of water that hasn't been touched."
@@ -96,7 +96,7 @@ label sayori_ch8:
         "Eventually she sits up, a little, and takes a sip of water without being asked. It's a small thing. Her mum, when I pass her in the hall later, glances at the glass and says, 'She hasn't done that all day.'"
 
     call persp_sayori_ch8
-    scene bg sayori_bedroom
+    scene bg sayori_room
     with dissolve_scene_full
     show sayori 1l zorder 2 at t11
     "Before I leave, Sayori catches my sleeve. Her grip is weak, but it holds."
@@ -133,7 +133,7 @@ label sayori_ch8:
 
 label persp_sayori_ch8:
     call persp_in("sayori")
-    scene bg sayori_bedroom
+    scene bg sayori_room
     with Dissolve(0.5)
     play music t6
     "He's sitting on the floor by my bed and not saying anything. I keep waiting for it to be awkward, and it isn't."

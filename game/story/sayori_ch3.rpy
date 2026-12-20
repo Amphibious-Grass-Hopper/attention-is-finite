@@ -21,7 +21,7 @@ label sayori_ch3:
     mc "There's a rule?"
     s 4a "Rainy day rules. I'll tell you when we're inside."
 
-    scene bg house
+    scene bg sayori_house_out
     with wipeleft_scene
     "Her front garden looks smaller in the rain, the flowerbeds sagging and the little gnome by the gate holding a puddle in its hat."
     "She finds her key on the fourth try. The door opens before she can use it."
@@ -34,7 +34,7 @@ label sayori_ch3:
     "Then she says there's soup, and goes to put it on."
     "I know that look. I think I've worn it too."
 
-    scene bg sayori_bedroom
+    scene bg sayori_room
     with wipeleft_scene
     play music t2
     "Sayori's room is smaller than I remember, and fuller. Posters cover half the walls, slightly crooked, as though she hung them up while jumping."
@@ -108,7 +108,7 @@ label sayori_ch3:
     "Downstairs, a pan clatters. Her mum calls up that the soup is ready, and I realise we've been sitting here long enough for the window to go grey."
     stop music fadeout 3.0
 
-    scene bg kitchen
+    scene bg sayori_kitchen
     with wipeleft_scene
     "The soup is tomato, with torn pieces of bread floating in it. Her mum puts three bowls on the table, then gets a fourth out, then puts it back, a little embarrassed."
     "Nobody mentions it. It's not worth mentioning."
@@ -120,7 +120,7 @@ label sayori_ch3:
 
 label persp_sayori_ch3:
     call persp_in("sayori")
-    scene bg sayori_bedroom
+    scene bg sayori_room
     with dissolve_scene_full
     play music t2
     "He's gone. The room feels different when he leaves, the way a house does when a clock stops. Quieter, and a bit too big."
