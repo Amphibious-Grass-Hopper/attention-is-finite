@@ -52,6 +52,15 @@ label start:
     $ y10_stance = ""
     $ y10_key_used = False
     $ y11_heard_her_read = False
+    $ natsuki_done = []
+    $ n2_helped_whisk = False
+    $ n2_ate_burnt = False
+    $ n3_returned_book = False
+    $ n3_said_about_panel = ""
+    $ n4_swapped_notebook = False
+    $ n5_helped_count = False
+    $ n5_moved_things = False
+    $ n6_agreed_to_share = False
     $ invited_natsuki = False
     $ walked_home = True
     $ visited = []

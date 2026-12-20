@@ -268,3 +268,75 @@ label yuri_reply_poem:
         + "Please keep " + yw[5] + ".\nI'm not asking for more than that.\nI'm asking for exactly that.")
     $ Poem("yuri", text=yr_text, title="Reply").show()
     return
+
+# ---------------------------------------------------------------
+# Natsuki's version: her words lean "cute" (safe, decorative) or "honest" (what she really means).
+define natsuki_rounds = [
+    ("Today the club room smelled like ___.", [
+        ("vanilla", "cute"), ("warm bread", "cute"),
+        ("a house with the heating on", "honest"), ("somewhere I'd like to stay", "honest"),
+        ("burnt sugar and a thirteenth cake", None)]),
+    ("My favourite thing is ___.", [
+        ("cupcakes with faces", "cute"), ("the last page of a good volume", "cute"),
+        ("a quiet kitchen", "honest"), ("someone staying", "honest"),
+        ("a shelf with room left on it", None)]),
+    ("When you read my poem, don't ___.", [
+        ("laugh", "cute"), ("say it's cute", "cute"),
+        ("look away", "honest"), ("tell me I'm fine", "honest"),
+        ("count the lines", None)]),
+    ("I'm not being ___.", [
+        ("soft", "cute"), ("weird", "cute"),
+        ("brave", "honest"), ("angry, I'm being scared", "honest"),
+        ("watched", None)]),
+    ("If I could keep one thing, it would be ___.", [
+        ("this tin", "cute"), ("the good icing", "cute"),
+        ("this afternoon", "honest"), ("the person beside me", "honest"),
+        ("the space on the shelf", None)]),
+    ("Please ___.", [
+        ("take a cupcake", "cute"), ("don't make a thing of it", "cute"),
+        ("stay a bit longer", "honest"), ("ask me again", "honest"),
+        ("leave me a seat", None)]),
+]
+
+label natsuki_poem_game(day):
+    $ pg_lines = []
+    $ nw = []
+    $ np_cute = 0
+    $ np_honest = 0
+    $ pg_glitch = 0
+    $ pg_i = 0
+    scene bg notebook
+    with dissolve_scene_full
+    "I stare at the page. Beside me, Natsuki's pencil's going quickly, and then stopping, and then going again. She's got her arm curled round her paper like a wall."
+    while pg_i < len(natsuki_rounds):
+        $ pg_stem = natsuki_rounds[pg_i][0]
+        $ pg_opts = list(natsuki_rounds[pg_i][1])
+        $ renpy.random.shuffle(pg_opts)
+        call screen afr_wordpick(pg_i + 1, len(natsuki_rounds), pg_stem, pg_opts, pg_lines)
+        $ pg_pick = pg_opts[_return]
+        $ pg_lines.append(pg_stem.replace("___", pg_pick[0]))
+        $ nw.append(pg_pick[0])
+        python:
+            if pg_pick[1] == "cute":
+                np_cute += 1
+            elif pg_pick[1] == "honest":
+                np_honest += 1
+            else:
+                pg_glitch += 1
+        $ pg_i += 1
+    $ noticed += pg_glitch
+    $ attend("natsuki", 1)
+    $ Poem("", text="\n".join(pg_lines), title="For Natsuki, Day %d" % day, color="#000000").show()
+    scene bg club_day
+    with dissolve_scene_full
+    return
+
+label natsuki_reply_poem:
+    $ nr_text = ("The room smelled like " + nw[0] + ".\nI wasn't going to say so.\nI'm saying so.\n\n"
+        + "My favourite thing is " + nw[1] + ".\nThat's not a joke, so don't laugh.\n\n"
+        + "When you read my poem, don't " + nw[2] + ".\nI wrote that in a hurry.\nI rubbed it out. I wrote it again.\n\n"
+        + "I'm not being " + nw[3] + ".\nI'm just tired of pretending I'm not.\n\n"
+        + "If I could keep one thing, it would be " + nw[4] + ".\nObviously I wouldn't say that out loud.\n\n"
+        + "Please " + nw[5] + ".\nThat's the whole poem.\nThat's all I wanted to ask.")
+    $ Poem("natsuki", text=nr_text, title="Reply").show()
+    return
