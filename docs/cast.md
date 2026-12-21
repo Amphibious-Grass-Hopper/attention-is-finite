@@ -26,8 +26,8 @@ A pose comes with its expression (for example happy is the raised hand), so a se
 | barista | Barista | Recurring | Cafe | done (4) |
 | cafe_owner | Cafe owner | Recurring | Cafe | done (4) |
 | waitress | Cafe waitress | Recurring | Cafe | done (4) |
-| conductor | Train conductor | Minor | Train station | in progress (scenes written) |
-| station_attendant | Station attendant | Minor | Train station | in progress (scenes written) |
+| conductor | Train conductor | Minor | Train station | done (5: neutral, clipboard, serious, happy, surprised) |
+| station_attendant | Station attendant (female) | Minor | Train station | done (6: sad, clipboard, surprised, neutral, happy, laughing) |
 | principal | Principal | Recurring | School staff | |
 | english_teacher | English teacher | Recurring | School staff | |
 | maths_teacher | Maths teacher | Minor | School staff | |
@@ -52,4 +52,7 @@ A pose comes with its expression (for example happy is the raised hand), so a se
 Characters show under their role name (for example "Store clerk") until they introduce themselves. When a character says their name in the story, write `$ cast_intro("store_clerk", "Haruka")` and every later line shows that name.
 
 ## Where the finished sets are used so far
-store_clerk and store_manager: Sayori chapter 7 (shop till). waitress, cafe_owner, barista: Yuri chapter 2 (tearoom). conductor, station_attendant: Act 1 Day 4 (station detour, shared) and Yuri chapter 6 (platform 2). yuri_mum: Yuri chapter 6. These scenes are written already and show the sprites automatically as soon as the files exist in game/mod_assets/sprites. Everyone else: not yet written into a scene.
+store_clerk and store_manager: Sayori chapter 7 (shop till). waitress, cafe_owner, barista: Yuri chapter 2 (tearoom). conductor, station_attendant: Act 1 Day 4 (station detour, shared) and Yuri chapter 6 (platform 2). yuri_mum: Yuri chapter 6. The station scenes show the finished sprites; yuri_mum is written in already and will appear as soon as her sprite files exist. Everyone else: not yet written into a scene.
+
+## Parents (writing rule)
+Every girl has a real emotional bond with her parents. They love their child, notice more than they say, and are protective in their own way (for example Yuri's mum is guarded with her daughter's friends because she knows how people have treated Yuri, and warms once she trusts someone). Never write a parent as only an obstacle or only a rescuer.
