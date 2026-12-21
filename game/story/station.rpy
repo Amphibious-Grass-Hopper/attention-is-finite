@@ -7,7 +7,7 @@ label d4_station:
     play music t3
     "I'm not sure how I end up at the station. It isn't on the way home. I'd normally notice a thing like that, and I'm noticing it now, a little late, with the ticket gates already in front of me."
     $ afr_cameo("station_attendant", "uniform", "neutral", "left")
-    "A man in a station coat is leaning on the gate with the patience of someone who has watched a great many people be slightly lost."
+    "A woman in a navy station uniform is standing by the gate with a clipboard, and the patience of someone who has watched a great many people be slightly lost."
     station_attendant "You look like you've come for the board. Everybody stares at the board."
     "Above the gates the departures board has a row for every ten minutes. Every row says 4:12."
     menu:
@@ -15,17 +15,17 @@ label d4_station:
             mc "Why does every line say 4:12?"
             $ aware += 1
             $ afr_cameo("station_attendant", "uniform", "surprised", "left")
-            station_attendant "Does it? ...Huh. It's been doing that since spring. I keep reporting it. They keep telling me it's fine."
-            "He says it so mildly that it takes me a second to feel how strange it is."
+            station_attendant "Does it? ...Huh. It's been doing that since spring. I keep reporting it, and they keep telling me it's fine."
+            "She says it so mildly that it takes me a second to feel how strange it is."
         "Say you're only passing through.":
             mc "I'm just passing through."
             $ afr_cameo("station_attendant", "uniform", "happy", "left")
-            station_attendant "Everyone is. That's the whole job, standing here while they do."
+            station_attendant "Everyone is. That's the whole job. I stand here while they do."
         "Don't say anything. Watch the clock.":
             "The clock over the gates says 4:12. The second hand ticks forward. I wait, and it ticks forward again, and the minute doesn't change."
             "I'm not sure I'm allowed to have noticed."
     $ afr_cameo("conductor", "uniform", "serious", "right")
-    "A whistle goes somewhere beyond the platform, long and flat. A conductor in a white-gloved uniform steps out onto the empty tracks side, and checks a watch he doesn't look at."
+    "A whistle goes somewhere beyond the platform, long and flat. A conductor in a white-gloved uniform steps out beside the empty tracks, and checks a watch he doesn't look at."
     conductor "Last call for the 4:12. Doors closing."
     station_attendant "That's the third last call this afternoon."
     $ afr_cameo("conductor", "uniform", "happy", "right")
@@ -75,13 +75,47 @@ label yuri_station:
     y 3a "There. That's one. A thin place. Did you hear how everything stopped, just for a moment?"
     "I did. I don't say it. I just nod, and she lets out a breath as if I'd said it for her."
     $ afr_cameo_hide("conductor")
-    $ afr_cameo("yuri_mum", "casual", "happy", "left")
-    "Then the second carriage door opens, and a woman steps off with a canvas bag of books, humming. Yuri's whole body goes soft and bright."
-    yuri_mum "There you are. And this is the young man who made you laugh at the table."
-    y 1u "Mum, I told you that in confidence."
-    yuri_mum "Everything you tell me is in confidence. That's why I repeat it to strangers."
-    "She takes my hand in both of hers for a second, firm and warm, and looks at me as if I were a book she means to finish."
-    yuri_mum "Thank you for waiting with her. She'd never ask."
+    $ afr_cameo("yuri_mum", "casual", "neutral", "left")
+    "Then the second carriage door opens, and a woman steps off with a canvas bag of books, humming under her breath. Yuri goes soft and bright all at once, and takes two quick steps forward."
+    yuri_mum "There you are."
+    "She holds Yuri by both shoulders and looks at her for a long moment, checking something. Her thumb straightens a strand of hair. Then her gaze moves to me, and cools by exactly one degree."
+    yuri_mum "And you are...?"
+    mc "[player]. From the literature club."
+    yuri_mum "Mm. Yuri's mentioned a few people from the literature club."
+    "She says it politely. Behind the politeness there's a kind of closed door, the kind that's been pushed against before."
+    yuri_mum "Some of them meant well. I've found that isn't quite the same thing."
+    y 3a "Mum."
+    "Yuri's face has gone pink to the ears. I think she's embarrassed, and I think she's also, just slightly, braced, as if she's heard this before from the other side."
+    menu:
+        "Say you understand why she'd be careful.":
+            mc "That's fair. I'd be careful too."
+            $ y6_mum_trust += 2
+            $ afr_cameo("yuri_mum", "casual", "surprised", "left")
+            yuri_mum "...Well. That's not what people usually say."
+        "Tell her you're not going anywhere.":
+            mc "I'm not going anywhere. I just wanted her to have someone waiting."
+            $ y6_mum_trust += 1
+            yuri_mum "That's a very large promise for a train platform."
+            mc "I know. I meant it anyway."
+        "Make a joke about how scary the questions are.":
+            mc "Yuri warned me about the questions. I think I'm already losing."
+            yuri_mum "Mm. We'll see."
+            "She doesn't smile. It isn't unkind. It's just that she's keeping the real smile for later, and I haven't earned it yet."
+    if y6_mum_trust >= 1:
+        $ afr_cameo("yuri_mum", "casual", "happy", "left")
+        "Something in her shoulders lets go, a very small amount, like a coat being unbuttoned one button."
+        yuri_mum "She wouldn't have asked you to come, you know. She never asks. I raised a daughter who apologises to furniture."
+        y 2a "That was one time."
+        yuri_mum "It was a chair, and you said 'excuse me'."
+        "Yuri laughs, a real one, before she can stop it. Her mother looks at the sound the way you'd look at the first flower of the year."
+        yuri_mum "Thank you for waiting with her. I mean that."
+        "She leans in and fixes Yuri's hairclip, which didn't need fixing, and Yuri leans into her hand for half a second without seeming to know she's done it."
+        $ attend("yuri", 1)
+    else:
+        yuri_mum "Thank you for waiting with her. We should go. It's a long walk with these books."
+        "She says it kindly enough. But she keeps one hand on Yuri's back the whole time, a little like a wall."
+        y 1u "...I'm sorry. She's like that. She's seen people be unkind, and she doesn't forget it."
+        mc "It's all right. It's the right way to be."
     "Yuri says goodbye at the barrier, and she looks back once. I don't think she means to."
     $ afr_cameo_hide("yuri_mum")
     hide yuri

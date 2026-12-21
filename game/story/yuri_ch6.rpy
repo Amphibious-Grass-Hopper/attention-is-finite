@@ -1,6 +1,7 @@
 # Yuri route, Chapter 6: Equal Shares
 
 default y6_agreed_to_share = False
+default y6_mum_trust = 0
 
 label yuri_ch6:
     scene bg club_day

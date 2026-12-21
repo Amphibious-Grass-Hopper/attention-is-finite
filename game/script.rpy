@@ -46,6 +46,7 @@ label start:
     $ y5_stayed_late = False
     $ y5_said_hello = False
     $ y6_agreed_to_share = False
+    $ y6_mum_trust = 0
     $ y7_went_to_house = False
     $ y7_reaction = ""
     $ y8_listened = 0
