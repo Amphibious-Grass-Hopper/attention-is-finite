@@ -113,10 +113,16 @@ init python:
 label afr_class_exercise(day):
     $ ce_entry = renpy.random.choice(afr_stems)
     $ ce_opts = afr_make_options(ce_entry)
+    $ afr_cameo("english_teacher", "uniform", "neutral", "right")
+    english_teacher "Right, everyone. One line each, out loud. Not the best line, the first one that turns up. I'll stay quiet, and you can all be brave."
+    "She says it kindly. I'm fairly sure she says it to the same clock every term."
     call screen afr_wordpick(1, 1, ce_entry[0], ce_opts, [], "Finish the line")
     $ ce_pick = ce_opts[_return]
     $ ce_quote = ce_entry[0].replace("___", ce_pick[0])
     $ ce_girl = ce_pick[1]
+    $ afr_cameo("english_teacher", "uniform", "happy", "right")
+    english_teacher "Thank you. Hold on to that one."
+    $ afr_cameo_hide("english_teacher")
     "I say it out loud before I can second-guess it. '[ce_quote]'"
     if ce_girl is None:
         $ noticed += 1

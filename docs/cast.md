@@ -56,3 +56,12 @@ store_clerk and store_manager: Sayori chapter 7 (shop till). waitress, cafe_owne
 
 ## Parents (writing rule)
 Every girl has a real emotional bond with her parents. They love their child, notice more than they say, and are protective in their own way (for example Yuri's mum is guarded with her daughter's friends because she knows how people have treated Yuri, and warms once she trusts someone). Never write a parent as only an obstacle or only a rescuer.
+
+## Family bonds (decided by the author)
+- Sayori's mum: warm and watchful. Notices, checks, never pushes.
+- Natsuki's father: controlling and frightening; the abuse is implied, never shown (a quiet voice on the phone, a deadline, a girl who braces). Natsuki's mother and the home stay in the background. Keep it implied and non-graphic, and never make it a "twist". Adults who can help (a counsellor, a teacher) are offered in the story.
+- Monika's parents: wealthy, proud, arrogant, focused on money and image; they have grown away from her. They are not cartoon villains: a mother who straightens a ribbon and then checks her watch, a father who measures everything by how it looks on an application.
+- Yuri's mum: guarded with her daughter's friends because of how people have treated Yuri, warm once she trusts someone.
+
+## School staff scenes written so far
+English teacher: the classroom exercise in Act 1 (Days 1 and 3). Principal: Monika chapter 6 (the perfect timetable). Receptionist: Yuri chapter 5 (the sign-out sheet that always says 6:12). Maths teacher: Sayori chapter 8 (notices she is missing, offers a counsellor and an open door).
