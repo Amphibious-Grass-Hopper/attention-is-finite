@@ -1,0 +1,137 @@
+# Students: a lunchtime scene in Act 1, Day 2, and festival-morning cameos in every route.
+# Sprites: student_<kind>_uniform_<expression>.png (see docs/cast.md). Scenes run without them.
+
+define afr_gname = {"sayori": "Sayori", "natsuki": "Natsuki", "yuri": "Yuri", "monika": "Monika"}
+
+# ---------------------------------------------------------------
+# Act 1, Day 2: lunch in the classroom. Called from act1_day2.rpy just before the club scene.
+label d2_classroom:
+    scene bg class_day
+    with wipeleft_scene
+    "At lunch the classroom turns into a market. Desks get shoved together, lunchboxes snap open, and three conversations run over the top of each other. One of them is about me. I find that out when I hear my name."
+    $ afr_cameo("student_outgoing", "uniform", "happy", "left")
+    $ afr_cameo("student_sarcastic", "uniform", "crossed", "right")
+    "A boy with untidy blond hair leans over my desk like we've known each other for years. A second boy, dark-haired and bored, stays leaning on the wall behind him with his arms folded."
+    student_outgoing "Hey! You're the one who joined the Literature Club, right? Everyone's been wondering."
+    menu:
+        "Yeah, a few days ago.":
+            mc "Yeah. A few days ago."
+            $ afr_cameo("student_outgoing", "uniform", "laughing", "left")
+            student_outgoing "Knew it! I'm Daichi, by the way. Window seat. Say hi sometimes, I get lonely."
+        "Why, is that strange?":
+            mc "Why? Is that strange?"
+            $ afr_cameo("student_outgoing", "uniform", "smile", "left")
+            student_outgoing "A bit! Nobody joins a club this late. Nobody joins that club at all. I'm Daichi, anyway. Window seat."
+    $ cast_intro("student_outgoing", "Daichi")
+    $ afr_cameo("student_sarcastic", "uniform", "smirk", "right")
+    student_sarcastic "He's asking because he's nosy. I'm asking because I'd like to know whether you've noticed the clock."
+    mc "The clock?"
+    $ afr_cameo("student_sarcastic", "uniform", "crossedsmirk", "right")
+    student_sarcastic "Five to four. It's been five to four since Monday. Hiro. I sit behind him, so I see everything he copies."
+    $ cast_intro("student_sarcastic", "Hiro")
+    $ afr_cameo("student_outgoing", "uniform", "neutral", "left")
+    $ fav = favourite()
+    if attention[fav] > 0:
+        if fav == "sayori":
+            student_outgoing "You and Sayori walk in together every morning. That's sweet. I'm not teasing. Okay, I'm teasing a bit."
+        elif fav == "natsuki":
+            student_outgoing "Natsuki glared at me yesterday because I looked at her cupcakes. I think she likes you, though. She glares at you less."
+        elif fav == "yuri":
+            student_outgoing "Yuri talked to you in the corridor. She doesn't talk in corridors. I've been here two years and I've never heard it."
+        else:
+            student_outgoing "Monika waved at you from the stairs. She knows everybody's name. It's a bit scary, honestly."
+        "I laugh because it seems like the right thing to do. I'm not sure whether he's teasing me, or counting."
+    $ afr_cameo("student_shy", "uniform", "neutral", "center")
+    "Somebody is standing very still at the end of my desk. I don't know how long she's been there. A girl with long dark hair, holding her lunchbox in both hands."
+    student_shy "Um. Sorry. It was five to four yesterday too. I noticed. I thought it was just me."
+    $ afr_cameo("student_shy", "uniform", "hair", "center")
+    student_shy "I'm Mio. I sit behind you, mostly. Well. Sometimes in front. It changes."
+    $ cast_intro("student_shy", "Mio")
+    "She smiles a very small apology, and then she's gone before I can answer. The boys have started arguing about whether a clock can be 'committed' to a time. I look at the wall."
+    "The hands haven't moved. I can't decide whether that's strange, or whether I've just stopped expecting them to."
+    $ afr_cameo_hide("student_outgoing")
+    $ afr_cameo_hide("student_sarcastic")
+    $ afr_cameo_hide("student_shy")
+    return
+
+# ---------------------------------------------------------------
+# Festival morning: three of the six students, picked at random, each get a short moment.
+# Called from every route's chapter 11, so each playthrough shows a different crowd.
+label festival_crowd:
+    $ fc_picks = renpy.random.sample(["outgoing", "athletic", "artistic", "academic", "sarcastic", "shy"], 3)
+    $ fc_i = 0
+    $ rg = afr_gname[route]
+    while fc_i < 3:
+        $ fc_who = fc_picks[fc_i]
+        call expression "fc_" + fc_who
+        $ fc_i += 1
+    "The crowd closes up behind the last of them, like water. For a second I can't remember which of them I spoke to first."
+    return
+
+label fc_outgoing:
+    $ afr_cameo("student_outgoing", "uniform", "laughing", "center")
+    student_outgoing "[player]! There's a queue at your club's table. An actual queue! Go on, [rg]'s been looking over everyone's heads for someone, and I've decided it's you."
+    mc "Is she? Are you sure?"
+    $ afr_cameo("student_outgoing", "uniform", "smile", "center")
+    student_outgoing "I'm sure about everything. I'm usually wrong, but I'm completely sure."
+    "He goes off through the bunting with his arms in the air, and I'm still smiling after he's gone."
+    $ afr_cameo_hide("student_outgoing")
+    return
+
+label fc_sarcastic:
+    $ afr_cameo("student_sarcastic", "uniform", "crossed", "center")
+    student_sarcastic "Welcome to the festival of the clock that doesn't move. Mind the lanterns."
+    mc "What about them?"
+    $ afr_cameo("student_sarcastic", "uniform", "smirk", "center")
+    student_sarcastic "They blink in the same order every time. I counted. Don't count, you'll never stop. That's the joke."
+    "He doesn't laugh. I look up at the nearest string of lanterns, and then I make myself look away."
+    $ afr_cameo_hide("student_sarcastic")
+    return
+
+label fc_shy:
+    $ afr_cameo("student_shy", "uniform", "neutral", "center")
+    student_shy "Um. Hello. Sorry, I'm... I'm in the queue. Behind you. I think I always am."
+    mc "Always?"
+    $ afr_cameo("student_shy", "uniform", "surprised", "center")
+    student_shy "Oh, no, I just mean... the queue. For the cupcakes. Sorry."
+    "She goes pink, and half-bows, and drifts back into the crowd. I'm almost positive the queue she meant was shorter a moment ago."
+    $ afr_cameo_hide("student_shy")
+    return
+
+label fc_academic:
+    if cn_student_academic == "Student":
+        $ afr_cameo("student_academic", "uniform", "book", "center")
+        student_academic "Programme? I proofread it. Rina. Page three has the same wrong line on every copy, and I can't find where I put it."
+        $ cast_intro("student_academic", "Rina")
+    else:
+        $ afr_cameo("student_academic", "uniform", "book", "center")
+        student_academic "Programme? Page three has the same wrong line on every copy."
+    mc "Which line?"
+    $ afr_cameo("student_academic", "uniform", "annoyed", "center")
+    student_academic "That's the thing. When I read it, it's right. It's only wrong when someone else does."
+    "She pushes her glasses up and presses a programme into my hand. I read page three, and there's nothing wrong with it. I think."
+    $ afr_cameo_hide("student_academic")
+    return
+
+label fc_athletic:
+    $ afr_cameo("student_athletic", "uniform", "wave", "center")
+    student_athletic "Heads up! Banner coming through! Sorry, sorry, that's me, I'm Aya, athletics, I knock things over."
+    $ cast_intro("student_athletic", "Aya")
+    $ afr_cameo("student_athletic", "uniform", "happy", "center")
+    student_athletic "You're in the Literature Club, yeah? Everyone's whispering about it. It's the only door in the building where people are all being very polite."
+    mc "Is that bad?"
+    $ afr_cameo("student_athletic", "uniform", "neutral", "center")
+    student_athletic "I don't know. Nobody's polite on festival day. That's what makes it weird."
+    $ afr_cameo_hide("student_athletic")
+    return
+
+label fc_artistic:
+    $ afr_cameo("student_artistic", "uniform", "sketch", "center")
+    student_artistic "Hold still a second. I drew you in the margin earlier. It's not weird, it's just where you were."
+    mc "Can I see?"
+    $ afr_cameo("student_artistic", "uniform", "surprised", "center")
+    student_artistic "I... don't know if I should. You've got people standing behind you. I didn't mean to draw them. They kept turning up."
+    $ cast_intro("student_artistic", "Sora")
+    "He shows me a corner of the page and then folds it away. I catch a pencil outline of my own shoulders, and four lines, standing very straight, behind them."
+    $ afr_cameo_hide("student_artistic")
+    return
