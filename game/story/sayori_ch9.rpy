@@ -144,7 +144,10 @@ label persp_monika_ch9:
     with Dissolve(0.5)
     play music t9
     "They're missing again. A blue manga. A little cup. It's the third time this week, and it's getting harder to put them back."
-    "I put them back. I always put them back. I'm the one who remembers where everything goes. It's the only thing I'm sure of."
+    if ch9_helped_tidy:
+        "I put them back. I always put them back. He helped her tidy yesterday, and I watched her smile at the shelf as if it were a trophy. That's when I stopped being sure I could stop her."
+    else:
+        "I put them back. I always put them back. I'm the one who remembers where everything goes. It's the only thing I'm sure of."
     "I count the club the way I always count. Four, and him. One of the four is doing the counting for me, now, and she's much better at it than I ever was."
     "I should stop her. I know exactly how. I wrote the thing that could. And I stand in the corridor with my hand on the door and I find I can't make myself press it."
     "Because she's right about one thing. There isn't enough of him to go round. There never was. I've known that since the very first loop."

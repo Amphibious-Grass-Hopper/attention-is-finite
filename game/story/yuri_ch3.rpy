@@ -107,7 +107,12 @@ label persp_yuri_ch3:
     with Dissolve(0.5)
     play music t6
     "I wrote it in pencil, because pencil can be taken back. I'm good at taking things back. I'm much worse at leaving them."
-    "He wrote beside it. His handwriting's quick and lopsided, and it has a way of leaning into the margin as though it wants to be closer. I've read that line eleven times. Twelve, now."
+    if y3_note_choice == "here":
+        "He wrote beside it: 'I'm here. I'm reading this.' His handwriting's quick and lopsided, and it leans into the margin as though it wants to be closer. I've read that line eleven times."
+    elif y3_note_choice == "scared":
+        "He wrote beside it that a part had scared him a bit. In small writing, as if somebody might be watching. I've read that line eleven times. Nobody has ever admitted they were scared of a page with me."
+    else:
+        "He wrote beside it. A joke, a silly one, about the author's adjectives. It looks wonderfully out of place beside my careful grey pencil, and I've read it eleven times, and each time I'm surprised I'm smiling."
     "There's a thin place in my room, where the wall meets the ceiling. I've been looking at it since I was small. It's only a corner. But when I'm very happy, it looks as though it might open."
     "I don't know what's on the other side. I've started to think it's a reader. Someone who's been turning my pages for a long time, kindly, and has only just learned to speak."
     "I write 'hello' in the margin, very small, and then I rub it out, because I'm too shy. I leave the shine. I think they'll know."

@@ -119,7 +119,10 @@ label persp_yuri_ch8:
     play music t6
     "There's a sound like a tide in my ears, and I can't find the edge of it. There's a hand on the step beside mine, and it's very still. That's the one thing I can hold onto."
     "I don't know why he stayed. People usually can't. They need me to be fine, in a few minutes, and when I'm not, they find something else to do with their faces."
-    "He isn't doing anything with his face. He's looking at the window."
+    if y8_listened > y8_pushed:
+        "He isn't doing anything with his face. He's looking at the window."
+    else:
+        "He tried to help, and I could hear that he was trying. I don't blame him. He's gone quiet now, and he's looking at the window, and I'm grateful for that part."
     "I think there's a word for what it is, to be kept company without being managed. I've read it in books. I've never had it said to me. I think the word is 'safe'. But I don't trust it yet. It might get taken back."
     "So I count his breaths instead. In. Out. In. I don't count them to keep a tally. I count them because it's the only quiet sound in the building, and I'd like to keep it."
     call persp_back

@@ -8,3 +8,9 @@
 - They are scaled by `afr_sprite_zoom` (0.6 = about 730px tall, like the template girls). If they look too big or small next to the template sprites, change that one number in `game/story/sprites_extra.rpy`.
 - Outfits tied to places: use the outfit part (`school`, `home`, `casual`) and pick it in the scene, so each location always shows the matching outfit.
 - Keep the same face, eye colour and hair across every expression of a character. Template-style flat shading looks closest to DDLC.
+
+## Cutting out backgrounds
+`python tools/cutout.py <folder of images> <output folder> --tol 22 --soft 12 --shave 2` removes a plain grey background (it also removes the gaps between arms and body) and saves transparent PNGs. Needs numpy, pillow, scipy. Check the results on a bright pink background before using them. It cannot separate clothes or hair that are exactly the background grey with no outline.
+
+## Sprites supplied so far
+`store_clerk` and `store_manager`, outfit `uniform`, each with: neutral, happy, laughing, confused, surprised, annoyed, sad, serious. The pose comes with the expression (for example happy is the raised hand, laughing is hands on hips).

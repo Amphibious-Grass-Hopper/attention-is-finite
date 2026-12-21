@@ -63,6 +63,14 @@ label ch7_shop:
     m 1a "Right. Sayori's resting. That's fine. Let's get everything we need, and we'll bring her back a present."
     "She says it so smoothly that I almost miss it. She never asked why."
     "We buy the paper, the paint, the ribbon. Natsuki picks out the exact right shade of pink without being asked, then pretends it's the nearest tin. I carry the bags. The drizzle thickens, and thins, and thickens."
+    show store_clerk uniform neutral zorder 1 at right
+    "The boy behind the till rings everything up without really looking at any of us. His name tag is turned round the wrong way, and he hasn't noticed."
+    store_clerk "That all of it? Do you want a bag?"
+    mc "We've got our own, thanks."
+    show store_clerk uniform happy zorder 1 at right
+    store_clerk "Good. Honestly, you're the first people today who didn't just buy one pen and leave."
+    "Natsuki mutters something about it being a very good pen shop. The boy grins, as if he's been told a secret, and goes back to the till."
+    hide store_clerk
     "At the till, Monika puts a hand on my sleeve. It's light and warm, and it lasts exactly one second longer than it should."
     m 2b "You came. I'm glad you did."
     menu:
