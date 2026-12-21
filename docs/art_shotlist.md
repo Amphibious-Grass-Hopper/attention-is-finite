@@ -4,9 +4,12 @@
 Convenience store inside (counter and aisle, day and evening), homes (bedroom, kitchen, living room, exterior) for Sayori, Natsuki, Yuri and Monika; bakery, bookshop, library, piano room; city street, riverbank, cafe, park, store, train station, courtyard, school entrance, stairs and roof (day and night where made).
 Image names are `bg <file name without extension>`, for example `scene bg natsuki_kitchen`.
 
-## Backgrounds still missing (fall back to template art until supplied)
-- cooking_room: school cooking room, steel counters, ovens, no people.
-- club_festival: the club room decorated for the festival, paper lanterns and stars, no people.
+## Backgrounds still missing
+- None for the story as written. Canteen and reception are being made by the user.
+
+## Latest supplied (Dec 21): cooking_room, club_festival, corridor_festival, festival_stage, counsellor_room, staff_room, train_interior
+- In use: cooking_room (Natsuki chapters 2, 8, 10), club_festival (Sayori and Monika chapter 10, all chapter 11 openings and club scenes), corridor_festival (chapter 11 corridors), festival_stage (Monika's chapter 11 readings).
+- Ready but not used yet: counsellor_room, staff_room, train_interior.
 
 ## Supplied but not yet used in the story
 Monika's four home scenes, the living rooms, train station, courtyard, school entrance, stairs and roof, and the night variants. Good places to use them are the Act 3 nights, switch bridge scenes and the endings.
@@ -21,3 +24,5 @@ Monika's four home scenes, the living rooms, train station, courtyard, school en
 7. staff_room: for the principal and teachers, Act 3.
 8. train_interior (evening): a carriage, for a later station follow-up.
 
+## Backgrounds wanted next
+canteen and reception (user is making them). Anything else will be listed here.

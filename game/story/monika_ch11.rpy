@@ -4,7 +4,7 @@
 default m11_took_stage = False
 
 label monika_ch11:
-    scene bg class_day
+    scene bg club_festival
     with dissolve_scene_full
     play music t7
     "The festival is loud and bright and a bit chaotic, which I think is the best sort. There are paper stars on the windows, and a queue of parents at the door, and a banner that has already come loose at one corner."
@@ -36,7 +36,7 @@ label monika_ch11:
     $ afr_cameo_hide("monika_mum")
     $ afr_cameo_hide("monika_dad")
 
-    scene bg club_day
+    scene bg festival_stage
     with dissolve_scene_full
     "The readings start at two. One by one, they stand. Sayori reads a short, light thing about rain and strawberries, and the audience laughs in the right places. She sits down, relieved, and glances at me with a tiny thumbs-up."
     "Natsuki's poem is about a cupcake that refuses to rise. It's funny, and then, in the last line, it isn't. She sits very fast, with her arms crossed, as if the applause were a weather system."
@@ -68,7 +68,7 @@ label monika_ch11:
     "The room claps, warmly. She smiles at them. She sits, and her hand, on the chair arm, is shaking very slightly."
     hide monika
 
-    scene bg corridor
+    scene bg corridor_festival
     with wipeleft_scene
     "At four, when the crowd thins, she finds me by the stairs. She's holding the green ribbon, with nothing on it. She must have taken the key off."
     show monika 1a zorder 2 at t11

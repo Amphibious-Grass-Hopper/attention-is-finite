@@ -55,9 +55,13 @@ init python:
     afr_bg("yuri_kitchen")
     afr_bg("yuri_living")
 
-    # No picture yet (see docs/art_shotlist.md): these fall back to the template
     afr_bg("cooking_room", "kitchen")
     afr_bg("club_festival", "club_day")
+    afr_bg("corridor_festival", "corridor")
+    afr_bg("festival_stage", "club_day")
+    afr_bg("counsellor_room", "club_day")
+    afr_bg("staff_room", "class_day")
+    afr_bg("train_interior", "station_day")
 
     # Old names kept so earlier scenes still work
     afr_bg("tearoom", "kitchen")
