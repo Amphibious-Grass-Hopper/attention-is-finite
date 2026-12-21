@@ -36,4 +36,4 @@ Tag = the name used in scripts and sprite file names (for example `sayori_mum_ho
 | yuri_mum | Yuri's mother |
 | yuri_dad | Yuri's father |
 
-The speaker names in `game/story/cast.rpy` are placeholders (for example "Store clerk"). Real names can replace them in one place.
+Characters show under their role name (for example "Store clerk") until they introduce themselves. When a character says their name in the story, write `$ cast_intro("store_clerk", "Haruka")` and every later line shows that name.
