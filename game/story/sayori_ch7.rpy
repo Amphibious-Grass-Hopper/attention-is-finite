@@ -62,7 +62,10 @@ label ch7_shop:
     "Monika arrives last, under a transparent umbrella that makes her look as if she's standing in a bubble. She takes in the three of us, counts, and her smile doesn't change at all."
     m 1a "Right. Sayori's resting. That's fine. Let's get everything we need, and we'll bring her back a present."
     "She says it so smoothly that I almost miss it. She never asked why."
-    "We buy the paper, the paint, the ribbon. Natsuki picks out the exact right shade of pink without being asked, then pretends it's the nearest tin. I carry the bags. The drizzle thickens, and thins, and thickens."
+    scene bg store_inside
+    with dissolve_scene_full
+    show monika 1a zorder 2 at t11
+    "Inside it smells of cardboard and new erasers. We buy the paper, the paint, the ribbon. Natsuki picks out the exact right shade of pink without being asked, then pretends it's the nearest tin. I carry the bags. The drizzle thickens, and thins, and thickens."
     show store_clerk uniform neutral zorder 1 at right
     "The boy behind the till rings everything up without really looking at any of us. His name tag is turned round the wrong way, and he hasn't noticed."
     store_clerk "That all of it? Do you want a bag?"
@@ -70,6 +73,12 @@ label ch7_shop:
     show store_clerk uniform happy zorder 1 at right
     store_clerk "Good. Honestly, you're the first people today who didn't just buy one pen and leave."
     "Natsuki mutters something about it being a very good pen shop. The boy grins, as if he's been told a secret, and goes back to the till."
+    show store_manager uniform serious zorder 1 at left
+    "A woman in a cardigan comes out from the back with a clipboard, takes one look at his name tag, and closes her eyes for exactly as long as it takes to not say anything."
+    store_manager "Turn that round. Please. Politely."
+    show store_manager uniform neutral zorder 1 at left
+    "He fixes it with a mumbled apology, and she gives us the small, tired smile of someone who has said that sentence before. Then she's gone again."
+    hide store_manager
     hide store_clerk
     "At the till, Monika puts a hand on my sleeve. It's light and warm, and it lasts exactly one second longer than it should."
     m 2b "You came. I'm glad you did."

@@ -6,6 +6,7 @@ Image names are `bg <file name without extension>`, for example `scene bg natsuk
 
 ## Backgrounds still missing (fall back to template art until supplied)
 - cooking_room: school cooking room, steel counters, ovens, no people.
+- store_inside: the stationery and convenience shop inside, shelves, a till counter, no people. (Falls back to the shop front picture until supplied.)
 - club_festival: the club room decorated for the festival, paper lanterns and stars, no people.
 
 ## Supplied but not yet used in the story
