@@ -44,6 +44,11 @@ init python:
     afr_bg("station_day")
     afr_bg("station_night")
     afr_bg("store_day")
+    afr_bg("store_counter_day")
+    afr_bg("store_counter_evening")
+    afr_bg("store_aisle_day")
+    afr_bg("store_aisle_evening")
+    afr_bg("store_inside", "store_counter_day")   # old name, kept
     afr_bg("store_evening")
     afr_bg("yuri_bedroom")
     afr_bg("yuri_house")
@@ -52,7 +57,6 @@ init python:
 
     # No picture yet (see docs/art_shotlist.md): these fall back to the template
     afr_bg("cooking_room", "kitchen")
-    afr_bg("store_inside", "store_day")
     afr_bg("club_festival", "club_day")
 
     # Old names kept so earlier scenes still work

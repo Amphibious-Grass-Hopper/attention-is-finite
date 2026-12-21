@@ -7,7 +7,7 @@ label sayori_ch7:
     scene bg corridor
     with dissolve_scene_full
     play music t6
-    "Sunday's plan has been on the corridor noticeboard all week, in Monika's neat handwriting. Stationery shop at ten, then lunch, then back to the club to start on the banners."
+    "Sunday's plan has been on the corridor noticeboard all week, in Monika's neat handwriting. The convenience store at ten, then lunch, then back to the club to start on the banners."
     "Everyone signed it. Even Yuri, who writes her name so small it looks like she hopes nobody will find it. I've been quietly looking forward to it, in the way you look forward to something that might not go wrong."
     "My phone buzzes against my leg while I'm still standing there."
     scene bg bedroom
@@ -44,7 +44,7 @@ label ch7_shop:
     scene bg store_day
     with wipeleft_scene
     play music t7
-    "I get to the stationery shop at five to ten, and the others are already outside under the awning, huddled against a thin drizzle."
+    "I get to the convenience store at five to ten, and the others are already outside under the awning, huddled against a thin drizzle."
     show natsuki 1c zorder 2 at t21
     show yuri 1a zorder 2 at t22
     "Natsuki is checking her phone for the third time, and trying to look as if she isn't. Yuri has a tote bag held tightly in both hands. She looks like she's mentally rehearsing the aisle layout."
@@ -62,17 +62,17 @@ label ch7_shop:
     "Monika arrives last, under a transparent umbrella that makes her look as if she's standing in a bubble. She takes in the three of us, counts, and her smile doesn't change at all."
     m 1a "Right. Sayori's resting. That's fine. Let's get everything we need, and we'll bring her back a present."
     "She says it so smoothly that I almost miss it. She never asked why."
-    scene bg store_inside
+    scene bg store_counter_day
     with dissolve_scene_full
     show monika 1a zorder 2 at t11
-    "Inside it smells of cardboard and new erasers. We buy the paper, the paint, the ribbon. Natsuki picks out the exact right shade of pink without being asked, then pretends it's the nearest tin. I carry the bags. The drizzle thickens, and thins, and thickens."
+    "Inside it hums with fridges and bright lights, and it smells faintly of warm bread. We find the paper, the paint and the ribbon in the one aisle that sells them, and we take them to the counter. Natsuki picks out the exact right shade of pink without being asked, then pretends it's the nearest tin. I carry the bags. The drizzle thickens, and thins, and thickens."
     show store_clerk uniform neutral zorder 1 at right
     "The boy behind the till rings everything up without really looking at any of us. His name tag is turned round the wrong way, and he hasn't noticed."
     store_clerk "That all of it? Do you want a bag?"
     mc "We've got our own, thanks."
     show store_clerk uniform happy zorder 1 at right
-    store_clerk "Good. Honestly, you're the first people today who didn't just buy one pen and leave."
-    "Natsuki mutters something about it being a very good pen shop. The boy grins, as if he's been told a secret, and goes back to the till."
+    store_clerk "Good. Honestly, you're the first people today who didn't just buy a drink and leave."
+    "Natsuki mutters something about it having a surprisingly good paper aisle. The boy grins, as if he's been told a secret, and goes back to the till."
     show store_manager uniform serious zorder 1 at left
     "A woman in a cardigan comes out from the back with a clipboard, takes one look at his name tag, and closes her eyes for exactly as long as it takes to not say anything."
     store_manager "Turn that round. Please. Politely."
