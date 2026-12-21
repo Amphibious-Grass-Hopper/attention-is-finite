@@ -14,3 +14,5 @@
 
 ## Sprites supplied so far
 `store_clerk` and `store_manager`, outfit `uniform`, each with: neutral, happy, laughing, confused, surprised, annoyed, sad, serious. The pose comes with the expression (for example happy is the raised hand, laughing is hands on hips).
+
+`cafe_owner` (sad, neutral, happy, surprised), `waitress` (neutral, laughing, confused, happy) and `barista` (neutral, serious, happy, surprised), outfit `uniform`, already transparent so they needed no cutting. Used so far: store_clerk and store_manager in Sayori chapter 7, waitress in Yuri chapter 2. Not yet used: cafe_owner, barista.

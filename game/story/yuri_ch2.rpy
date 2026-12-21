@@ -76,7 +76,12 @@ label yuri_ch2:
     # The tearoom
     scene bg cafe_day
     with wipeleft_scene
-    "The tearoom has four tables and one waiter, who looks about sixteen and keeps dropping his pen. We get the window table. The window's slightly steamed."
+    "The tearoom has four tables and one waitress, who keeps tucking her hair behind her ear and looks about as flustered as I feel."
+    show waitress uniform neutral zorder 1 at right
+    "She shows us to the window table. The window's slightly steamed. When she realises she's still holding the menus the wrong way up, she turns them over with great dignity."
+    show waitress uniform laughing zorder 1 at right
+    waitress "Sorry! First week. The tea's very good, though. That part I'm sure of."
+    hide waitress
     show yuri 1a zorder 2 at t11
     "Yuri sits opposite, with her paperback on the table in front of her like a small, shy chaperone. She's calmer now. Her hands are around the cup, and she's watching the steam, not me."
     y 1a "Thank you for today. I'm sorry if it was strange."
