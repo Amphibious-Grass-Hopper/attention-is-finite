@@ -32,12 +32,12 @@ A pose comes with its expression (for example happy is the raised hand), so a se
 | english_teacher | English teacher | Recurring | School staff | done (6: neutral, happy, annoyed, surprised, book, bookhappy) |
 | maths_teacher | Maths teacher | Minor | School staff | done (6: neutral, happy, serious, surprised, book, bookhappy) |
 | receptionist | Receptionist | Minor | School staff | done (4: neutral, happy, annoyed, surprised) |
-| student_outgoing | Outgoing male student | Recurring | Students | |
-| student_shy | Shy female student | Recurring | Students | |
-| student_sarcastic | Sarcastic male student | Recurring | Students | |
-| student_academic | Academic female student | Recurring | Students | |
-| student_athletic | Athletic female student | Minor | Students | |
-| student_artistic | Artistic male student | Minor | Students | |
+| student_outgoing | Outgoing male student | Recurring | Students | done (6: neutral, smile, happy, laughing, surprised, annoyed). Introduces himself as Daichi on Day 2 |
+| student_shy | Shy female student | Recurring | Students | done (6: neutral, happy, sad, surprised, hair, hairhappy). Mio, Day 2 |
+| student_sarcastic | Sarcastic male student | Recurring | Students | done (6: neutral, crossed, smirk, crossedsmirk, annoyed, surprised). Hiro, Day 2 |
+| student_academic | Academic female student | Recurring | Students | done (6: neutral, happy, annoyed, surprised, book, bookhappy). Rina, festival |
+| student_athletic | Athletic female student | Minor | Students | done (6: neutral, happy, annoyed, surprised, wave, wavehappy). Aya, festival |
+| student_artistic | Artistic male student | Minor | Students | done (6: neutral, happy, annoyed, surprised, sketch, sketchhappy). Sora, festival |
 | student_friendly | Friendly non-binary student | Recurring | Students | |
 | student_reserved | Reserved male student | Recurring | Students | |
 | neighbour_young_m | Young male neighbour | Recurring | Neighbours | |
@@ -65,3 +65,8 @@ Every girl has a real emotional bond with her parents. They love their child, no
 
 ## School staff scenes written so far
 English teacher: the classroom exercise in Act 1 (Days 1 and 3). Principal: Monika chapter 6 (the perfect timetable). Receptionist: Yuri chapter 5 (the sign-out sheet that always says 6:12). Maths teacher: Sayori chapter 8 (notices she is missing, offers a counsellor and an open door).
+
+## Student scenes written
+- Act 1, Day 2 lunchtime (`d2_classroom`): the outgoing, sarcastic and shy students introduce themselves. One line depends on which girl you've spent most time with.
+- Festival morning (`festival_crowd`, called from every route's chapter 11): three of the six students, picked at random, each get a short moment, so each playthrough shows a different crowd.
+- Still to come: the friendly non-binary and reserved male students, once their sprites exist, and the canteen scene once its background exists.

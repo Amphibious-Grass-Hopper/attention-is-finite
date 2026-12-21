@@ -8,6 +8,7 @@ label monika_ch11:
     with dissolve_scene_full
     play music t7
     "The festival is loud and bright and a bit chaotic, which I think is the best sort. There are paper stars on the windows, and a queue of parents at the door, and a banner that has already come loose at one corner."
+    call festival_crowd
     "I arrive early, as she asked. Everyone's there. Sayori, in a cardigan, carrying a tray of biscuits she hasn't dropped yet. Natsuki, arguing with a stall of cupcakes. Yuri, at the back of the room, with a small bright face and a very tight grip on her notes."
     show monika 1a zorder 2 at t11
     m 1a "Welcome! Thank you for coming. We're running a few minutes late, which is exactly on time for us."
