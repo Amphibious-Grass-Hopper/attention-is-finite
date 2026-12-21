@@ -27,11 +27,13 @@ label sayori_ch3:
     "She finds her key on the fourth try. The door opens before she can use it."
     show sayori 4r zorder 2 at t11
     "Her mum is standing in the hallway in a cardigan and a faded apron, with a mug in her hand. She has the same pointed chin as Sayori, and the same way of tilting her head. I can see where it comes from."
+    $ afr_cameo("sayori_mum", "home", "neutral", "right")
     "She looks tired, though. It's a small, practical tiredness, the kind that settles in the corners of the eyes and doesn't leave."
     s 1k "Mum, this is [player]. You know [player]."
     "She smiles at me, a real one, a bit startled. She tells me she's known me since I was knee-high, and that I've grown, and that I should come in and get dry, and that there are towels on the radiator."
     "She doesn't ask why we look the way we do. She looks at Sayori for a second longer than at me, a quick, careful look, as if checking something off a list."
     "Then she says there's soup, and goes to put it on."
+    $ afr_cameo_hide("sayori_mum")
     "I know that look. I think I've worn it too."
 
     scene bg sayori_room
@@ -111,8 +113,10 @@ label sayori_ch3:
     scene bg sayori_kitchen
     with wipeleft_scene
     "The soup is tomato, with torn pieces of bread floating in it. Her mum puts three bowls on the table, then gets a fourth out, then puts it back, a little embarrassed."
+    $ afr_cameo("sayori_mum", "home", "happy", "right")
     "Nobody mentions it. It's not worth mentioning."
     "Sayori eats slowly and steadily, like someone remembering how. When her mum asks her something, she answers in full sentences, and I watch her mum's shoulders come down, one inch, and then another."
+    $ afr_cameo_hide("sayori_mum")
     "I stay until the rain stops, which is later than I meant to. When I leave, the garden shines, and the gnome has tipped its hat out."
     "My umbrella is still leaning in her hallway. I think about going back for it, and then I decide to leave it. It feels like a way of coming back."
     call persp_sayori_ch3

@@ -66,6 +66,24 @@ label natsuki_ch10:
     n 1l "...That's not good enough. But thanks for saying it."
     hide natsuki
 
+    "Her phone buzzes against the metal tray. She looks at the screen, and the colour leaves her face in one clean movement, like a tide going out."
+    n 1l "It's Dad."
+    "She takes it into the corner, and turns her back. I don't mean to hear. His voice carries anyway, because it's so quiet. That's what's wrong with it. It's very quiet and very even, the voice of someone who has never had to raise it."
+    natsuki_dad "It's after midnight. Where are you."
+    n 1l "School. It's the festival tomorrow, I told you, I said I'd... yes. Yes. I'm coming."
+    natsuki_dad "Twenty minutes."
+    "The call ends. She stands there with the phone against her chest for a long time, and when she turns round she's put her face back on, in the way people do, one piece at a time."
+    n 1c "I have to go. Twenty minutes. It's fine. It's just that he worries."
+    menu:
+        "Say you can walk her home.":
+            mc "I can walk you. It's on the way to nowhere, but I'll do it."
+            n 1l "No. Please don't. If he sees someone... no. It's fine."
+        "Tell her she doesn't have to pretend with you.":
+            mc "You don't have to say it's fine. Not to me."
+            $ attend("natsuki", 1)
+            n 1l "I know. That's... I know. I can't talk about it right now. Not here."
+        "Say nothing, and hold the door.":
+            "I pick up her bag and hold it out. She takes it, and her fingers press against mine for half a second, hard, then let go."
     "A step in the corridor. Then a knock, light and rapid. The door opens, and Monika's there, in her coat, with her breath still visible, as if she's come in from far away."
     show monika 1a zorder 2 at t11
     m 2b "I saw the light. I thought someone ought to be here. It's very late."
@@ -74,6 +92,10 @@ label natsuki_ch10:
     n 1c "Don't be nice to me. I'll cry. I've not got the time."
     m 2a "I'm not being nice. I'm being accurate."
     "It's very quiet. Natsuki's looking at the floor. Monika's looking at Natsuki, and at me, and at the small grey panel which is already fading. She doesn't say anything about it. She doesn't have to."
+    m 1a "Come on. I'll see you to your door. It's twenty minutes, if we leave now."
+    n 1l "...You don't have to."
+    m 2a "I know."
+    "They go out together. Monika holds the door, and doesn't look back at me, and I think that's a kindness. I think she knows more about that house than I do."
     hide monika
 
     scene bg residential_day

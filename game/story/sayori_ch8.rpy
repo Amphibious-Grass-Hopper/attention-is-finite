@@ -21,14 +21,28 @@ label sayori_ch8:
     "She goes pink, and goes, and leaves a small wrapped cupcake on my desk. The wrapper is perfectly folded. It's the one with the strawberry on."
     hide natsuki
     "I carry it in my bag all afternoon like something alive."
+    $ afr_cameo("maths_teacher", "uniform", "serious", "right")
+    "At the end of the last lesson the maths teacher stops me at the door, with my homework in one hand and a blank sheet in the other. It's hers."
+    maths_teacher "[player], a quiet word. Sayori's missed three lessons, and it isn't like her. I'm not cross. I just wanted somebody to tell her that her desk is there when she's ready."
+    menu:
+        "Tell him she's having a hard time.":
+            mc "She's having a really hard time. I don't think she'd say so herself."
+            $ afr_cameo("maths_teacher", "uniform", "sad", "right")
+            maths_teacher "Thank you for telling me. If she wants someone to talk to, there's always the school counsellor, and my door's open too. Those aren't the same thing, and she can have both."
+        "Say you'll pass it on.":
+            mc "I'll tell her. Thank you."
+            maths_teacher "That's all I ask."
+    $ afr_cameo_hide("maths_teacher")
 
     scene bg residential_day
     with wipeleft_scene
     play music t7
     "I get to her house just after four. The sky has gone the colour of an old coin, with a bright seam low in the west, and the whole street smells of wet leaves."
     "Her mum answers the door in her work clothes, with her phone still in her hand. She looks tired in a way that's about more than today."
+    $ afr_cameo("sayori_mum", "home", "sad", "right")
     "She keeps her voice low. 'It's one of her quiet days. She's been in bed since morning. I didn't want to push.'"
     "She says it like she's asking whether she did the right thing. I nod, and I hope I'm right, because I don't know."
+    $ afr_cameo_hide("sayori_mum")
 
     scene bg sayori_room
     with dissolve_scene_full

@@ -74,6 +74,14 @@ label yuri_ch5:
             y 3a "Hello. I'm... sorry if we woke you."
             "The air doesn't answer. But the grey numbers dim, one row at a time, and the lamp steadies. It feels, absurdly, like being listened to."
 
+    scene bg corridor
+    with wipeleft_scene
+    $ afr_cameo("receptionist", "uniform", "neutral", "right")
+    "The corridor outside the library is dim and humming. The receptionist is doing her last round, with a sign-out sheet and the faintly martyred patience of someone who should have gone home an hour ago."
+    receptionist "Sign out, please, you two. Name and time."
+    "I write my name. Under it there's a column of times in the same careful handwriting. I look at the line above mine, and it's my name, signed out at 6:12. Last night. And the night before."
+    receptionist "Funny, that. People keep leaving at 6:12. I've stopped questioning it. Mind how you go."
+    $ afr_cameo_hide("receptionist")
     scene bg residential_day
     with wipeleft_scene
     "We walk out together, the long way round, in the dusk. She locks the door behind us, and I watch her try the handle twice, and then a third time."

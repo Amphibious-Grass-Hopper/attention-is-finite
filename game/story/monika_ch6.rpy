@@ -12,6 +12,14 @@ label monika_ch6:
     show monika 1a zorder 2 at t11
     m 1a "Do you like it? I wanted it to be fair. Everyone gets their share of you. Nobody has to ask."
     "She says it brightly. She's holding her clipboard against her chest, with both arms, the way you'd hold something that might get taken."
+    $ afr_cameo("principal", "uniform", "neutral", "right")
+    "A man in a charcoal suit stops at the corkboard on his way past, and reads her timetable with his hands clasped behind his back, like a man inspecting troops."
+    principal "This is the festival schedule? Immaculate, as usual. The board will be pleased, and so shall I."
+    "Monika's smile doesn't move by a millimetre. I've never seen anyone hold a smile so well."
+    principal "Just remember, Monika. A club is only as good as the day it's seen on. We can't have it look anything less than perfect."
+    m 1a "Of course. It will be."
+    $ afr_cameo_hide("principal")
+    "He nods and goes. She watches him all the way to the end of the corridor. The clipboard shifts in her arms, as if it had got heavier."
     menu:
         "Say it feels a bit like being scheduled.":
             mc "It's kind of... a lot of boxes. I feel a bit like a bus."

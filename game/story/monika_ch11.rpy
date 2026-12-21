@@ -13,6 +13,27 @@ label monika_ch11:
     m 1a "Welcome! Thank you for coming. We're running a few minutes late, which is exactly on time for us."
     "She's in a white blouse and a green ribbon. She's perfect. She's so perfect that I can hear it, a faint high note, like a glass being rubbed."
     hide monika
+    $ afr_cameo("monika_mum", "formal", "neutral", "left")
+    $ afr_cameo("monika_dad", "formal", "neutral", "right")
+    "By the door, two people in very good coats are standing exactly where the queue starts, as if the queue had been arranged round them. I'd know them anywhere. She has her mother's height, and her father's way of being looked at."
+    "Monika crosses the room to them, and her smile is the one I've learned to watch. It's perfect, and it's the first one she's had to hold up since she walked in."
+    monika_dad "A school festival. Well. It's a decent turnout. Student clubs are an excellent line on an application, Monika, but I'd hoped for something a little more... marketable."
+    m 1a "It's a literature club, Dad. It's about the writing."
+    monika_mum "Darling, you look thin. Have you been eating properly? We can only stay twenty minutes. The Hendersons are expecting us at four."
+    "She reaches out and straightens Monika's green ribbon, a quick, practised movement. For a second her hand stays there, at her daughter's hair. Then she looks at her watch."
+    "Neither of them looks at the paper stars. Neither asks which stall is hers."
+    menu:
+        "Introduce yourself, and say what Monika has done for the club.":
+            mc "Hello. I'm [player]. I'm in the club. Monika's the reason it exists. I think you should look at the poetry wall. She wrote half of it."
+            $ attend("monika", 1)
+            $ afr_cameo("monika_mum", "formal", "surprised", "left")
+            monika_mum "...Did she?"
+            "For a moment, they both look at the wall, and the wall looks back. It's the longest anyone has looked at it all day."
+        "Stay out of it. Let her handle it.":
+            "I stay where I am. Monika catches my eye across the room, only for a second, and then she turns her full attention back to her parents with the same flawless smile."
+    "They leave at the nineteenth minute. Monika waves at the door long after it has closed. Then she turns, and her face has made itself neat again, and she's the president."
+    $ afr_cameo_hide("monika_mum")
+    $ afr_cameo_hide("monika_dad")
 
     scene bg club_day
     with dissolve_scene_full
