@@ -62,6 +62,9 @@ init python:
     afr_bg("counsellor_room", "club_day")
     afr_bg("staff_room", "class_day")
     afr_bg("train_interior", "station_day")
+    # Being made by the user: the picture is picked up automatically once the file exists
+    afr_bg("canteen", "class_day")
+    afr_bg("reception", "school_entrance_day")
 
     # Old names kept so earlier scenes still work
     afr_bg("tearoom", "kitchen")

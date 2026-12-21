@@ -38,8 +38,8 @@ A pose comes with its expression (for example happy is the raised hand), so a se
 | student_academic | Academic female student | Recurring | Students | done (6: neutral, happy, annoyed, surprised, book, bookhappy). Rina, festival |
 | student_athletic | Athletic female student | Minor | Students | done (6: neutral, happy, annoyed, surprised, wave, wavehappy). Aya, festival |
 | student_artistic | Artistic male student | Minor | Students | done (6: neutral, happy, annoyed, surprised, sketch, sketchhappy). Sora, festival |
-| student_friendly | Friendly non-binary student | Recurring | Students | |
-| student_reserved | Reserved male student | Recurring | Students | |
+| student_friendly | Friendly non-binary student | Recurring | Students | SKIPPED by the user to keep the game simple. Do not write scenes for them |
+| student_reserved | Reserved male student | Recurring | Students | SKIPPED by the user to keep the game simple. Do not write scenes for them |
 | neighbour_young_m | Young male neighbour | Recurring | Neighbours | |
 | neighbour_young_f | Young female neighbour | Recurring | Neighbours | |
 | neighbour_elderly | Elderly female neighbour | Minor | Neighbours | |
@@ -70,3 +70,8 @@ English teacher: the classroom exercise in Act 1 (Days 1 and 3). Principal: Moni
 - Act 1, Day 2 lunchtime (`d2_classroom`): the outgoing, sarcastic and shy students introduce themselves. One line depends on which girl you've spent most time with.
 - Festival morning (`festival_crowd`, called from every route's chapter 11): three of the six students, picked at random, each get a short moment, so each playthrough shows a different crowd.
 - Still to come: the friendly non-binary and reserved male students, once their sprites exist, and the canteen scene once its background exists.
+
+## Staff scenes (decided Dec 21)
+- Festival opening (`festival_opening`, called from every route's chapter 11): the receptionist's guest book where every time reads 6:12, then the principal's speech on the stage, with the English teacher correcting him. They introduce themselves as Ms. Mori (receptionist), Mr. Aoki (principal) and Ms. Hayashi (English teacher).
+- Canteen: the Day 4 lunch note scene now uses `bg canteen` (falls back to a classroom until the picture exists). Reception: `bg reception`, used in the festival opening (falls back to the school entrance until the picture exists).
+

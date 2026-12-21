@@ -10,6 +10,7 @@ label yuri_ch11:
     "Festival morning has the particular brightness of a day everyone's been dreading and looking forward to. The corridors are strung with paper lanterns, and there's a smell of frying dough, and a student in a bear costume is losing an argument with a doorway."
     "Everywhere I look, people are smiling at each other. It's a good sound, the whole building humming with it. It makes me suspicious that I can't hear any single word."
     call festival_crowd
+    call festival_opening
     scene bg club_festival
     with wipeleft_scene
     show natsuki 1c zorder 2 at t21
