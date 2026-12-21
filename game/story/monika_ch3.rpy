@@ -74,10 +74,16 @@ label persp_monika_ch3:
     scene bg club_day
     with Dissolve(0.5)
     play music t9
-    "He looked. I knew he would. I left the drawer open on purpose, and I'm still furious with myself for how much I wanted him to."
+    if m3_looked_at_notes:
+        "He looked. I knew he would. I left the drawer open on purpose, and I'm still furious with myself for how much I wanted him to."
+    else:
+        "He didn't look. I left the drawer open on purpose, and he closed it, softly, like a gentleman. I'm still furious with myself for how much I wanted him to look."
     "It's thirty-nine this time. It was thirty-eight before the last reset. It will be forty by the end of the month, and I'll have learned nothing that fits on a card."
     "The thing nobody tells you is that you stop being able to lie to the people you love, and you stop being able to tell them the truth. You find a third thing. You find a way to smile that means both, and neither."
-    "He asked, and I told him they were notes. It's even true. They're notes about him. They're notes about the exact words that didn't work."
+    if m3_told_her:
+        "He asked, and I told him they were notes. It's even true. They're notes about him. They're notes about the exact words that didn't work."
+    else:
+        "He didn't ask. I told myself that was a relief. They're notes, if he'd wanted to know. They're notes about him. They're notes about the exact words that didn't work."
     "I'm so tired. I'd like him to say that I don't have to be perfect again. I'd like him to say it in a different voice. I'd like to be someone it could be said to."
     "I put the key back on its ribbon. I tie it twice. I'm good at knots."
     call persp_back

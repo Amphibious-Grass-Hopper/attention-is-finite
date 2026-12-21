@@ -136,8 +136,16 @@ label persp_sayori_ch8:
     scene bg sayori_room
     with Dissolve(0.5)
     play music t6
-    "He's sitting on the floor by my bed and not saying anything. I keep waiting for it to be awkward, and it isn't."
-    "I can see the numbers if I look. They're pale grey, tucked in the corner of everything like dust. Nine, and six, and a four that keeps turning into a five."
+    if ch8_listened > ch8_pushed:
+        "He's sitting on the floor by my bed and not saying anything. I keep waiting for it to be awkward, and it isn't."
+    else:
+        "He's sitting on the floor by my bed. He tried to fix it for a while, and I could hear how much he wanted to, and now he's gone quiet. I keep waiting for it to be awkward, and it's a little bit awkward, and a little bit not."
+    $ sc8 = sorted([attention["sayori"], attention["natsuki"], attention["yuri"], attention["monika"]], reverse=True)
+    $ s8a = sc8[0]
+    $ s8b = sc8[1]
+    $ s8c = sc8[2]
+    $ s8d = sc8[2] + 1
+    "I can see the numbers if I look. They're pale grey, tucked in the corner of everything like dust. [s8a], and [s8b], and a [s8c] that keeps turning into a [s8d]."
     "I don't want to look. I look anyway. It's a bad habit. It's like pressing a bruise."
     "But right now, with him there, with his shoulder against the mattress and his breathing slow and even, the numbers go very quiet."
     "He isn't spending anything. He's just here. And I think that might be the only thing I've ever wanted, and I don't know how to say it without it becoming one more thing to count."

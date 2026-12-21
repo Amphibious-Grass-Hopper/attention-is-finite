@@ -71,3 +71,6 @@ default cn_yuri_mum = "Yuri's mum"
 define yuri_mum = Character("[cn_yuri_mum]")
 default cn_yuri_dad = "Yuri's dad"
 define yuri_dad = Character("[cn_yuri_dad]")
+
+# Tags that contain underscores; used to split sprite file names correctly.
+define afr_cast_tags = ["store_clerk", "store_manager", "waitress", "barista", "cafe_owner", "conductor", "station_attendant", "principal", "english_teacher", "maths_teacher", "receptionist", "student_outgoing", "student_shy", "student_sarcastic", "student_academic", "student_athletic", "student_artistic", "student_friendly", "student_reserved", "neighbour_young_m", "neighbour_young_f", "neighbour_elderly", "resident", "monika_mum", "monika_dad", "sayori_mum", "sayori_dad", "natsuki_mum", "natsuki_dad", "yuri_mum", "yuri_dad"]

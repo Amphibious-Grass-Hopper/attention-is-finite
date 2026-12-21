@@ -92,7 +92,10 @@ label persp_monika_ch8:
     "It didn't work. I was ready for it, and it didn't work, and I stood in front of everyone I'm trying to protect and cried over a stapler."
     "The worst part isn't that they saw. The worst part is that I wanted them to."
     "I'm so tired of being the one who's fine. I'm so tired of organising other people's feelings into boxes with their names on, and ticking them off, and ending up with nothing left for my own."
-    "He came across the room. He didn't say much. It was the most generous thing anyone's done for me, and I haven't thanked him, because I don't think I could do it without it turning into the other thing."
+    if m8_listened >= m8_pushed:
+        "He came across the room. He didn't say much. It was the most generous thing anyone's done for me, and I haven't thanked him, because I don't think I could do it without it turning into the other thing."
+    else:
+        "He came across the room, and he tried to fix it. I could hear that he meant well. It wasn't what I needed, but nobody has come across a room for me in a very long time, and I haven't told him that either."
     "I'd like to believe that I'm going to do better. I've said that every time. I do mean it, every time. It's just that meaning it isn't enough."
     "I put the pen back on the stack, a little crooked. Tomorrow I'll straighten it. I think. I haven't decided."
     call persp_back

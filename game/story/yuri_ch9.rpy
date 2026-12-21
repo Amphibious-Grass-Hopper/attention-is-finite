@@ -87,6 +87,12 @@ label persp_monika_yuri9:
     with Dissolve(0.5)
     play music t9
     "I watched her put the shoebox in the drawer. I watched her lock it. I counted the labels. Forty-one. It's the same forty-one I've been counting for what feels like years."
+    if y9_accepted_gift:
+        "He told her it was kind of sweet. I watched her face open like a window. I couldn't have done that. I'd have said something clever and kept my distance."
+    elif y9_asked_about_drawer:
+        "He asked her about the drawer, and he asked it gently. I could see her deciding whether to trust the question."
+    else:
+        "He wasn't sure what to say about the box. I could see it. I know that kind of silence from the inside."
     "I want to tell her that it's not her fault. That she isn't a thief. That you can only keep what you can hold in your hands, and she's been holding what's left of a person so carefully."
     "I want to say that I know exactly how she feels."
     "I don't. I smile. I tell her it's a lovely idea, and that she should be proud of how organised it is."
