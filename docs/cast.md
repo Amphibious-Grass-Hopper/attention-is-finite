@@ -28,10 +28,10 @@ A pose comes with its expression (for example happy is the raised hand), so a se
 | waitress | Cafe waitress | Recurring | Cafe | done (4) |
 | conductor | Train conductor | Minor | Train station | done (5: neutral, clipboard, serious, happy, surprised) |
 | station_attendant | Station attendant (female) | Minor | Train station | done (6: sad, clipboard, surprised, neutral, happy, laughing) |
-| principal | Principal | Recurring | School staff | |
-| english_teacher | English teacher | Recurring | School staff | |
-| maths_teacher | Maths teacher | Minor | School staff | |
-| receptionist | Receptionist | Minor | School staff | |
+| principal | Principal | Recurring | School staff | done (6: neutral, happy, serious, surprised, clipboard, clipboardhappy) |
+| english_teacher | English teacher | Recurring | School staff | done (6: neutral, happy, annoyed, surprised, book, bookhappy) |
+| maths_teacher | Maths teacher | Minor | School staff | done (6: neutral, happy, serious, surprised, book, bookhappy) |
+| receptionist | Receptionist | Minor | School staff | done (4: neutral, happy, annoyed, surprised) |
 | student_outgoing | Outgoing male student | Recurring | Students | |
 | student_shy | Shy female student | Recurring | Students | |
 | student_sarcastic | Sarcastic male student | Recurring | Students | |

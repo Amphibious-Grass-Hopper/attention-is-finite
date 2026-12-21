@@ -27,7 +27,7 @@ label sayori_ch8:
     menu:
         "Tell him she's having a hard time.":
             mc "She's having a really hard time. I don't think she'd say so herself."
-            $ afr_cameo("maths_teacher", "uniform", "sad", "right")
+            $ afr_cameo("maths_teacher", "uniform", "happy", "right")
             maths_teacher "Thank you for telling me. If she wants someone to talk to, there's always the school counsellor, and my door's open too. Those aren't the same thing, and she can have both."
         "Say you'll pass it on.":
             mc "I'll tell her. Thank you."
