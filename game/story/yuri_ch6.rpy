@@ -86,6 +86,7 @@ label yuri_ch6:
     if switch_pending:
         return
 
+    call yuri_station
     scene bg residential_day
     with wipeleft_scene
     "I walk home with a paper bag of cupcakes, each in its own little paper case, each with a tiny cat face piped on in pink icing. I put one on my windowsill that night, next to the lamp."

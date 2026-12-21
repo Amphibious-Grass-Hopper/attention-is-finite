@@ -26,8 +26,8 @@ A pose comes with its expression (for example happy is the raised hand), so a se
 | barista | Barista | Recurring | Cafe | done (4) |
 | cafe_owner | Cafe owner | Recurring | Cafe | done (4) |
 | waitress | Cafe waitress | Recurring | Cafe | done (4) |
-| conductor | Train conductor | Minor | Train station | next |
-| station_attendant | Station attendant | Minor | Train station | next |
+| conductor | Train conductor | Minor | Train station | in progress (scenes written) |
+| station_attendant | Station attendant | Minor | Train station | in progress (scenes written) |
 | principal | Principal | Recurring | School staff | |
 | english_teacher | English teacher | Recurring | School staff | |
 | maths_teacher | Maths teacher | Minor | School staff | |
@@ -52,4 +52,4 @@ A pose comes with its expression (for example happy is the raised hand), so a se
 Characters show under their role name (for example "Store clerk") until they introduce themselves. When a character says their name in the story, write `$ cast_intro("store_clerk", "Haruka")` and every later line shows that name.
 
 ## Where the finished sets are used so far
-store_clerk and store_manager: Sayori chapter 7 (shop till). waitress, cafe_owner, barista: Yuri chapter 2 (tearoom). Everyone else: not yet written into a scene.
+store_clerk and store_manager: Sayori chapter 7 (shop till). waitress, cafe_owner, barista: Yuri chapter 2 (tearoom). conductor, station_attendant: Act 1 Day 4 (station detour, shared) and Yuri chapter 6 (platform 2). yuri_mum: Yuri chapter 6. These scenes are written already and show the sprites automatically as soon as the files exist in game/mod_assets/sprites. Everyone else: not yet written into a scene.
