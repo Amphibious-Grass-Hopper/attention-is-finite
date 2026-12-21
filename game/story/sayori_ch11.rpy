@@ -9,8 +9,9 @@ label sayori_ch11:
     play music t7
     "Festival morning. The corridor is full of paper bunting and the smell of frying, and it's so loud that it takes me a while to notice what the noise is made of."
     "It's footsteps, and laughter, and a hundred conversations at once. None of it has any words in it. If I listen for a word, it slides away, like a fish."
-    "I make it to the club room, through the crowd, and it's like walking into a held breath."
     call festival_crowd
+    call festival_opening
+    "I make it to the club room, through the crowd, and it's like walking into a held breath."
     scene bg club_festival
     with dissolve_scene_full
     show natsuki 1c zorder 2 at t21

@@ -135,3 +135,50 @@ label fc_artistic:
     "He shows me a corner of the page and then folds it away. I catch a pencil outline of my own shoulders, and four lines, standing very straight, behind them."
     $ afr_cameo_hide("student_artistic")
     return
+
+# ---------------------------------------------------------------
+# Festival opening: the front desk, then the principal's speech. Called from every route's chapter 11
+# straight after festival_crowd. The receptionist and English teacher come back from earlier scenes.
+label festival_opening:
+    $ rg = afr_gname[route]
+    scene bg reception
+    with dissolve_scene_full
+    $ afr_cameo("receptionist", "uniform", "happy", "right")
+    "Visitors queue at the front desk with their coats over their arms. The receptionist has a guest book open in front of her, and a pen on a very short chain."
+    receptionist "Guest book, please. Name and time. Welcome, welcome."
+    $ cast_intro("receptionist", "Ms. Mori")
+    "I write my name. The column above mine is full, in a dozen different hands, and every line says 6:12."
+    $ afr_cameo("receptionist", "uniform", "neutral", "right")
+    receptionist "Funny, that. They've all been signing in at 6:12 since nine. I stopped correcting them."
+    mc "Is the time wrong?"
+    receptionist "The pen's right. I'm only the one who holds it."
+    "Right at the top of the page, above everyone, there's a line I almost miss. [rg]. 6:12. The ink isn't dry."
+    "I look up. The queue behind me is looking at the book, and not at me."
+    $ afr_cameo_hide("receptionist")
+
+    scene bg festival_stage
+    with wipeleft_scene
+    $ afr_cameo("english_teacher", "uniform", "book", "left")
+    $ afr_cameo("principal", "uniform", "clipboard", "right")
+    "The opening speech is already starting. I slide into a folding chair at the back, between a mother with a camera and a boy who's asleep."
+    principal "Good morning, everyone, and welcome to our school's fifth cultural festival. For those who don't know me, I'm Mr. Aoki, your principal."
+    $ cast_intro("principal", "Mr. Aoki")
+    $ afr_cameo("english_teacher", "uniform", "annoyed", "left")
+    english_teacher "Fourth."
+    $ afr_cameo("principal", "uniform", "clipboardhappy", "right")
+    principal "Fourth. Thank you, Ms. Hayashi, who wrote this speech and will be correcting me throughout."
+    $ cast_intro("english_teacher", "Ms. Hayashi")
+    "A ripple of laughter goes through the hall, and it arrives a fraction late, like the sound of a film that's slipped out of time with its picture."
+    if route == "monika":
+        principal "I'm told our Literature Club's president organised this entire afternoon almost single-handedly. Please don't tell her I said so. She'll offer to do the rest."
+    else:
+        principal "The Literature Club reads at two, this year. It's had a quiet term, but I'm told it has been a close one."
+    $ afr_cameo("principal", "uniform", "serious", "right")
+    principal "A club is only as strong as the attention its members give each other. I'd ask you to be generous with yours today."
+    "He says it kindly. It's what he said to Monika in the corridor, almost word for word, and I wonder if he knows."
+    $ afr_cameo("english_teacher", "uniform", "bookhappy", "left")
+    english_teacher "Which is the end of the speech. Enjoy it."
+    "The applause is loud, and a half-second late, and the whole hall claps in one single beat. Nobody else seems to notice."
+    $ afr_cameo_hide("english_teacher")
+    $ afr_cameo_hide("principal")
+    return

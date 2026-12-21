@@ -85,3 +85,10 @@ The user builds a ZIP with Build Distributions, then the Mac friend extracts it 
 - Done: jealousy spikes after big choices (jealousy.rpy), perspective lead-in and caption, perspective cards at 0.67 size, route perspective scenes for Natsuki ch3/ch8/ch9 now depend on the choices made, 38 custom backgrounds installed (see docs/art_shotlist.md).
 - Still to do: make the other route perspective scenes (Sayori, Yuri, Monika) depend on choices; semi-random girls' own poems with relevant reactions; audit every "Ask why" menu so it re-asks; audit hard-coded affection numbers.
 - Not tested in the real game: jealousy scenes, perspective caption, name prompt, new backgrounds.
+
+## Students and staff (Dec 21)
+- Six students have sprites and scenes (`students.rpy`: Day 2 lunch, festival crowd). The friendly non-binary and reserved male students are skipped by the user's choice.
+- Festival opening (reception sign-in, principal speech) runs in every route's chapter 11.
+- Day 4 note numbers now show the real attention values. Other hard-coded affection numbers in chapters still need an audit.
+- Backgrounds ready but unused: counsellor_room, staff_room, train_interior. canteen and reception are being made by the user.
+

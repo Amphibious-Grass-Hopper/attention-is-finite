@@ -10,6 +10,7 @@ label natsuki_ch11:
     "Festival morning is loud and bright and smells of fried dough. Lanterns hang in rows down the corridor. Every classroom has been turned into something else: a haunted house, a tea room, a stall selling fortunes in sealed paper fish."
     "Somebody's put a speaker in the stairwell, and it's playing a song with a lot of trumpets. It's the kind of noise that's meant to make you happy, and does, and a little bit doesn't."
     call festival_crowd
+    call festival_opening
     scene bg club_festival
     with wipeleft_scene
     show natsuki 1c zorder 2 at t11

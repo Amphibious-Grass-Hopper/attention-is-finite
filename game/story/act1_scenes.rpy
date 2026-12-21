@@ -349,12 +349,12 @@ label d3_walk:
     return
 
 label d4_lunch:
-    scene bg class_day
+    scene bg canteen
     with wipeleft_scene
-    "At lunch I open my textbook and a note slides out of it and lands on my knee. I don't remember anyone coming near my desk."
+    "At lunch I find a corner of the canteen and open my textbook, and a note slides out of it and lands on my knee. I don't remember anyone coming near the table."
     "The paper is folded small. No name on the outside."
     "It's a list, in small neat writing."
-    "S: 7. N: 6. Y: 6. M: 2."
+    "S: [attention['sayori']]. N: [attention['natsuki']]. Y: [attention['yuri']]. M: [attention['monika']]."
     if attention["monika"] >= attention["yuri"]:
         "The last number has been crossed out and made bigger, then crossed out again."
     else:
