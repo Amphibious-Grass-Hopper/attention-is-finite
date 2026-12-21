@@ -120,6 +120,19 @@ label yuri_ch2:
             y 3a "I never told anyone. I thought it'd sound mad."
             "She looks at me, with a kind of dizzy hope. I realise I may have just told her she's not alone."
 
+    "At the counter, the owner is wiping the same spot for the fourth time. A young man in a black apron is steaming milk behind her, and doesn't look up."
+    show cafe_owner uniform neutral zorder 1 at right
+    show barista uniform neutral zorder 1 at left
+    cafe_owner "Was everything all right? She told me it's her first week. If anything was strange, that's on her, not you."
+    mc "It was lovely. Thank you."
+    show cafe_owner uniform happy zorder 1 at right
+    cafe_owner "Come back, both of you. The window table likes company."
+    show barista uniform happy zorder 1 at left
+    barista "She means it. She's been telling people that table is lucky since March."
+    "He says it so flatly that I can't tell if it's a joke. Then the corner of his mouth moves, a very little, and I think it was."
+    hide cafe_owner
+    hide barista
+
     scene bg residential_day
     with wipeleft_scene
     "On the way home, Marlowe's followed us as far as the corner. He sits on the kerb and watches us leave. Yuri waves at him, a small shy flutter of the fingers."
