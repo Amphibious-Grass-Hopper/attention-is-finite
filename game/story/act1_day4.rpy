@@ -58,6 +58,7 @@ label act1_day4:
     call jealousy_spike(d4_chosen, None, "day4")
     call d4_goodbyes
     call d4_slip
+    call d4_station
     call d4_end
     return
 

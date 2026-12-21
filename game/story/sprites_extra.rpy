@@ -28,3 +28,19 @@ init 10 python:
             renpy.image((tag,) + attrs, Transform(f, zoom=afr_sprite_zoom))
 
     afr_register_sprites()
+
+# Safe way to show a cast member in a scene. If the sprite is not made yet, nothing is shown
+# and the scene still reads fine, so scenes can be written before the art arrives.
+#   $ afr_cameo("conductor", "uniform", "serious", "right")
+#   $ afr_cameo_hide("conductor")
+init 11 python:
+    def afr_cameo(tag, outfit, expr, pos="right", z=1):
+        for e in (expr, "neutral"):
+            nm = "%s %s %s" % (tag, outfit, e)
+            if renpy.has_image(nm):
+                renpy.show(nm, at_list=[getattr(renpy.store, pos)], zorder=z, tag=tag)
+                return True
+        return False
+
+    def afr_cameo_hide(tag):
+        renpy.hide(tag)
