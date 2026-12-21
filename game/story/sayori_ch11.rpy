@@ -4,14 +4,14 @@
 default ch11_watched_all = False
 
 label sayori_ch11:
-    scene bg corridor
+    scene bg corridor_festival
     with dissolve_scene_full
     play music t7
     "Festival morning. The corridor is full of paper bunting and the smell of frying, and it's so loud that it takes me a while to notice what the noise is made of."
     "It's footsteps, and laughter, and a hundred conversations at once. None of it has any words in it. If I listen for a word, it slides away, like a fish."
     "I make it to the club room, through the crowd, and it's like walking into a held breath."
     call festival_crowd
-    scene bg club_day
+    scene bg club_festival
     with dissolve_scene_full
     show natsuki 1c zorder 2 at t21
     show yuri 1a zorder 2 at t22
@@ -58,7 +58,7 @@ label sayori_ch11:
     "When it dies down, Sayori's still standing there, looking down at me. She isn't smiling now. For the first time in a week, her face is her own."
     hide sayori
 
-    scene bg club_day
+    scene bg club_festival
     with wipeleft_scene
     play music t9
     "Later, when the room's emptied, the paper lanterns are still lit and the floor's covered in confetti. Everyone else has drifted off to the field. I find Sayori sitting on a desk by the window, swinging her feet, with her ribbon in her lap."

@@ -4,13 +4,13 @@
 default n11_opened_door = False
 
 label natsuki_ch11:
-    scene bg corridor
+    scene bg corridor_festival
     with dissolve_scene_full
     play music t7
     "Festival morning is loud and bright and smells of fried dough. Lanterns hang in rows down the corridor. Every classroom has been turned into something else: a haunted house, a tea room, a stall selling fortunes in sealed paper fish."
     "Somebody's put a speaker in the stairwell, and it's playing a song with a lot of trumpets. It's the kind of noise that's meant to make you happy, and does, and a little bit doesn't."
     call festival_crowd
-    scene bg club_day
+    scene bg club_festival
     with wipeleft_scene
     show natsuki 1c zorder 2 at t11
     "Natsuki's set up at the back of the club room, behind a table covered in a white cloth. She's laid the cupcakes out in rows on tiered stands, with tiny hand-lettered signs. She's tied a pink ribbon in her hair. She's very pale, and she's holding herself as stiffly as a soldier."
@@ -41,7 +41,7 @@ label natsuki_ch11:
     "She's looking at me. She's mouthing something. I can't tell what it is. I think it might be 'don't'. I think it might be 'don't stop'."
     hide natsuki
 
-    scene bg club_day
+    scene bg club_festival
     with wipeleft_scene
     play music t9
     "Afterwards, in the empty club room, with the paper lanterns still lit and the floor covered in confetti, she finds the key to the shelf cupboard and turns it. The lock clicks. She doesn't take her hand off the handle."

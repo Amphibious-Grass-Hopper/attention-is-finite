@@ -4,13 +4,13 @@
 default y11_heard_her_read = False
 
 label yuri_ch11:
-    scene bg corridor
+    scene bg corridor_festival
     with dissolve_scene_full
     play music t7
     "Festival morning has the particular brightness of a day everyone's been dreading and looking forward to. The corridors are strung with paper lanterns, and there's a smell of frying dough, and a student in a bear costume is losing an argument with a doorway."
     "Everywhere I look, people are smiling at each other. It's a good sound, the whole building humming with it. It makes me suspicious that I can't hear any single word."
     call festival_crowd
-    scene bg club_day
+    scene bg club_festival
     with wipeleft_scene
     show natsuki 1c zorder 2 at t21
     show sayori 1a zorder 2 at t22
@@ -50,7 +50,7 @@ label yuri_ch11:
     "She isn't looking at the audience. She's looking, past them, through the window, at the sky."
     hide yuri
 
-    scene bg corridor
+    scene bg corridor_festival
     with wipeleft_scene
     play music t9
     "In the afternoon, when the crowds have thinned and the paper lanterns are limp in the heat, she finds me by the stairs. She's holding her shoebox, and a small brass key I hadn't realised she'd taken back."
