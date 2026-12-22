@@ -24,3 +24,5 @@ Students, outfit `uniform`, already transparent. Names: `student_outgoing` (neut
 
 ## Alternate sprites of the four girls (your own hand-made art)
 Name them `<girl>_alt_<outfit>_<expression>.png`: `yuri_alt_uniform_sleeves.png`, `natsuki_alt_casual_flinch.png`, `sayori_alt_home_tired.png`, `monika_alt_formal_smile.png`. They sit alongside the template's own sprites. Same size and rules as the other extra sprites. To show one in a scene: `$ afr_cameo("yuri_alt", "uniform", "sleeves", "center")`, and `$ afr_cameo_hide("yuri_alt")` afterwards. Tell me which scene each belongs in and I'll wire them in.
+
+Censored mode: the Settings screen has a "Censored mode" button (`censored_mode.rpy`). When it is on, `afr_cameo` does not show any `*_alt` sprite, so show those sprites only through `afr_cameo`, never with a plain `show`. The button position is a best guess, because it is drawn over the template's settings screen: if it overlaps something, change `xpos`/`ypos` in `censored_mode.rpy`.

@@ -35,6 +35,10 @@ init 10 python:
 #   $ afr_cameo_hide("conductor")
 init 11 python:
     def afr_cameo(tag, outfit, expr, pos="right", z=1):
+        # Censored mode (a setting) hides the hand-made injury sprites, the "_alt" ones.
+        if tag.endswith("_alt") and persistent.afr_censored:
+            renpy.hide(tag)
+            return False
         for e in (expr, "neutral"):
             nm = "%s %s %s" % (tag, outfit, e)
             if renpy.has_image(nm):
