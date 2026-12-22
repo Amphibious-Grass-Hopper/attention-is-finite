@@ -55,8 +55,9 @@ label mini_lesson(where="act2"):
 
 # ---------------------------------------------------------------
 label lesson_read_aloud:
+    call intro_english
     $ afr_cameo("english_teacher", "uniform", "book", "right")
-    "The English teacher has handed out a photocopied poem, four lines, slightly crooked on the page. She's chosen me to read it aloud. Of course she has."
+    "[cn_english_teacher] has handed out a photocopied poem, four lines, slightly crooked on the page. She's chosen me to read it aloud. Of course she has."
     english_teacher "Whenever you're ready. Take your time, and mind the punctuation."
     "I look at it. [lesson_poem_lines[0]] / [lesson_poem_lines[1]] / [lesson_poem_lines[2]] / [lesson_poem_lines[3]]"
     menu:
@@ -79,8 +80,9 @@ label lesson_read_aloud:
     return
 
 label lesson_called_on:
+    call intro_english
     $ afr_cameo("english_teacher", "uniform", "book", "right")
-    "The English teacher is on the line about the kettle. 'Keeps the whole house warm,' she says. 'What do you think the poem means by that?' She's looking at me. I haven't been looking at her."
+    "[cn_english_teacher] is on the line about the kettle. 'Keeps the whole house warm,' she says. 'What do you think the poem means by that?' She's looking at me. I haven't been looking at her."
     menu:
         "'It means loneliness turned into kindness.'":
             mc "I think it means loneliness being turned into kindness. The kettle's sad, and it makes the house warm anyway."
@@ -100,7 +102,8 @@ label lesson_called_on:
     return
 
 label lesson_pair_work:
-    "The maths teacher, covering a free period, has paired us up for a worksheet. I get the quiet one at the end of the row, who's already opened her book."
+    call intro_maths
+    "[cn_maths_teacher], covering a free period, has paired us up for a worksheet. I get the quiet one at the end of the row, who's already opened her book."
     $ afr_cameo("student_academic", "uniform", "book", "left")
     student_academic "I'll do the first half. You check my working. Don't be offended, I just like it done properly."
     menu:
@@ -121,6 +124,7 @@ label lesson_pair_work:
     return
 
 label lesson_seat_change:
+    call intro_english
     $ afr_cameo("english_teacher", "uniform", "book", "right")
     english_teacher "New seating. I'm tired of hearing the back row. Move your things, please."
     "There's a lot of grumbling. She points me at two empty desks, one by the window and one at the end of Sayori's row."
@@ -144,9 +148,11 @@ label lesson_nudge(g):
     $ lesson_nudged += 1
     $ lesson_pick_t = renpy.random.choice(["english", "maths"])
     if lesson_pick_t == "english":
+        call intro_english
         $ afr_cameo("english_teacher", "uniform", "annoyed", "right")
         $ lt = english_teacher
     else:
+        call intro_maths
         $ afr_cameo("maths_teacher", "uniform", "serious", "right")
         $ lt = maths_teacher
     $ lg_name = afr_gname[g]
@@ -239,4 +245,19 @@ label lesson_corridor_monika:
     m 1b "It's strange. The more of them there are, the quieter it gets at home."
     "She laughs, light and bright, and turns it into a joke before I can answer."
     hide monika
+    return
+
+# ---------------------------------------------------------------
+# Teachers are only ever addressed as Mr / Ms / Mrs / Miss and a surname.
+# The first time one appears, the name is introduced and every later line uses it.
+label intro_english:
+    if cn_english_teacher == "English teacher":
+        $ cast_intro("english_teacher", "Ms. Hayashi")
+        "The English teacher, Ms. Hayashi, writes her name on the board at the start of every term, as if she doesn't trust us to remember it. Nobody has ever heard her first name. She'd probably find it shocking if we asked."
+    return
+
+label intro_maths:
+    if cn_maths_teacher == "Maths teacher":
+        $ cast_intro("maths_teacher", "Mr. Kimura")
+        "The maths teacher is Mr. Kimura. He covers free periods with the weary patience of a man who'd rather be marking, and he calls everyone by their surname, as if that makes the lesson more official."
     return

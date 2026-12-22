@@ -21,8 +21,9 @@ label sayori_ch8:
     "She goes pink, and goes, and leaves a small wrapped cupcake on my desk. The wrapper is perfectly folded. It's the one with the strawberry on."
     hide natsuki
     "I carry it in my bag all afternoon like something alive."
+    call intro_maths
     $ afr_cameo("maths_teacher", "uniform", "serious", "right")
-    "At the end of the last lesson the maths teacher stops me at the door, with my homework in one hand and a blank sheet in the other. It's hers."
+    "At the end of the last lesson [cn_maths_teacher] stops me at the door, with my homework in one hand and a blank sheet in the other. It's hers."
     maths_teacher "[player], a quiet word. Sayori's missed three lessons, and it isn't like her. I'm not cross. I just wanted somebody to tell her that her desk is there when she's ready."
     menu:
         "Tell him she's having a hard time.":

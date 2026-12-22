@@ -113,6 +113,7 @@ init python:
 label afr_class_exercise(day):
     $ ce_entry = renpy.random.choice(afr_stems)
     $ ce_opts = afr_make_options(ce_entry)
+    call intro_english
     $ afr_cameo("english_teacher", "uniform", "neutral", "right")
     english_teacher "Right, everyone. One line each, out loud. Not the best line, the first one that turns up. I'll stay quiet, and you can all be brave."
     "She says it kindly. I'm fairly sure she says it to the same clock every term."

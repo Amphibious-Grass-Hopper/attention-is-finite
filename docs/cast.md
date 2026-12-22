@@ -77,3 +77,9 @@ English teacher: the classroom exercise in Act 1 (Days 1 and 3). Principal: Moni
 - Festival opening (`festival_opening`, called from every route's chapter 11): the receptionist's guest book where every time reads 6:12, then the principal's speech on the stage, with the English teacher correcting him. They introduce themselves as Ms. Mori (receptionist), Mr. Aoki (principal) and Ms. Hayashi (English teacher).
 - Canteen: the Day 4 lunch note scene now uses `bg canteen` (falls back to a classroom until the picture exists). Reception: `bg reception`, used in the festival opening (falls back to the school entrance until the picture exists).
 
+
+## Teacher names
+Teachers are only ever addressed as Mr/Ms/Mrs/Miss plus a surname, never a full name. Each is introduced the first time they appear (labels `intro_english`, `intro_maths` in `lessons.rpy`), and later lines use `[cn_english_teacher]` / `[cn_maths_teacher]`.
+- English teacher: Ms. Hayashi (first seen in the Day 1 class exercise)
+- Maths teacher: Mr. Kimura (placeholder surname, change in `intro_maths`)
+- Principal: Mr. Aoki, receptionist: Ms. Mori (both introduced at the festival opening)
