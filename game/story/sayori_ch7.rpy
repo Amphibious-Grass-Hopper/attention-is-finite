@@ -103,7 +103,7 @@ label ch7_house:
     play music t7
     "Sayori's house is the one next to mine, and I've crossed that gap so many times that my feet do it without me. Today I stop at the gate anyway."
     "The curtains are drawn in her room. The garden's got that look gardens get when nobody's looked at them for a few days."
-    "Her mum opens the door before I knock. She has a tea towel over one shoulder and her eyes look worried and relieved at the same time."
+    "Her mum's car is parked crooked outside, which means she's driven up again. She only does that when something in Sayori's voice on the phone sounds wrong. She opens the door before I knock, with a tea towel over one shoulder, and her eyes look worried and relieved at the same time."
     "She doesn't say much. She just says, 'She'll be glad,' and steps aside."
     scene bg sayori_room
     with dissolve_scene_full

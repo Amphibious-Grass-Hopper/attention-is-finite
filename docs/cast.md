@@ -57,11 +57,13 @@ store_clerk and store_manager: Sayori chapter 7 (shop till). waitress, cafe_owne
 ## Parents (writing rule)
 Every girl has a real emotional bond with her parents. They love their child, notice more than they say, and are protective in their own way (for example Yuri's mum is guarded with her daughter's friends because she knows how people have treated Yuri, and warms once she trusts someone). Never write a parent as only an obstacle or only a rescuer.
 
-## Family bonds (decided by the author)
-- Sayori's mum: warm and watchful. Notices, checks, never pushes.
-- Natsuki's father: controlling and frightening; the abuse is implied, never shown (a quiet voice on the phone, a deadline, a girl who braces). Natsuki's mother and the home stay in the background. Keep it implied and non-graphic, and never make it a "twist". Adults who can help (a counsellor, a teacher) are offered in the story.
-- Monika's parents: wealthy, proud, arrogant, focused on money and image; they have grown away from her. They are not cartoon villains: a mother who straightens a ribbon and then checks her watch, a father who measures everything by how it looks on an application.
-- Yuri's mum: guarded with her daughter's friends because of how people have treated Yuri, warm once she trusts someone.
+## Family bonds (the author's own backstories are in `docs/lore/*.txt`; follow those)
+- Sayori: never knew her father, who left the night she was born (his jacket stayed on a chair). Her mum stayed: warm, watchful, still soft. Sayori lives alone in the house next to the MC; her mum phones and visits, and sends care packages.
+- Natsuki: at eight her mother tried to take her away at night and promised to come back, and never did. Her father is a heavy drinker and abuses her (burns, bruises, cuts); she wears sleeves in summer; the Literature Club is the one place where that makes sense. The abuse is stated plainly and with feeling, never shown, and adults who can help (a counsellor, a teacher) are offered. Her mother has no sprites.
+- Yuri: her father died in a site accident when she was eleven. She keeps his book of stories and photos wrapped and hidden. Her mother works in another city and visits by train, with tea, a snack and a folded note, and leaves before dark. Yuri is bullied daily (Daichi, the outgoing student, is the main one: charming to everyone else, cruel to her when nobody is watching). She hurts herself and says so, in words only. The story never shows it, and always offers help (a counsellor, her mum, a doctor).
+- Monika: old-money parents who are proud, arrogant and always away. Gifts are apologies; she is displayed, never held. Not cartoon villains.
+
+Writing rules for these: state the facts and the feelings plainly, with no hinting. Do not describe injuries or methods in detail. Never make self-harm or suicide a shock beat. Always keep a route to help.
 
 ## School staff scenes written so far
 English teacher: the classroom exercise in Act 1 (Days 1 and 3). Principal: Monika chapter 6 (the perfect timetable). Receptionist: Yuri chapter 5 (the sign-out sheet that always says 6:12). Maths teacher: Sayori chapter 8 (notices she is missing, offers a counsellor and an open door).

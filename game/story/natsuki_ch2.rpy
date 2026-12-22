@@ -47,8 +47,10 @@ label natsuki_ch2:
             "She says it quickly, to the eggs. I don't say anything. I understand, from the way she's holding the bowl, that she hasn't planned to tell me, and that it would be a very bad idea to point that out."
 
     scene cg_natsuki_baking
+    show natsuki 1c zorder 2 at t11
     with dissolve_cg
     "The first batch goes in at ten past eleven. She sets the timer, and stands in front of the oven, watching it, as if she can influence the rising by force of will. The light through the windows falls on the counter in long gold bars."
+    call natsuki_sleeve_beat
     "For a few minutes, neither of us speaks. There's the low tick of the oven, and a bird somewhere outside. I realise I've been holding my breath."
     "I look at her, in profile. There's a smudge of flour across her cheekbone. She hasn't noticed. Her face, with nobody watching it, is soft and absorbed and not at all the face she shows the club."
     scene bg cooking_room

@@ -26,6 +26,7 @@ label monika_ch11:
     monika_mum "Darling, you look thin. Have you been eating properly? We can only stay twenty minutes. The Hendersons are expecting us at four."
     "She reaches out and straightens Monika's green ribbon, a quick, practised movement. For a second her hand stays there, at her daughter's hair. Then she looks at her watch."
     "Neither of them looks at the paper stars. Neither asks which stall is hers."
+    call monika_parents_festival
     menu:
         "Introduce yourself, and say what Monika has done for the club.":
             mc "Hello. I'm [player]. I'm in the club. Monika's the reason it exists. I think you should look at the poetry wall. She wrote half of it."

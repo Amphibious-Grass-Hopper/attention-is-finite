@@ -87,7 +87,10 @@ label fc_outgoing:
         student_outgoing "Hang on, didn't you use to hang around with [lg]? Not judging. Okay, I'm judging a tiny bit."
         "It's a joke, and it lands somewhere that isn't funny. He doesn't seem to notice."
     student_outgoing "I'm sure about everything. I'm usually wrong, but I'm completely sure."
-    "He goes off through the bunting with his arms in the air, and I'm still smiling after he's gone."
+    if daichi_seen and route == "yuri":
+        "He goes off through the bunting with his arms in the air. Everyone he passes lights up. I think about the corridor, and the foot on the book, and I feel the smile go out of my face."
+    else:
+        "He goes off through the bunting with his arms in the air, and I'm still smiling after he's gone."
     $ afr_cameo_hide("student_outgoing")
     return
 

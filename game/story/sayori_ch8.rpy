@@ -38,7 +38,7 @@ label sayori_ch8:
     with wipeleft_scene
     play music t7
     "I get to her house just after four. The sky has gone the colour of an old coin, with a bright seam low in the west, and the whole street smells of wet leaves."
-    "Her mum answers the door in her work clothes, with her phone still in her hand. She looks tired in a way that's about more than today."
+    "Her mum answers the door with her coat still on and her car keys still in her hand. She drove up straight from work when Sayori stopped answering the phone. She looks tired in a way that's about more than today."
     $ afr_cameo("sayori_mum", "home", "sad", "right")
     "She keeps her voice low. 'It's one of her quiet days. She's been in bed since morning. I didn't want to push.'"
     "She says it like she's asking whether she did the right thing. I nod, and I hope I'm right, because I don't know."

@@ -137,6 +137,7 @@ label d1_walk_together:
     "Sayori hums half a tune and loses it, then finds it again, then loses it. I don't say anything. It's nice not to say anything."
     "At the corner she stops, the way she always does."
     scene cg_sayori_corner
+    show sayori 1a zorder 2 at t11
     with dissolve_cg
     "She turns to me with her hands folded in front of her, light behind her hair, looking relaxed and a little far away."
     s 1x "Today was nice. It felt like the first one."

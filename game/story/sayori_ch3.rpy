@@ -16,6 +16,7 @@ label sayori_ch3:
     "After a while she stops humming. It takes me a few streets to notice, because the rain's so loud, but when I listen I realise there's nothing under it at all."
     s 1x "Do you mind if we go to mine? Mum said I could have people over. She said it this morning."
     "I hadn't known she'd said that. I'm not sure when she could have, since we've been together most of the day."
+    "I hadn't known her mum was visiting, either. She doesn't live here any more. For a year Sayori has had her own front door, the house next to mine, and her mum's phone calls arrive at dinner time like a second doorbell."
     mc "Sure. If it's okay."
     s 1a "It's okay. It's raining. There's a rule about that."
     mc "There's a rule?"
@@ -28,7 +29,7 @@ label sayori_ch3:
     show sayori 4r zorder 2 at t11
     "Her mum is standing in the hallway in a cardigan and a faded apron, with a mug in her hand. She has the same pointed chin as Sayori, and the same way of tilting her head. I can see where it comes from."
     $ afr_cameo("sayori_mum", "home", "neutral", "right")
-    "She looks tired, though. It's a small, practical tiredness, the kind that settles in the corners of the eyes and doesn't leave."
+    "She looks tired, though. It's a small, practical tiredness, the kind that settles in the corners of the eyes and doesn't leave. She's driven up with a suitcase and a boot full of food, which she only does when something in Sayori's voice on the phone sounds wrong."
     s 1k "Mum, this is [player]. You know [player]."
     "She smiles at me, a real one, a bit startled. She tells me she's known me since I was knee-high, and that I've grown, and that I should come in and get dry, and that there are towels on the radiator."
     "She doesn't ask why we look the way we do. She looks at Sayori for a second longer than at me, a quick, careful look, as if checking something off a list."

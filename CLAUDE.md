@@ -19,7 +19,7 @@ Each AI job has a self-contained file in `docs/jobs/`. Start with `docs/jobs/00-
 - `game/story/sayori_ch1..6.rpy`: Sayori route chapters (more to come).
 - `game/story/route_*.rpy`: older short Acts 2 and 3 and the endings for each girl.
 - `game/story/minigame_poem.rpy`: poem draft minigame. `perspective.rpy`: perspective scenes.
-- `game/story/menu_art.rpy`: custom main menu and choice-button position. Delete it to get the template menu.
+- `game/story/startup.rpy`: content warning, AI disclosure and unofficial-mod screens shown before the template disclaimer and main menu. `choice_style.rpy`: choice-button position. The main menu is the template's own.
 - `game/mod_assets/`: user-supplied AI artwork (CGs, menu, perspective cards).
 
 ## Rules

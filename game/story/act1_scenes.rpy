@@ -338,6 +338,7 @@ label d3_walk:
         show monika 1a zorder 2 at t11
         with wipeleft_scene
         scene cg_monika_street
+        show monika 1a zorder 2 at t11
         with dissolve_cg
         m 1d "It's longer than I pictured. There's a whole second half."
         mc "You've never seen the street?"

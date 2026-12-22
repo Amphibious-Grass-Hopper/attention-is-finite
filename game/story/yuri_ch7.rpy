@@ -8,7 +8,7 @@ label yuri_ch7:
     with dissolve_scene_full
     play music t6
     "It's raining on Saturday, the steady grey kind that has no plans to stop. I stand at the end of a street I've never walked down, holding an umbrella with a bent spoke and a slip of paper with an address in tiny, curved handwriting."
-    "She asked me in the margin of the book, three days ago. 'Would you like to come to my house? My mother's out. I'd make tea. You can say no. You can say it by not writing anything.'"
+    "She asked me in the margin of the book, three days ago. 'Would you like to come to my house? My mother doesn't live here, so it's just me. I'd make tea. You can say no. You can say it by not writing anything.'"
     "I wrote 'yes' so hard that the pencil nearly went through the page."
     scene bg yuri_house
     with wipeleft_scene
@@ -82,6 +82,7 @@ label yuri_ch7:
             y 1u "Sorry. My hand's cold. It's always cold."
             mc "It's fine."
 
+    call yuri_father_scene
     scene bg residential_day
     with wipeleft_scene
     "I leave at dusk, in a thin, drizzly light. She stands in the porch and doesn't wave. She just watches me go to the end of the road, and when I turn the corner I look back, and she's still there, with the door open behind her and the light on."

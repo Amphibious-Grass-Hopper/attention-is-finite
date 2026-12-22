@@ -70,6 +70,7 @@ label d4_natsuki:
     n "Good. I mean, whatever. It's fine."
     "She marches me down to the cooking room, which she has apparently booked already."
     scene cg_natsuki_baking
+    show natsuki 1c zorder 2 at t11
     with dissolve_cg
     "She lays out a recipe card. Under QUANTITY she has written 2 and pressed hard enough to tear it."
     n 1l "We're testing the small batch. Just enough for two."
@@ -110,6 +111,7 @@ label d4_yuri:
     y "Thanks. Hold it right here, and don't let go until I say, okay?"
     "I hold the foot of the ladder. She hangs paper lanterns along the window, over the cold line."
     scene cg_yuri_ladder
+    show yuri 1a zorder 2 at t11
     with dissolve_cg
     y 3a "From up here the room looks arranged. As though someone set it out to be seen from one direction."
     mc "Which direction?"
@@ -221,6 +223,7 @@ label d4_end:
         "Monika: I had to take a little from somewhere. Please don't go looking."
     "I read it at the corner. When I look up, someone is standing where Sayori usually waits."
     scene cg_sayori_corner
+    show sayori 1a zorder 2 at t11
     with dissolve_cg
     $ renpy.pause(1.5)
     scene bg residential_day
