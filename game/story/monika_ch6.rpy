@@ -20,24 +20,31 @@ label monika_ch6:
     m 1a "Of course. It will be."
     $ afr_cameo_hide("principal")
     "He nods and goes. She watches him all the way to the end of the corridor. The clipboard shifts in her arms, as if it had got heavier."
-    menu:
-        "Say it feels a bit like being scheduled.":
-            mc "It's kind of... a lot of boxes. I feel a bit like a bus."
-            m 1b "A bus! Oh no. Okay. A bus on a very good route."
-            "She laughs, and it's real, and it also arrives a beat later than the joke."
-            m 1a "I know. I know it's a lot. But if I don't write it down, I'll lose count, and then someone ends up with nothing, and I can't have that."
-        "Ask why she cares so much about it being fair.":
-            mc "Why does it matter so much to you that it's even?"
-            $ m6_asked_why = True
-            $ aware += 1
-            m 1d "Because I've seen what happens when it isn't."
-            m 1a "I mean... in stories. You know. In poems. It never ends well."
-            "She smiles, and puts a pencil behind her ear, and doesn't look at me for a second longer than she needs to."
-        "Tell her it's a good idea.":
-            mc "It's a good idea. Thanks for thinking of it."
-            $ control += 1
-            m 1k "I knew you'd see it."
-            "The pleasure on her face is so open that I feel a bit sick, in a way I can't explain. She isn't asking for anything wrong. It just feels like being held very, very carefully, by someone who's afraid to let go."
+    $ fair_asked = False
+    $ fair_done = False
+    while not fair_done:
+        menu:
+            "Say it feels a bit like being scheduled.":
+                mc "It's kind of... a lot of boxes. I feel a bit like a bus."
+                m 1b "A bus! Oh no. Okay. A bus on a very good route."
+                "She laughs, and it's real, and it also arrives a beat later than the joke."
+                m 1a "I know. I know it's a lot. But if I don't write it down, I'll lose count, and then someone ends up with nothing, and I can't have that."
+                $ fair_done = True
+            "Ask why she cares so much about it being fair." if not fair_asked:
+                mc "Why does it matter so much to you that it's even?"
+                $ m6_asked_why = True
+                $ aware += 1
+                m 1d "Because I've seen what happens when it isn't."
+                m 1a "I mean... in stories. You know. In poems. It never ends well."
+                "She smiles, and puts a pencil behind her ear, and doesn't look at me for a second longer than she needs to."
+                $ fair_asked = True
+                m 1a "So? Do you like it, or not?"
+            "Tell her it's a good idea.":
+                mc "It's a good idea. Thanks for thinking of it."
+                $ control += 1
+                m 1k "I knew you'd see it."
+                "The pleasure on her face is so open that I feel a bit sick, in a way I can't explain. She isn't asking for anything wrong. It just feels like being held very, very carefully, by someone who's afraid to let go."
+                $ fair_done = True
     hide monika
 
     scene bg corridor
