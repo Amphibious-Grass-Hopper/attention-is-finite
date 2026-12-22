@@ -29,22 +29,22 @@ Monika's four home scenes, the living rooms, train station, courtyard, school en
 - Nothing else is wanted right now. New requests will be listed here.
 
 ## Hand-made alternate sprites of the girls (wishlist, Dec 22)
-Files go in `game/mod_assets/sprites/`, 832x1216 transparent PNG, shown through `afr_cameo` (hidden by Censored mode if marked "injury").
-| File | Moment | Injury imagery |
-|---|---|---|
-| yuri_alt_uniform_sleeves | corridor, pulling cuffs over her hands | no |
-| yuri_alt_casual_book | her flat, holding the wrapped book | no |
-| yuri_alt_casual_cuff | gripping her own wrist through the sleeve | no |
-| yuri_alt_casual_tears | crying quietly, no fuss | no |
-| yuri_alt_casual_scars | sleeve pushed up, old healed marks only | yes (optional) |
-| natsuki_alt_uniform_sleeves | tugging her sleeve down at the oven | no |
-| natsuki_alt_uniform_flinch | half turned away, braced | no |
-| natsuki_alt_casual_armhold | holding her own forearm | no |
-| natsuki_alt_casual_tears | red-faced, holding it in | no |
-| natsuki_alt_casual_marks | sleeve pushed up, bruises and burn marks, healing | yes (optional) |
-| sayori_alt_home_tired | smile gone, grey and drowsy | no |
-| sayori_alt_casual_smilecrack | smiling with wet eyes | no |
-| sayori_alt_casual_hugknees | on the swings, knees up | no |
-| monika_alt_formal_smile | the perfect smile, empty eyes | no |
-| monika_alt_formal_gift | holding a small unopened box | no |
-| monika_alt_formal_tears | one controlled tear | no |
+Files go in `game/mod_assets/sprites/`, 832x1216 transparent PNG, standing, full body to the shoes, same scale and face as the girl's DDLC sprite. Shown through `afr_cameo`; "injury" ones are hidden by Censored mode.
+| File | Outfit | Pose and expression | Injury |
+|---|---|---|---|
+| yuri_alt_uniform_sleeves | DDLC school uniform, blazer sleeves pulled down | Both hands pulling the cuffs over her knuckles, arms tight to her chest, eyes on the floor | no |
+| yuri_alt_casual_book | Long grey cardigan over a plain dress, long sleeves | Holding a small cloth-wrapped book to her chest with both arms, head slightly bowed, soft sad look | no |
+| yuri_alt_casual_cuff | Same cardigan | One hand gripping the opposite wrist through the sleeve, looking away, tense | no |
+| yuri_alt_casual_tears | Same cardigan | Arms at her sides, eyes closed, tears running, not wiping them | no |
+| yuri_alt_casual_scars | Same cardigan, left sleeve pushed up to the elbow | Forearm turned toward the viewer, old healed pale lines only, she is looking at the floor, ashamed | yes, optional |
+| natsuki_alt_uniform_sleeves | DDLC school uniform, long sleeves under the blazer | One hand tugging the opposite sleeve down, shoulders tight, defensive glare, a little embarrassed | no |
+| natsuki_alt_uniform_flinch | Same uniform | Body turned half away, one arm raised to shield, head turned toward an unseen door, wide eyes | no |
+| natsuki_alt_casual_armhold | Oversized long-sleeved hoodie, jeans or leggings | Holding her own forearm across her body, chin up, guarded, mouth pressed shut | no |
+| natsuki_alt_casual_tears | Same hoodie | Fists at her sides, face red, eyes glassy, holding the crying in, teeth clenched | no |
+| natsuki_alt_casual_marks | Same hoodie, right sleeve pushed to the elbow | Forearm held out, healing bruises and small round burn marks, looking aside, defiant and ashamed | yes, optional |
+| sayori_alt_home_tired | Pale pyjama top and loose cardigan | Standing, shoulders low, arms hanging, faint smile fading, grey tired eyes | no |
+| sayori_alt_casual_smilecrack | Light sweater with her red hair bow | Hands clasped in front, bright smile but eyes wet, tears starting | no |
+| sayori_alt_casual_hugknees | Same sweater, shown seated on a swing (cut at the thighs is fine) | Knees pulled up, arms around them, chin on her knees, looking sideways at the viewer | no |
+| monika_alt_formal_smile | White blouse, green ribbon, dark skirt | Hands folded in front, perfect polite smile, eyes empty | no |
+| monika_alt_formal_gift | Same, or a smart festival dress | Holding a small pale-blue ribboned box in both hands, smiling politely, not opening it | no |
+| monika_alt_formal_tears | Same blouse | One tear on her cheek, mouth still smiling, hands folded | no |
