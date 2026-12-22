@@ -152,38 +152,48 @@ label d2_argument:
         show yuri 1a zorder 2 at t22
     show natsuki 1c zorder 2 at t21
     "I hadn't noticed them both turn to me."
-    menu:
-        "A clear ending is better.":
-            $ attend("natsuki", 1)
-            mc "I like knowing where it stops."
-            show natsuki 1l zorder 2 at f21
-            n "See? Some things have edges."
-            show natsuki 1a zorder 2 at t21
-            show yuri 4a zorder 2 at f22
-            y "Right. Edges are safe, I suppose."
-            show yuri 4a zorder 2 at t22
-        "Leaving it open is better.":
-            $ attend("yuri", 1)
-            mc "I like having something left to wonder about."
-            show yuri 3a zorder 2 at f22
-            y "Yes. A door left open an inch."
-            show yuri 1a zorder 2 at t22
-            show natsuki 5s zorder 2 at f21
-            n "That's how you let stuff in."
-            show natsuki 5s zorder 2 at t21
-        "They're both good.":
-            $ ignored += 1
-            mc "They both work."
-            show natsuki 4w zorder 2 at f21
-            n "That's not an answer, that's a nap."
-            show natsuki 1c zorder 2 at t21
-        "Ask why it matters so much.":
-            $ noticed += 1
-            mc "Why does it matter what I think?"
-            show yuri 2v zorder 2 at f22
-            y "I don't know. It didn't, last week."
-            show yuri 1a zorder 2 at t22
-            "Neither of them seems able to say what happened last week."
+    $ edge_asked = False
+    $ edge_done = False
+    while not edge_done:
+        menu:
+            "A clear ending is better.":
+                $ attend("natsuki", 1)
+                mc "I like knowing where it stops."
+                show natsuki 1l zorder 2 at f21
+                n "See? Some things have edges."
+                show natsuki 1a zorder 2 at t21
+                show yuri 4a zorder 2 at f22
+                y "Right. Edges are safe, I suppose."
+                show yuri 4a zorder 2 at t22
+                $ edge_done = True
+            "Leaving it open is better.":
+                $ attend("yuri", 1)
+                mc "I like having something left to wonder about."
+                show yuri 3a zorder 2 at f22
+                y "Yes. A door left open an inch."
+                show yuri 1a zorder 2 at t22
+                show natsuki 5s zorder 2 at f21
+                n "That's how you let stuff in."
+                show natsuki 5s zorder 2 at t21
+                $ edge_done = True
+            "They're both good.":
+                $ ignored += 1
+                mc "They both work."
+                show natsuki 4w zorder 2 at f21
+                n "That's not an answer, that's a nap."
+                show natsuki 1c zorder 2 at t21
+                $ edge_done = True
+            "Ask why it matters so much." if not edge_asked:
+                $ noticed += 1
+                mc "Why does it matter what I think?"
+                show yuri 2v zorder 2 at f22
+                y "I don't know. It didn't, last week."
+                show yuri 1a zorder 2 at t22
+                "Neither of them seems able to say what happened last week."
+                $ edge_asked = True
+                show natsuki 1c zorder 2 at f21
+                n "Don't dodge it. Edges, or open? Pick one."
+                show natsuki 1c zorder 2 at t21
     show monika 2b zorder 2 at f33
     show natsuki 1c zorder 2 at t31
     show yuri 1a zorder 2 at t32
@@ -349,7 +359,7 @@ label d3_walk:
     return
 
 label d4_lunch:
-    scene bg canteen
+    scene bg canteen_table
     with wipeleft_scene
     "At lunch I find a corner of the canteen and open my textbook, and a note slides out of it and lands on my knee. I don't remember anyone coming near the table."
     "The paper is folded small. No name on the outside."

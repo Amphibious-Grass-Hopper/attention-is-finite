@@ -92,3 +92,9 @@ The user builds a ZIP with Build Distributions, then the Mac friend extracts it 
 - Day 4 note numbers now show the real attention values. Other hard-coded affection numbers in chapters still need an audit.
 - Backgrounds ready but unused: counsellor_room, staff_room, train_interior. canteen and reception are being made by the user.
 
+## Dynamic layer (Dec 22)
+- Festival crowd and the principal's speech now react to real state: switches (`left_girls`), `noticed` vs `ignored`, `neglect`, `attention` via `favourite()`, and `aware`. Helpers `afr_most_neglected()` and `afr_least_attended()` are in `students.rpy`.
+- "Ask why" menus where a girl asks the player a question now loop: the question comes back with that option removed. Done: Natsuki/Yuri's edges-or-open poem question (Day 3), Monika ch1 "who spoke first", Monika ch6 "do you like it". The other "Ask why" options are reactions to a confession, not questions to the player, so they are left as they were.
+- Hard-coded attention numbers: only the Day 4 note had them, now real. Still to do: the girls' own poems made semi-random with reactions that match the lines.
+- Backgrounds: all supplied. Unused so far: counsellor_room, staff_room, train_interior, canteen (wide).
+

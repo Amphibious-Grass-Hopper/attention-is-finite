@@ -19,26 +19,32 @@ label monika_ch1:
 
     m 2a "Let's test something, if you don't mind. Quick one. Which of us spoke first this afternoon?"
     "I open my mouth. I can see them all. Sayori, Natsuki, Yuri, her. I can see all four of them saying it, at once, in a single clean line, like a chord. I can't pull one voice out of it."
-    menu:
-        "Answer honestly: you don't know.":
-            mc "I can't tell. It sounded like all of you at once."
-            $ aware += 1
-            $ attend("monika", 1)
-            m 1c "Thank you. I needed to know whether it was only me."
-            "She says it so softly that I almost miss the second half. She smiles, and writes something on her clipboard, and I realise it's the first thing she's said that wasn't polished."
-        "Play dumb.":
-            mc "Sayori, probably?"
-            $ control += 1
-            $ ignored += 1
-            m 1k "Probably! Let's say that."
-            "She says it brightly. She's already ticking something off. It's the speed that makes me uneasy."
-        "Ask why she wants to know.":
-            mc "Why? What's it for?"
-            $ aware += 1
-            $ noticed += 1
-            m 1d "It's... a quirk. I like to know how people hear things. It helps me run meetings."
-            "It's a very good answer. It's so good that I wonder how many times she's had to give it."
-
+    $ spoke_asked = False
+    $ spoke_done = False
+    while not spoke_done:
+        menu:
+            "Answer honestly: you don't know.":
+                mc "I can't tell. It sounded like all of you at once."
+                $ aware += 1
+                $ attend("monika", 1)
+                m 1c "Thank you. I needed to know whether it was only me."
+                "She says it so softly that I almost miss the second half. She smiles, and writes something on her clipboard, and I realise it's the first thing she's said that wasn't polished."
+                $ spoke_done = True
+            "Play dumb.":
+                mc "Sayori, probably?"
+                $ control += 1
+                $ ignored += 1
+                m 1k "Probably! Let's say that."
+                "She says it brightly. She's already ticking something off. It's the speed that makes me uneasy."
+                $ spoke_done = True
+            "Ask why she wants to know." if not spoke_asked:
+                mc "Why? What's it for?"
+                $ aware += 1
+                $ noticed += 1
+                m 1d "It's... a quirk. I like to know how people hear things. It helps me run meetings."
+                "It's a very good answer. It's so good that I wonder how many times she's had to give it."
+                $ spoke_asked = True
+                m 2a "Anyway. You still haven't said. Which of us spoke first?"
     $ monika_done = []
     jump .menu_loop
 

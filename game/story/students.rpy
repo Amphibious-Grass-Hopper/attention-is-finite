@@ -3,6 +3,15 @@
 
 define afr_gname = {"sayori": "Sayori", "natsuki": "Natsuki", "yuri": "Yuri", "monika": "Monika"}
 
+init python:
+    def afr_most_neglected():
+        top = max(neglect.values())
+        return renpy.random.choice([g for g in girls if neglect[g] == top])
+
+    def afr_least_attended():
+        low = min(attention.values())
+        return renpy.random.choice([g for g in girls if attention[g] == low])
+
 # ---------------------------------------------------------------
 # Act 1, Day 2: lunch in the classroom. Called from act1_day2.rpy just before the club scene.
 label d2_classroom:
@@ -73,6 +82,10 @@ label fc_outgoing:
     student_outgoing "[player]! There's a queue at your club's table. An actual queue! Go on, [rg]'s been looking over everyone's heads for someone, and I've decided it's you."
     mc "Is she? Are you sure?"
     $ afr_cameo("student_outgoing", "uniform", "smile", "center")
+    if left_girls:
+        $ lg = afr_gname[left_girls[0]]
+        student_outgoing "Hang on, didn't you use to hang around with [lg]? Not judging. Okay, I'm judging a tiny bit."
+        "It's a joke, and it lands somewhere that isn't funny. He doesn't seem to notice."
     student_outgoing "I'm sure about everything. I'm usually wrong, but I'm completely sure."
     "He goes off through the bunting with his arms in the air, and I'm still smiling after he's gone."
     $ afr_cameo_hide("student_outgoing")
@@ -85,6 +98,10 @@ label fc_sarcastic:
     $ afr_cameo("student_sarcastic", "uniform", "smirk", "center")
     student_sarcastic "They blink in the same order every time. I counted. Don't count, you'll never stop. That's the joke."
     "He doesn't laugh. I look up at the nearest string of lanterns, and then I make myself look away."
+    if noticed > ignored:
+        student_sarcastic "You've been noticing things, haven't you? Most people here don't. Congratulations. It doesn't help."
+    elif ignored > noticed:
+        student_sarcastic "You walk straight past everything. I respect it. It's a coping strategy, and a good one."
     $ afr_cameo_hide("student_sarcastic")
     return
 
@@ -94,6 +111,10 @@ label fc_shy:
     mc "Always?"
     $ afr_cameo("student_shy", "uniform", "surprised", "center")
     student_shy "Oh, no, I just mean... the queue. For the cupcakes. Sorry."
+    $ nl = afr_most_neglected()
+    $ nln = afr_gname[nl]
+    if neglect[nl] >= 2:
+        student_shy "...Sorry, but I think you should know. [nln] was in the club room on her own yesterday. I walked past twice. I didn't know whether to say."
     "She goes pink, and half-bows, and drifts back into the crowd. I'm almost positive the queue she meant was shorter a moment ago."
     $ afr_cameo_hide("student_shy")
     return
@@ -109,6 +130,11 @@ label fc_academic:
     mc "Which line?"
     $ afr_cameo("student_academic", "uniform", "annoyed", "center")
     student_academic "That's the thing. When I read it, it's right. It's only wrong when someone else does."
+    $ fv = favourite()
+    $ fvn = afr_gname[fv]
+    $ fvc = attention[fv]
+    if fvc > 0:
+        student_academic "I keep a tally, for the programme. Who sits with whom. [fvn] has [fvc] next to your name. It's a statistic. I'm not saying anything."
     "She pushes her glasses up and presses a programme into my hand. I read page three, and there's nothing wrong with it. I think."
     $ afr_cameo_hide("student_academic")
     return
@@ -122,6 +148,10 @@ label fc_athletic:
     mc "Is that bad?"
     $ afr_cameo("student_athletic", "uniform", "neutral", "center")
     student_athletic "I don't know. Nobody's polite on festival day. That's what makes it weird."
+    if aware >= 2:
+        $ afr_cameo("student_athletic", "uniform", "annoyed", "center")
+        student_athletic "Weird question, but do you ever feel like someone's keeping score? Like it's a match, and nobody told you the rules?"
+        "She laughs it off. Her eyes stay on me a second longer than the laugh does."
     $ afr_cameo_hide("student_athletic")
     return
 
@@ -133,6 +163,10 @@ label fc_artistic:
     student_artistic "I... don't know if I should. You've got people standing behind you. I didn't mean to draw them. They kept turning up."
     $ cast_intro("student_artistic", "Sora")
     "He shows me a corner of the page and then folds it away. I catch a pencil outline of my own shoulders, and four lines, standing very straight, behind them."
+    $ fv = favourite()
+    $ lo = afr_least_attended()
+    if fv != lo:
+        student_artistic "The closest one is drawn so dark it's gone through the paper. The furthest one I could hardly finish. It's [afr_gname[fv]], isn't it? The dark one. I don't know why I know."
     $ afr_cameo_hide("student_artistic")
     return
 
@@ -176,6 +210,8 @@ label festival_opening:
     $ afr_cameo("principal", "uniform", "serious", "right")
     principal "A club is only as strong as the attention its members give each other. I'd ask you to be generous with yours today."
     "He says it kindly. It's what he said to Monika in the corridor, almost word for word, and I wonder if he knows."
+    if aware >= 3:
+        "For a moment he looks straight to the back row, to me, and not at the room. Then he looks down at the clipboard, as if he'd lost his place."
     $ afr_cameo("english_teacher", "uniform", "bookhappy", "left")
     english_teacher "Which is the end of the speech. Enjoy it."
     "The applause is loud, and a half-second late, and the whole hall claps in one single beat. Nobody else seems to notice."

@@ -24,5 +24,6 @@ Monika's four home scenes, the living rooms, train station, courtyard, school en
 7. staff_room: for the principal and teachers, Act 3.
 8. train_interior (evening): a carriage, for a later station follow-up.
 
-## Backgrounds wanted next
-canteen and reception (user is making them). Anything else will be listed here.
+## Supplied Dec 22: reception, canteen (wide), canteen_table (close, with a tray)
+- reception: festival opening. canteen_table: Day 4 lunch note scene. canteen (wide): ready, not used yet.
+- Nothing else is wanted right now. New requests will be listed here.
