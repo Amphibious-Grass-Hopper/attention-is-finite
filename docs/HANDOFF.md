@@ -105,3 +105,8 @@ The user builds a ZIP with Build Distributions, then the Mac friend extracts it 
 - Startup: `startup.rpy` shows the content warning, the AI disclosure and the unofficial-mod notice before the template's own disclaimer and the main menu, every launch. It hooks the template's `splashscreen` through `config.label_overrides`. The harness has its own splashscreen, so delete `startup.rpy` from the test copy before playtests (lint it first).
 - The main menu is the template's. The AI pictures of the four girls (4 CGs and 2 menu pictures) are deleted. `cg_*` scenes now use the author's blank pictures with the DDLC sprite on top.
 - Still to do: more of the lore in the other routes' later chapters, the mini lesson before club, neglect interruptions, neighbour scenes.
+
+## Mini lessons (Dec 22)
+- `lessons.rpy`: `mini_lesson(where)` plays a short class on `bg class_day` (DDLC's own background from the template, defined as `image bg class_day = "bg/class.png"`; no file is added by the mod). Four activities (read aloud, called on, pair work, seat change) plus at most one extra: a teacher nudge about the most neglected girl, a classmate noticing a switch (`left_girls`), or a short corridor beat for one girl.
+- Called in Act 1 Day 2 (after lunch) and Day 4 (start), and before about half of Act 2 chapters from chapter 2. Days 1 and 3 already have their own class exercise.
+- Still to do: neglected girls interrupting when you are with another girl, club-room state changes, neighbour scenes.

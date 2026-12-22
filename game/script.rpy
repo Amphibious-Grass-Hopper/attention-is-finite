@@ -48,6 +48,8 @@ label start:
     $ y6_agreed_to_share = False
     $ y6_mum_trust = 0
     $ y7_went_to_house = False
+    $ lesson_log = []
+    $ lesson_nudged = 0
     $ daichi_seen = False
     $ daichi_confronted = False
     $ y7_told_about_self = False

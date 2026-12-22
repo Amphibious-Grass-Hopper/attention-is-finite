@@ -29,6 +29,7 @@ label act1_day2:
     "All morning the classroom clock reads five to four."
     "Nobody mentions it. I try to look at the second hand and find that I've forgotten what I wanted to check. By lunch I've stopped looking."
     call d2_classroom
+    call mini_lesson("day2")
 
     scene bg club_day
     with wipeleft_scene

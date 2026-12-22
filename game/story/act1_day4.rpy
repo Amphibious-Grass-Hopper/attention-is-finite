@@ -1,6 +1,7 @@
 # Act 1, Day 4 - the slip
 
 label act1_day4:
+    call mini_lesson("day4")
     scene bg club_day
     with dissolve_scene_full
     play music t3
