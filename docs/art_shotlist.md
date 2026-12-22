@@ -27,3 +27,24 @@ Monika's four home scenes, the living rooms, train station, courtyard, school en
 ## Supplied Dec 22: reception, canteen (wide), canteen_table (close, with a tray)
 - reception: festival opening. canteen_table: Day 4 lunch note scene. canteen (wide): ready, not used yet.
 - Nothing else is wanted right now. New requests will be listed here.
+
+## Hand-made alternate sprites of the girls (wishlist, Dec 22)
+Files go in `game/mod_assets/sprites/`, 832x1216 transparent PNG, shown through `afr_cameo` (hidden by Censored mode if marked "injury").
+| File | Moment | Injury imagery |
+|---|---|---|
+| yuri_alt_uniform_sleeves | corridor, pulling cuffs over her hands | no |
+| yuri_alt_casual_book | her flat, holding the wrapped book | no |
+| yuri_alt_casual_cuff | gripping her own wrist through the sleeve | no |
+| yuri_alt_casual_tears | crying quietly, no fuss | no |
+| yuri_alt_casual_scars | sleeve pushed up, old healed marks only | yes (optional) |
+| natsuki_alt_uniform_sleeves | tugging her sleeve down at the oven | no |
+| natsuki_alt_uniform_flinch | half turned away, braced | no |
+| natsuki_alt_casual_armhold | holding her own forearm | no |
+| natsuki_alt_casual_tears | red-faced, holding it in | no |
+| natsuki_alt_casual_marks | sleeve pushed up, bruises and burn marks, healing | yes (optional) |
+| sayori_alt_home_tired | smile gone, grey and drowsy | no |
+| sayori_alt_casual_smilecrack | smiling with wet eyes | no |
+| sayori_alt_casual_hugknees | on the swings, knees up | no |
+| monika_alt_formal_smile | the perfect smile, empty eyes | no |
+| monika_alt_formal_gift | holding a small unopened box | no |
+| monika_alt_formal_tears | one controlled tear | no |
