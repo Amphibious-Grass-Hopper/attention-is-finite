@@ -48,6 +48,9 @@ label start:
     $ y6_agreed_to_share = False
     $ y6_mum_trust = 0
     $ y7_went_to_house = False
+    $ daichi_seen = False
+    $ daichi_confronted = False
+    $ y7_told_about_self = False
     $ y7_reaction = ""
     $ y8_listened = 0
     $ y8_pushed = 0

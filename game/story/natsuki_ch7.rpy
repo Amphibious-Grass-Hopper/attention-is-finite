@@ -23,7 +23,14 @@ label natsuki_ch7:
     mc "What was she like?"
     n 1g "Loud. She laughed with her whole face. She... never mind. It's just a thing."
     "She says it like a door closing. I don't push. I hold the silence, and after a while she picks the thread up again herself, very quietly, to the water."
-    n 1l "She's not around any more. I don't want to talk about it. It's fine. It was ages ago."
+    n 1l "She's not around any more."
+    mc "What happened?"
+    n 1g "She left. I was eight. It was the middle of the night, and she woke me up and said we were going somewhere safe. She had a bag packed. She was shaking."
+    n 1l "Dad woke up. There was shouting, and something heavy hit the floor. And she got to the door, and she said it into my hair. 'I'll come back for you. I swear I'll come back.'"
+    n 1g "And then the door shut."
+    "She's walking very fast now, looking at the water."
+    n 1l "I waited. I sat by the door for... I don't even know. I counted the days. I counted years. She didn't come back. She looked me in the eyes and lied to me, and I believed her with my whole chest."
+    n 1g "So don't say you'll be somewhere. Okay? Unless you mean it. I can't do it again."
     menu:
         "Say you're sorry, and that you're here.":
             mc "I'm sorry. And I'm here, if you ever want to talk about it."
@@ -65,9 +72,21 @@ label natsuki_ch7:
             $ aware += 1
             n 1g "It's fine."
             n 1l "It's not a big thing. It's just quiet. And Dad's... Dad's got a lot on. He's tired. It's not his fault."
-            "She says it so evenly. She says it like something she's practised until the edges have worn off. I don't want to push, and I don't want to let her go without having said something."
-            mc "If it ever stops being fine, you can say."
-            n 1c "I won't. But thanks."
+            "She says it so evenly. She says it like something she's practised until the edges have worn off."
+            if attention["natsuki"] >= 6:
+                mc "Natsuki. I don't believe that. I don't think you do either."
+                n 1g "...No. I don't."
+                n 1l "He hits me. When he's been drinking, which is always, and when he hasn't, which is worse, because then he's thinking about it. He puts his cigarettes out on my arm. I wear sleeves in June. I've told people I burnt it baking."
+                n 1g "He says I'm the reason she left. He says I should never have been born. And some nights I think he might be right."
+                mc "He's not right. None of it is your fault. You deserve to be safe."
+                $ attend("natsuki", 2)
+                $ aware += 1
+                n 1l "Don't. Don't be kind, I'll cry, and I can't go in with a red face. He notices everything."
+                mc "There are people who can help. A teacher. A counsellor. I'll go with you."
+                n 1g "...Not yet. But you said it, and I heard it. Okay? I heard it."
+            else:
+                mc "If it ever stops being fine, you can say."
+                n 1c "I won't. But thanks."
 
     "She crosses the road. She walks very upright, with her bag against her chest, and I see her glance back once, quickly, as if checking I haven't followed."
     "She goes down the street, past three houses, four, five. She stops at one with a green door, and puts her hand in her pocket for her key. She stands there for a long moment with her back to me, not turning it."

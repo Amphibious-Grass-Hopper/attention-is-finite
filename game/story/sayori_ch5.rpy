@@ -115,6 +115,29 @@ label sayori_ch5:
             mc "As many as you need."
             "Her mouth moves around the words, one at a time, tasting them. I get a hollow, falling feeling, as if I've said something whose weight I'll understand later."
 
+    "She pushes the swing back with her toes, and the chain creaks."
+    s 1g "Can I tell you why I count? It's not a nice story. It's just mine."
+    mc "I want to hear it."
+    s 1h "I don't remember my dad. He left the night I was born. Mum says he held me for less than a minute, and then he put his jacket on the back of a chair in the hospital room, and walked out, and didn't come back."
+    s 1g "No calls. No cards. He didn't even take the jacket. Mum kept it for years. I used to look at coats on chairs when I was little. I thought maybe one of them was his."
+    "She says it in her ordinary voice, the one she uses for bus times and what's for tea. It's the flatness that hurts."
+    s 1h "Mum says he wasn't cruel. She says he was scared, and some people break when they're supposed to grow. She says it like she's being kind to him. I think she still loves him. I think that's the worst part."
+    s 1g "And I used to think, if I was a bit brighter. A bit easier. Then the next person wouldn't go. Isn't that stupid? I was one day old."
+    menu:
+        "It wasn't you. It was never you.":
+            mc "It wasn't you. You were one day old, Sayori. A baby can't make anyone leave."
+            $ attend("sayori", 2)
+            s 1g "I know. I know that. I know it in my head. It just doesn't go all the way down."
+        "Say nothing. Sit with her.":
+            $ attend("sayori", 2)
+            "I stop my swing. I reach across the gap and put my hand over hers on the chain. She doesn't look at me. After a while she turns her palm over and holds on."
+        "Tell her she doesn't have to be bright for anyone.":
+            mc "You don't have to be bright for me. Or for anyone. I'd stay anyway."
+            $ attend("sayori", 1)
+            $ control += 1
+            s 4r "...Okay. That's a big promise. I'm going to write it down somewhere."
+            "She's smiling, and her eyes are bright and wet, and I can't tell whether I've helped."
+
     # The loop shows
     scene bg residential_day
     with wipeleft_scene

@@ -71,6 +71,7 @@ label monika_ch7:
     "It's out before I can think. She stares at me, with her hands very still, and then, slowly, her face crumples a tiny amount at the corners, like a page being smoothed over."
     m 1d "Everyone tells me I'm wonderful. It's so odd. It's the loneliest thing anyone could say."
     "She doesn't cry. She sits there with her eyes shining and her mouth tidy, and I can see her holding it, like you'd hold a full cup, with your whole attention, so as not to spill."
+    call monika_family_scene
     menu:
         "Take her hand.":
             "I put my hand over hers on the keys. They're cold. She lets them stay under mine, and doesn't look, and her breathing, which had been very careful, slips."

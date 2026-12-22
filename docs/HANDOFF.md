@@ -98,3 +98,10 @@ The user builds a ZIP with Build Distributions, then the Mac friend extracts it 
 - Hard-coded attention numbers: only the Day 4 note had them, now real. Still to do: the girls' own poems made semi-random with reactions that match the lines.
 - Backgrounds: all supplied. Unused so far: counsellor_room, staff_room, train_interior, canteen (wide).
 
+
+
+## Lore pass and startup screens (Dec 22)
+- The author's backstories are in `docs/lore/`. Written into: Sayori ch3, ch5 (father), ch7, ch8; Natsuki ch2 (sleeve tell), ch7 (mother's promise, father disclosed when attention >= 6); Yuri ch5 (Daichi bullying, `yuri_bully_scene`), ch7 (`yuri_father_scene`: father, mother, bullying, self-harm said plainly, help offered); Monika ch7 (`monika_family_scene`), ch11 (`monika_parents_festival`). Scenes live in `lore_scenes.rpy`.
+- Startup: `startup.rpy` shows the content warning, the AI disclosure and the unofficial-mod notice before the template's own disclaimer and the main menu, every launch. It hooks the template's `splashscreen` through `config.label_overrides`. The harness has its own splashscreen, so delete `startup.rpy` from the test copy before playtests (lint it first).
+- The main menu is the template's. The AI pictures of the four girls (4 CGs and 2 menu pictures) are deleted. `cg_*` scenes now use the author's blank pictures with the DDLC sprite on top.
+- Still to do: more of the lore in the other routes' later chapters, the mini lesson before club, neglect interruptions, neighbour scenes.

@@ -9,7 +9,11 @@ label yuri_ch5:
     play music t6
     "It was Yuri's idea to stay late. She asked in the way she asks everything, as a sort of apology in advance. 'I could lock up,' she said. 'Monika gave me a key. If you want to. If you've got time.'"
     "I said yes before she'd finished. I think it surprised us both."
-    "The school after hours is another building altogether. The corridors go long and amber, and the sound of your own shoes comes back to you from a long way off. The floors smell of polish and old rain."
+    call yuri_bully_scene
+    scene bg corridor
+    with dissolve_scene_full
+    play music t6
+    "Hours later, the building has emptied, and it's another building altogether. The corridors go long and amber, and the sound of your own shoes comes back to you from a long way off. The floors smell of polish and old rain."
     show yuri 1a zorder 2 at t11
     "She walks a half-step ahead of me, with the key held in front of her like a small lantern. She doesn't speak. I think she's listening to the building."
     y 1a "It's quieter than it should be. Can you hear it? There's usually a hum. From the lights. It's stopped."
