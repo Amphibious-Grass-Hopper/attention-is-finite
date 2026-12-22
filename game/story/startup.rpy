@@ -1,6 +1,6 @@
 # Startup notices: shown BEFORE the template's own disclaimer and before the main menu.
 #   1. Content warning   2. AI development disclosure   3. Unofficial-mod notice
-# They run once each time the game is launched (not each time you return to the menu).
+# They run the first time the game is launched (and again if afr_notices_version is raised).
 # The template's own disclaimer and "I agree" prompt still run afterwards, untouched.
 #
 # How it hooks in: Ren'Py calls the label "splashscreen" at launch. We point that name at
@@ -9,14 +9,20 @@
 init -10 python:
     config.label_overrides["splashscreen"] = "afr_splash"
 
+# Shown once. Raise this number if the warnings change and players should see them again.
+define afr_notices_version = 1
+default persistent.afr_notices_seen = 0
+
 label afr_splash:
     $ quick_menu = False
     scene black
-    call screen afr_content_warning
-    call screen afr_ai_disclosure
-    call screen afr_unofficial_notice
-    scene black
-    with Pause(0.4)
+    if persistent.afr_notices_seen != afr_notices_version:
+        call screen afr_content_warning
+        call screen afr_ai_disclosure
+        call screen afr_unofficial_notice
+        $ persistent.afr_notices_seen = afr_notices_version
+        scene black
+        with Pause(0.4)
     # Put the real splashscreen back, then run it. It ends with a return, which comes back here.
     $ config.label_overrides.pop("splashscreen", None)
     call splashscreen

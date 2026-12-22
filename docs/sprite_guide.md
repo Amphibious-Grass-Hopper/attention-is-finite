@@ -21,3 +21,6 @@ School staff, outfit `uniform`, already transparent. `principal` (male): neutral
 
 Students, outfit `uniform`, already transparent. Names: `student_outgoing` (neutral, smile, happy, laughing, surprised, annoyed), `student_shy` (neutral, happy, sad, surprised, hair, hairhappy), `student_sarcastic` (neutral, crossed, smirk, crossedsmirk, annoyed, surprised), `student_academic` (neutral, happy, annoyed, surprised, book, bookhappy), `student_athletic` (neutral, happy, annoyed, surprised, wave, wavehappy), `student_artistic` (neutral, happy, annoyed, surprised, sketch, sketchhappy). The academic and sarcastic sets are 756x1344, not 832x1248, so at the standard zoom they stand about 5 to 7 percent taller than the rest. If that looks off in game, say so and I'll scale them down.
 
+
+## Alternate sprites of the four girls (your own hand-made art)
+Name them `<girl>_alt_<outfit>_<expression>.png`: `yuri_alt_uniform_sleeves.png`, `natsuki_alt_casual_flinch.png`, `sayori_alt_home_tired.png`, `monika_alt_formal_smile.png`. They sit alongside the template's own sprites. Same size and rules as the other extra sprites. To show one in a scene: `$ afr_cameo("yuri_alt", "uniform", "sleeves", "center")`, and `$ afr_cameo_hide("yuri_alt")` afterwards. Tell me which scene each belongs in and I'll wire them in.

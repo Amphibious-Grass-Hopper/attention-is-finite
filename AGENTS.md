@@ -1,4 +1,4 @@
-# Attention Is a Finite Resource (DDLC mod): instructions for AI coding assistants
+# Affection Is Finite (DDLC mod): instructions for AI coding assistants
 
 A private, fan-made DDLC (Doki Doki Literature Club) mod for two friends. Never publish it.
 Ren'Py 8 on the DDLC Mod Template 2.0, Python 3 edition. DDLC's own files (`audio.rpa`,
@@ -20,7 +20,7 @@ Each AI job has a self-contained file in `docs/jobs/`. Start with `docs/jobs/00-
 - `game/story/route_*.rpy`: older short Acts 2 and 3 and the endings for each girl.
 - `game/story/minigame_poem.rpy`: poem draft minigame. `perspective.rpy`: perspective scenes.
 - `game/story/startup.rpy`: content warning, AI disclosure and unofficial-mod screens shown before the template disclaimer and main menu. `choice_style.rpy`: choice-button position. The main menu is the template's own.
-- `game/mod_assets/`: user-supplied AI artwork (CGs, menu, perspective cards).
+- `game/mod_assets/`: user-supplied artwork (backgrounds, blank scene CGs, extra sprites, perspective cards). Never add pictures of the four girls: they use DDLC's own sprites.
 
 ## Rules
 - Local models: also read `docs/renpy_cheatsheet.md` and run `python tools/quickcheck.py` after every edit.
