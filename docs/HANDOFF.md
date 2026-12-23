@@ -129,3 +129,10 @@ The user builds a ZIP with Build Distributions, then the Mac friend extracts it 
 - The argument is 3 to 6 lines, picked at random from mild, deep (6 per pair) and rough (profanity and name-calling, 3 per pair) pools by intensity. `[player]` is the MC's name.
 - Wounds (`jl_wound`): rare backstory-based cruelty, at most 3 per playthrough, only at intensity 5+. Each is followed by the target visibly breaking and an MC thought that refuses the claim. Never a call to harm oneself.
 - Ending: both girls pitch, then "Who's better?". Go with the interrupter: the girl you were with -3, the interrupter +2 (+1 more if she was badly neglected), and the visit switches to her. Stay: +2 for her, -1 for the other and extra neglect. Refuse: both -1, noticed +1, aware +1.
+
+## Wounds, crossed lines and walk-outs (interrupts.rpy)
+- `jl_rough`: 6 profane or name-calling lines per pair. `jl_wound`: 3 backstory lines per pair (tuples of line and optional MC thought). `int_wound_react`: 4 reactions per girl as (text, leaves-the-room).
+- `jl_crossed`: the rarest. When a wound fires, 25 percent of the time it is a crossed line instead: an unforgivable remark (never a suicide taunt), then the speaker storms out for the day (`int_storm`).
+- If anyone leaves (crossed line, or a target reaction that walks out), an aftermath choice follows: go after her (`int_chase`, then the visit is skipped), stay with the girl left behind (`int_comfort`), or, if the speaker stayed, tell her she went too far (`int_called_out`). The girl who left is added to `visited` and `int_walked`, so she can't be picked for the rest of that free-time slot.
+- Refuse to choose remains a third option in the normal who's-better scene.
+- Rule kept: no line tells anyone to harm or kill themselves.

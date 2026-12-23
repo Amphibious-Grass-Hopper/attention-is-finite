@@ -58,7 +58,8 @@ label club_hub(day, slots, prompt):
     $ visited = []
     $ hub_left = slots
     $ int_today = False
-    while hub_left > 0:
+    $ int_walked = []
+    while hub_left > 0 and len(visited) < 4:
         "[prompt]"
         menu:
             "Go over to Sayori." if "sayori" not in visited:
@@ -72,13 +73,20 @@ label club_hub(day, slots, prompt):
         $ visited.append(hub_pick)
         $ hub_left -= 1
         $ int_who = int_candidate(hub_pick)
+        $ int_choice = None
         if int_who:
             call neglect_interrupt(hub_pick, int_who)
             if int_choice == int_who:
                 $ visited.remove(hub_pick)
                 $ visited.append(int_who)
                 $ hub_pick = int_who
-        call expression ("d%d_%s" % (day, hub_pick))
+            $ int_hi = 0
+            while int_hi < len(int_walked):
+                if int_walked[int_hi] not in visited:
+                    $ visited.append(int_walked[int_hi])
+                $ int_hi += 1
+        if int_choice != "skip":
+            call expression ("d%d_%s" % (day, hub_pick))
         $ prompt = "Who next?"
     $ hub_idx = 0
     while hub_idx < 4:

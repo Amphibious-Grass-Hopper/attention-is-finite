@@ -13,6 +13,7 @@ default int_today = False
 default int_choice = None
 default int_wounds = 0
 default int_used_open = []
+default int_walked = []
 
 # Deep insults: how each girl comes across. Six per ordered pair.
 define jl_deep = {
@@ -101,90 +102,294 @@ define jl_deep = {
         "You hide behind 'sensitive' like it's armour.",
         "A girl who never says anything has never been wrong. That's why you like it."]}
 
-# Rough lines: name-calling and profanity. Used sparingly, at higher intensity only.
+# Rough lines: name-calling and profanity. Used sparingly, at higher intensity only. Six per pair.
 define jl_rough = {
     ("natsuki", "sayori"): [
         "God, you're such a doormat. Say one thing you actually want, for once.",
         "Shut up. You're fake as hell and you know it.",
-        "You're a clingy little leech, Sayori, and it's disgusting."],
+        "You're a clingy little leech, Sayori, and it's disgusting.",
+        "Stop crying at people. It's manipulative, and you know it.",
+        "You're a pathetic little pet, you know that?",
+        "Get a spine, for fuck's sake."],
     ("natsuki", "yuri"): [
         "You're such a bitch, you know that? How do you expect [player] to enjoy talking to you when you just sit there and judge?",
         "Freak. Take your creepy little stare somewhere else.",
-        "Don't give me that wounded look, you pretentious freak."],
+        "Don't give me that wounded look, you pretentious freak.",
+        "God, you're so creepy. It's like being watched by a ghost.",
+        "You're such a pretentious little weirdo.",
+        "Shut your mouth. Nobody asked for your two hundred words."],
     ("natsuki", "monika"): [
         "You're a smug, controlling bitch, and everybody's too scared to say it.",
         "Go to hell, Monika.",
-        "Nobody asked you, you perfect little fake."],
+        "Nobody asked you, you perfect little fake.",
+        "You smug, two-faced bitch.",
+        "You think you're better than all of us. Newsflash, you're not.",
+        "Stop talking. Just stop. You sound like a speech."],
     ("sayori", "natsuki"): [
         "You're a nasty little brat, Natsuki, and I'm sick of pretending you're not.",
         "God, shut up. You're so fucking loud.",
-        "Nobody likes you when you're like this, you bitter little thing."],
+        "Nobody likes you when you're like this, you bitter little thing.",
+        "You're a mean, spiteful little girl. I'm so sick of it.",
+        "Shut up! Shut up, shut up, shut up!",
+        "You're a hypocrite, and a bully, and a brat."],
     ("sayori", "yuri"): [
         "You're a creepy, selfish snob, Yuri.",
         "Stop acting like you're the only one who feels things, you self-obsessed freak.",
-        "You're such a fake. All that quiet is just you wanting attention."],
+        "You're such a fake. All that quiet is just you wanting attention.",
+        "You're a stuck-up little snob.",
+        "Get over yourself. Seriously. Get over yourself.",
+        "You're such a bitch when nobody's looking."],
     ("sayori", "monika"): [
         "You're a cold, controlling liar.",
         "I hate you. I hate you so much, and you don't even care.",
-        "You manipulative bitch."],
+        "You manipulative bitch.",
+        "You're a smug, bossy liar.",
+        "I'm sick of your perfect face.",
+        "You're a fake, and I'm sick of you."],
     ("yuri", "natsuki"): [
         "You're a spoiled, screaming brat, Natsuki.",
         "Shut up. Just shut up. You're pathetic.",
-        "Go back to your stupid cartoons and stay out of this, you little bitch."],
+        "Go back to your stupid cartoons and stay out of this, you little bitch.",
+        "You're a loud, rude, vulgar little girl.",
+        "Close your mouth. I'm so tired of the sound of you.",
+        "You're such a spoiled brat, honestly."],
     ("yuri", "sayori"): [
         "You're a leech, Sayori. A smiling, needy leech.",
         "God, stop crying at everyone. Nobody asked for your tears.",
-        "You're such a fucking hypocrite."],
+        "You're such a fucking hypocrite.",
+        "You're so selfish. So very, very selfish.",
+        "God, you're pathetic.",
+        "Stop pretending you're the victim. It's disgusting."],
     ("yuri", "monika"): [
         "You manipulative bitch. I know exactly what you're doing.",
         "You're a liar, and you do it so well it's sickening.",
-        "Get away from him. Get away, you cold, hollow thing."],
+        "Get away from him. Get away, you cold, hollow thing.",
+        "You smug, controlling, perfect bitch.",
+        "I could actually hit you right now. I mean it.",
+        "Don't you dare touch him. Don't you dare."],
     ("monika", "natsuki"): [
         "You're a bratty little child, and I'm done being nice about it.",
         "Shut up, Natsuki. Nobody wants to hear it.",
-        "You're a pathetic, shouting little nuisance."],
+        "You're a pathetic, shouting little nuisance.",
+        "You're a vulgar, ignorant little brat.",
+        "Do be quiet. You're embarrassing yourself.",
+        "God, you're loud."],
     ("monika", "sayori"): [
         "You're a clingy, useless pest.",
         "Stop clinging. It's embarrassing.",
-        "You're exhausting, and you don't even know it."],
+        "You're exhausting, and you don't even know it.",
+        "You're a whiny, clinging child.",
+        "Spare me the tears. They don't work on me.",
+        "You're so needy it makes me sick."],
     ("monika", "yuri"): [
         "You're a creepy, obsessive freak, Yuri.",
         "Stay away from him, you pathetic little shadow.",
-        "God, you're such a coward."]}
+        "God, you're such a coward.",
+        "You're a freak, Yuri. A pathetic, whispering freak.",
+        "Stop staring at him like that. It's disgusting.",
+        "You're such a weak, sad little thing."]}
 
-# Wounds: rare, cruel lines that go for a girl's backstory. At most 3 per playthrough, each
-# followed by the target visibly breaking and the MC refusing to believe it. Each is (line, MC thought).
+# Wounds: rare, cruel lines that go for a girl's backstory. At most 3 per playthrough, only at
+# intensity 5 and up. Each is (line, MC thought). A thought of None picks one from int_wound_thought.
 define jl_wound = {
-    ("natsuki", "yuri"): ("All you ever do is cut yourself when things get too intense, and then you wonder why nobody can stand being near you.",
-        "It isn't for attention. I've watched her hide it for months, in long sleeves and careful hands. Natsuki knows that. That's what makes it a knife."),
-    ("monika", "yuri"): ("You cut yourself because you're too scared to say what you want out loud. I've seen the sleeves, Yuri. We all have.",
-        "It isn't cowardice. It's the loudest thing she's never said, and Monika has always known how to find the quiet parts of people."),
-    ("natsuki", "sayori"): ("Everything's about you being fragile. Do you even hear yourself?",
-        "I want to say it isn't true. But the worst cruel things are always built out of something real."),
-    ("natsuki", "monika"): ("Your parents can't even stand being in a room with you, and you wonder why.",
-        "Her parents bought her a piano so they wouldn't have to sit in the same room. Natsuki doesn't know that. She's guessed it, and she's right."),
-    ("sayori", "natsuki"): ("You bake for people because nobody at home ever stayed to eat anything you made.",
-        "Sayori doesn't know about the house with the green door. She's guessed. Her guess is worse than anything I could have told her."),
-    ("sayori", "yuri"): ("Everyone's so careful with you. Ever wonder if they're just scared you'll fall apart?",
-        "That's the thing Yuri is most afraid of. Sayori has no idea how well she's aimed."),
-    ("sayori", "monika"): ("Your mum and dad bought you a piano because it's cheaper than a daughter.",
-        "Sayori has never said anything this cruel in her life. I don't think she's even sure she said it."),
-    ("yuri", "natsuki"): ("You bake so you don't have to be at home. We all know. It isn't charming.",
-        "She says it quietly, and that's what makes it worse. Quiet, in Yuri, is always carefully chosen."),
-    ("yuri", "sayori"): ("You were born abandoned, so you cling to everyone. It isn't love, it's reflex.",
-        "Sayori's father left before she could speak. I never told Yuri. I never told anyone but her."),
-    ("yuri", "monika"): ("Your parents never held you, so you hold everyone else too tight. We all feel it.",
-        "I think that's the truest thing anyone's said all afternoon, and I think that's why it hurts so much."),
-    ("monika", "natsuki"): ("Your mother left, and you've spent every year since making sure nobody gets close enough to do it again. It's working perfectly.",
-        "It's perfectly aimed, and it's exactly what Natsuki trusted me with, on a canal path, in the dusk."),
-    ("monika", "sayori"): ("Your father left before you could say a word, and you've been smiling at the door ever since, hoping someone comes back.",
-        "Sayori's smile doesn't move. That's how I know it's gone in all the way.")}
+    ("natsuki", "yuri"): [
+        ("All you ever do is cut yourself when things get too intense, and then you wonder why nobody can stand being near you.",
+            "It isn't for attention. I've watched her hide it for months, in long sleeves and careful hands. Natsuki knows that. That's what makes it a knife."),
+        ("No wonder they pick on you at school. You hand them everything on a plate, then act surprised.", None),
+        ("Even your own mum only comes by before dark. She can't wait to leave either.", None)],
+    ("monika", "yuri"): [
+        ("You cut yourself because you're too scared to say what you want out loud. I've seen the sleeves, Yuri. We all have.",
+            "It isn't cowardice. It's the loudest thing she's never said, and Monika has always known how to find the quiet parts of people."),
+        ("They torment you at school because you let them. You have never once said no.", None),
+        ("Your mum's train leaves before dark because she can't stand to be in a house with you.", None)],
+    ("natsuki", "sayori"): [
+        ("Everything's about you being fragile. Do you even hear yourself?", None),
+        ("You smile because you're scared that if you stop, he'll notice there's nothing there.", None),
+        ("Even your mum drives all that way to check on you. That's how much she trusts you.", None)],
+    ("natsuki", "monika"): [
+        ("Your parents can't even stand being in a room with you, and you wonder why.",
+            "Her parents bought her a piano so they wouldn't have to sit in the same room. Natsuki doesn't know that. She guessed, and she was right."),
+        ("You've never had a real friend. You've had a club and an audience.", None),
+        ("You ran this whole club so someone would have to come when you called.", None)],
+    ("sayori", "natsuki"): [
+        ("You bake for people because nobody at home ever stayed to eat anything you made.",
+            "Sayori doesn't know about the house with the green door. She guessed. Her guess is worse than anything I could have told her."),
+        ("You act like you hate everyone because you're scared they'll leave. Everyone does, in the end, don't they?", None),
+        ("Nobody ever comes to your house, and I wonder why.", None)],
+    ("sayori", "yuri"): [
+        ("Everyone's so careful with you. Ever wonder if they're just scared you'll fall apart?",
+            "That's the thing Yuri is most afraid of. Sayori has no idea how well she's aimed."),
+        ("You flinch at everyone because you've made a whole personality out of being hurt.", None),
+        ("Your mother comes before it's dark, and leaves before anyone can see how alone you are.", None)],
+    ("sayori", "monika"): [
+        ("Your mum and dad bought you a piano because it's cheaper than a daughter.",
+            "Sayori has never said anything this cruel in her life. I don't think she's even sure she said it."),
+        ("You keep us all in a box so you never have to be the one left outside it.", None),
+        ("Nobody ever stayed for you, so you made a club that couldn't leave.", None)],
+    ("yuri", "natsuki"): [
+        ("You bake so you don't have to be at home. We all know. It isn't charming.",
+            "She says it quietly, and that's what makes it worse. Quiet, in Yuri, is always carefully chosen."),
+        ("You'd bake for a stranger who said one kind word. It's very sad to watch.", None),
+        ("You're still waiting at that door for someone to come back, aren't you? Nobody's coming.", None)],
+    ("yuri", "sayori"): [
+        ("You were born abandoned, so you cling to everyone. It isn't love, it's reflex.",
+            "Sayori's father left before she could speak. I never told Yuri. I never told anyone but her."),
+        ("You say you're fine so nobody has to carry you. And they carry you anyway, and they never forgive you for it.", None),
+        ("All your sunshine is borrowed. Nobody's ever seen you without it. Nobody wants to.", None)],
+    ("yuri", "monika"): [
+        ("Your parents never held you, so you hold everyone else too tight. We all feel it.",
+            "I think that's the truest thing anyone's said all afternoon, and I think that's why it hurts so much."),
+        ("You wanted a perfect family, so you built a club nobody is allowed to leave.", None),
+        ("Rich, polished and so alone you built a whole room to fill it. It's honestly pitiful.", None)],
+    ("monika", "natsuki"): [
+        ("Your mother left, and you've spent every year since making sure nobody gets close enough to do it again. It's working perfectly.",
+            "It's perfectly aimed, and it's exactly what Natsuki trusted me with, on a canal path, in the dusk."),
+        ("A girl who bakes for company is a girl who eats alone.", None),
+        ("You'll be waiting by that door till you're old, Natsuki. Nobody's coming back for you.", None)],
+    ("monika", "sayori"): [
+        ("Your father left before you could say a word, and you've been smiling at the door ever since, hoping someone comes back.",
+            "Sayori's smile doesn't move. That's how I know it's gone in all the way."),
+        ("You're going to wear him down, you know. Everybody gets tired of the one who's always sad.", None),
+        ("He'll leave you too. They all do. You've never once asked why.", None)]}
 
+# Crossed lines: the rarest. Unforgivable, then the speaker walks out for the rest of the day.
+define jl_crossed = {
+    ("natsuki", "sayori"): [
+        "I'm done with you. Do you hear me? Done. Stop texting him, stop looking at him, stop haunting the edge of every room I'm in.",
+        "Go home to your empty house and stay there. Nobody here needs you."],
+    ("natsuki", "yuri"): [
+        "Stay away from me. Stay away from him. I hope he never reads another word you write.",
+        "You're disgusting. You make my skin crawl, and everyone else is just too polite to say so."],
+    ("natsuki", "monika"): [
+        "You're such a fucking bitch, Monika. Get out of this club. Nobody wants you here. Nobody ever did.",
+        "You're a fake, and your whole perfect life is fake, and one day everybody's going to see it."],
+    ("sayori", "natsuki"): [
+        "I never liked you. I just pretended because it was easier. Do you understand? All of it. Pretend.",
+        "Go home, Natsuki. See if anyone's waiting."],
+    ("sayori", "yuri"): [
+        "I hate you. I've hated you for weeks. I smiled the whole time and I hated you.",
+        "Nobody wants you here. We just don't have the heart to say it."],
+    ("sayori", "monika"): [
+        "You're not our president. You never were. You just sat in the chair first.",
+        "I hope he sees what you are. I hope he sees it tomorrow."],
+    ("yuri", "natsuki"): [
+        "You're nothing. Do you understand? A loud, angry nothing, and I'm done being quiet about it.",
+        "I wish I'd never sat down at your table. I wish I'd never met any of you."],
+    ("yuri", "sayori"): [
+        "I wish you'd never come to this club. Everything was quieter before you.",
+        "He'd be so much happier if you just went away and let him breathe."],
+    ("yuri", "monika"): [
+        "You're hollow. I looked, and there's nothing. There's never been anything.",
+        "I'll tell everyone what you are. Every single one of them. And I'll make sure he hears."],
+    ("monika", "natsuki"): [
+        "You're dismissed. From the club, from my sight. Pack your things.",
+        "I could end your time in this club with a single sentence. Don't make me say it."],
+    ("monika", "sayori"): [
+        "I've tolerated you. That's all it ever was. Tolerance.",
+        "You're a mistake I made in recruiting. I should have seen it on the first day."],
+    ("monika", "yuri"): [
+        "You're a danger to this club, and I'll say so to anyone who asks.",
+        "Everyone can see what you are. They just let me be the one who says it."]}
+
+# What the target does after a wound, as (what happens, does she leave the room for the day).
 define int_wound_react = {
-    "yuri": "Yuri doesn't answer. Her hand goes to her sleeve and stays there, gripping it, and her breath has gone shallow and careful.",
-    "natsuki": "Natsuki's mouth opens and closes. For a second, in the white of her face, she looks about eight years old. Then the scowl slams back down, too fast, like a door.",
-    "sayori": "Sayori laughs, one bright little note, and it's the worst sound I've heard in this room. Her eyes are very wet and her smile hasn't moved.",
-    "monika": "Monika's smile doesn't move at all. That's how I know. A real smile would have flinched."}
+    "yuri": [
+        ("Yuri doesn't answer. Her hand goes to her sleeve and stays there, gripping it, and her breath has gone shallow and careful.", False),
+        ("Yuri stands up so fast her chair goes over. She doesn't pick it up. She walks out with her book clutched to her chest, and the door clicks shut behind her, very softly, which is somehow worse than a slam.", True),
+        ("Yuri laughs once, a thin, broken sound, and sits back down with both hands pressed flat on the desk to stop them shaking.", False),
+        ("Yuri says nothing at all. She takes her bag, folds her sleeves over her wrists, and leaves the way someone leaves a library. I hear her footsteps all the way down the corridor.", True)],
+    "natsuki": [
+        ("Natsuki's mouth opens and closes. For a second, in the white of her face, she looks about eight years old. Then the scowl slams back down, too fast, like a door.", False),
+        ("Natsuki's face goes white, then red. 'Fine,' she says, very quietly, and picks up her bag. She doesn't slam the door. That's how I know it's bad.", True),
+        ("Natsuki throws the nearest thing she can reach, a pencil case, which hits the wall and bursts open. Nobody moves. Then she's shaking, and she can't stop.", False),
+        ("Natsuki opens her mouth to shout, and nothing comes out. Then she grabs her bag and runs, and I hear her sneakers on the stairs.", True)],
+    "sayori": [
+        ("Sayori laughs, one bright little note, and it's the worst sound I've heard in this room. Her eyes are very wet and her smile hasn't moved.", False),
+        ("Sayori nods, over and over, smiling, as if she's agreeing with a joke. 'You're right,' she says. 'You're right.' Then she's out of the door before the smile can fall.", True),
+        ("Sayori's smile cracks right down the middle. She holds it together with both hands, pressing her fingers to her mouth.", False),
+        ("Sayori sits down very slowly and puts her head on her arms, as if she's just going to rest for a minute. She doesn't lift it again.", False)],
+    "monika": [
+        ("Monika's smile doesn't move at all. That's how I know. A real smile would have flinched.", False),
+        ("Monika's smile holds all the way to the door. 'I think we should stop here for today,' she says, evenly, and walks out of her own club room with her back straight, and doesn't look back.", True),
+        ("Monika straightens a stack of papers that's already straight. She does it twice. 'Well,' she says, in a perfectly normal voice. 'That was instructive.'", False),
+        ("Monika looks at me, only me, and for a second the whole performance drops. It's the face of someone checking she's still real. Then she puts it back on.", False)]}
+
+define int_wound_thought = {
+    "yuri": [
+        "That isn't true. It was never true. It's just exactly the sort of lie that sounds like it might be.",
+        "She's been told this before, in other words, by other people. I can see it land on a bruise that's already there."],
+    "natsuki": [
+        "That isn't true either. But Natsuki has spent years learning how to believe it.",
+        "She was already braced. That's the horror of it. She's been waiting for somebody to say it."],
+    "sayori": [
+        "I want to tell her it isn't true. I want to say it in the loudest voice I have, and I can't find the voice.",
+        "That's the one she's always been afraid someone would say. She told me once, sideways, on a swing."],
+    "monika": [
+        "I've never seen anyone hit her. It's strange how a perfect face can show a bruise.",
+        "She knows what that line is built from. She built it herself, years ago, and hid it where nobody looked."]}
+
+# When the MC stays with the girl who was left behind, and when he tells the speaker she went too far.
+define int_comfort = {
+    "sayori": [
+        "Thanks. Sorry. Sorry, this is a lot of noise to make in a club room.",
+        "Can you just sit here? Not talk. Just sit."],
+    "natsuki": [
+        "...Yeah. Fine. Just don't say anything nice or I'll lose it.",
+        "Tch. You didn't have to stay. ...Thanks."],
+    "yuri": [
+        "Thank you. I think I need to sit very still for a while.",
+        "You're staying. I... I'll try to be worth it."],
+    "monika": [
+        "That's kind. I'm all right. I've had a great deal of practice at being all right.",
+        "Stay, then. Don't say anything. It's a lovely change."]}
+
+define int_called_out = {
+    "sayori": [
+        "I know. I know it was. I didn't know I could say something like that.",
+        "You're right. I'm sorry. I don't know where that came from."],
+    "natsuki": [
+        "...Yeah. Yeah, okay. It was. I don't want to hear it. ...Yeah.",
+        "Don't. Don't lecture me. ...You're right. Shut up."],
+    "yuri": [
+        "I know. I could hear myself saying it, and I couldn't stop.",
+        "You're right. I'm so sorry. I don't know who that was."],
+    "monika": [
+        "I know. I'll apologise. It'll be a very good apology, and it will still be true.",
+        "You're right. It wasn't fair. I'd like to say it won't happen again."]}
+
+# Walking out, for the speaker of a crossed line.
+define int_storm = {
+    "sayori": [
+        "Sayori's hands are shaking. She grabs her bag and goes, and the corridor swallows the sound of her.",
+        "Sayori stares at what she's said as if it's on the floor between us. Then she's gone, too fast to stop."],
+    "natsuki": [
+        "Natsuki shoves her chair in so hard it bounces, grabs her bag, and goes. She doesn't slam the door. Her hands are shaking too much to slam it.",
+        "Natsuki is out of the room before the words have finished. I hear her breathing in the corridor, fast and furious, and then her footsteps."],
+    "yuri": [
+        "Yuri covers her mouth as if she could take it back. Then she turns and goes, very fast, with her sleeves pulled down over her fists.",
+        "Yuri leaves without her book. I've never seen her leave a book."],
+    "monika": [
+        "Monika looks at us both, straightens her cuffs, and walks out as if she's the one who's been wronged. The door closes with a perfect little click.",
+        "Monika smiles, a small, terrible smile, and leaves. She's still smiling when I hear her footsteps on the stairs."]}
+
+# What the girl who walked out says when the MC catches up with her.
+define int_chase = {
+    "sayori": [
+        "You came after me. Sorry. You shouldn't have. I'm not very good company right now.",
+        "I'm okay. I'm just walking. I'm good at walking.",
+        "Don't be nice to me yet. I'll cry, and I don't want to cry in the corridor."],
+    "natsuki": [
+        "What? What do you want? I'm fine. I'm just... walking. Leave me alone.",
+        "...You came after me. Stupid. Now I have to be nice.",
+        "Don't look at me. My face is doing a thing. Don't look."],
+    "yuri": [
+        "You followed me. I... I didn't think anyone would. I'm not very good at leaving gracefully.",
+        "I'll be all right. I just need the stairwell. It's quiet there.",
+        "Please don't tell me it wasn't true. I need a minute before I can hear that."],
+    "monika": [
+        "You shouldn't have followed me. I'm perfectly composed. Look. See?",
+        "I'll be back tomorrow. I always am. It's rather the problem.",
+        "Thank you for coming. I'd like to say I didn't need it."]}
 
 define int_openers = {
     "sayori": [
@@ -451,6 +656,7 @@ label neglect_interrupt(cur, who):
         int_round = 0
         int_rounds = 3 if int_lv < 4 else (4 if int_lv < 6 else 6)
         int_atk = who
+        int_ws = None
     scene bg club_day
     with dissolve_scene_full
     $ jl_show(cur, False, "t21")
@@ -474,53 +680,98 @@ label neglect_interrupt(cur, who):
         $ jl_say(int_atk, int_insult(int_atk, int_def, int_lv, int_seen), int_lv >= 6 and int_round >= 3)
         $ int_atk = int_def
         $ int_round += 1
+    $ int_gone = None
     if int_lv >= 5 and int_wounds < 3 and renpy.random.random() < 0.4:
         $ int_wounds += 1
         $ int_ws = renpy.random.choice([who, cur])
         $ int_wt = cur if int_ws == who else who
         call flicker
-        $ jl_say(int_ws, jl_wound[(int_ws, int_wt)][0], True)
-        $ jl_narrate("Nobody moves. The music, the room and the clock all seem to stop together.")
-        $ jl_narrate(int_wound_react[int_wt])
-        $ jl_narrate(jl_wound[(int_ws, int_wt)][1])
-    $ jl_narrate("Then they both turn, at the same moment, and look at me.")
-    $ jl_say(who, renpy.random.choice(int_pitch[who]))
-    $ jl_say(cur, renpy.random.choice(int_pitch[cur]))
-    $ jl_say(who, "So? Who's better for him? Be honest.")
-    $ jl_say(cur, "Say it. Which of us?", int_lv >= 6)
-    menu:
-        "Go with [int_wn].":
-            mc "I'm sorry. I think I'd like to spend this time with [int_wn]."
-            $ jl_say(who, renpy.random.choice(int_won[who]))
-            $ jl_say(cur, int_lost_line(cur, int_lv))
-            $ attend(cur, -3)
-            $ attend(who, 2)
-            $ neglect[who] = max(0, neglect[who] - 3)
-            $ neglect[cur] += 1
-            if neglect[who] >= 4:
-                $ attend(who, 1)
-            if int_lv >= 6:
+        if renpy.random.random() < 0.25:
+            $ jl_say(int_ws, renpy.random.choice(jl_crossed[(int_ws, int_wt)]), True)
+            $ jl_narrate("Nobody moves. The music, the room and the clock all seem to stop together.")
+            $ jl_narrate(renpy.random.choice(int_wound_react[int_wt])[0])
+            $ jl_narrate(renpy.random.choice(int_storm[int_ws]))
+            $ int_gone = int_ws
+        else:
+            $ int_wl = renpy.random.choice(jl_wound[(int_ws, int_wt)])
+            $ jl_say(int_ws, int_wl[0], True)
+            $ jl_narrate("Nobody moves. The music, the room and the clock all seem to stop together.")
+            $ int_wr = renpy.random.choice(int_wound_react[int_wt])
+            $ jl_narrate(int_wr[0])
+            $ jl_narrate(int_wl[1] or renpy.random.choice(int_wound_thought[int_wt]))
+            if int_wr[1]:
+                $ int_gone = int_wt
+    if int_gone:
+        $ int_stay = who if int_gone == cur else cur
+        $ int_gn = int_gone.capitalize()
+        $ int_sn = int_stay.capitalize()
+        $ int_gone_spoke = (int_gone == int_ws)
+        if int_gone not in int_walked:
+            $ int_walked.append(int_gone)
+        $ jl_narrate("The door's still moving. [int_sn] is where she was, and neither of us knows what to say.")
+        menu:
+            "Go after [int_gn].":
+                mc "Wait. [int_gn], wait for me."
+                $ jl_narrate("I find her at the end of the corridor, by the window, with her back to me.")
+                $ jl_say(int_gone, renpy.random.choice(int_chase[int_gone]))
+                $ attend(int_gone, 2)
+                $ attend(int_stay, -1)
+                $ neglect[int_stay] += 1
+                $ int_choice = "skip"
+            "Stay with [int_sn].":
+                mc "I'll stay with you. I'm sorry that happened."
+                $ jl_say(int_stay, renpy.random.choice(int_comfort[int_stay]))
+                $ attend(int_stay, 2 if int_gone_spoke else 1)
+                $ neglect[int_gone] += 1
+                if not int_gone_spoke:
+                    $ noticed += 1
+                $ int_choice = int_stay
+            "Tell [int_sn] she went too far." if not int_gone_spoke:
+                mc "That was cruel, [int_sn]. All of it."
+                $ jl_say(int_stay, renpy.random.choice(int_called_out[int_stay]))
+                $ attend(int_stay, -1)
+                $ attend(int_gone, 1)
+                $ neglect[int_stay] += 1
+                $ int_choice = int_stay
+    else:
+        $ jl_narrate("Then they both turn, at the same moment, and look at me.")
+        $ jl_say(who, renpy.random.choice(int_pitch[who]))
+        $ jl_say(cur, renpy.random.choice(int_pitch[cur]))
+        $ jl_say(who, "So? Who's better for him? Be honest.")
+        $ jl_say(cur, "Say it. Which of us?", int_lv >= 6)
+        menu:
+            "Go with [int_wn].":
+                mc "I'm sorry. I think I'd like to spend this time with [int_wn]."
+                $ jl_say(who, renpy.random.choice(int_won[who]))
+                $ jl_say(cur, int_lost_line(cur, int_lv))
+                $ attend(cur, -3)
+                $ attend(who, 2)
+                $ neglect[who] = max(0, neglect[who] - 3)
+                $ neglect[cur] += 1
+                if neglect[who] >= 4:
+                    $ attend(who, 1)
+                if int_lv >= 6:
+                    $ noticed += 1
+                $ int_choice = who
+            "Stay with [int_cn].":
+                mc "I'm staying here. I'm sorry, [int_wn]."
+                $ jl_say(cur, renpy.random.choice(int_won[cur]))
+                $ jl_say(who, int_lost_line(who, int_lv))
+                $ attend(cur, 2)
+                $ attend(who, -1)
+                $ neglect[who] += 2 if int_lv >= 6 else 1
+                $ int_choice = cur
+            "Refuse to choose.":
+                mc "I can't pick. Please don't make me."
+                $ jl_say(who, "That's not an answer.")
+                $ jl_say(cur, "That's the worst answer there is.")
+                $ attend(cur, -1)
+                $ attend(who, -1)
+                $ neglect[cur] += 1
+                $ neglect[who] += 1
                 $ noticed += 1
-            $ int_choice = who
-        "Stay with [int_cn].":
-            mc "I'm staying here. I'm sorry, [int_wn]."
-            $ jl_say(cur, renpy.random.choice(int_won[cur]))
-            $ jl_say(who, int_lost_line(who, int_lv))
-            $ attend(cur, 2)
-            $ attend(who, -1)
-            $ neglect[who] += 2 if int_lv >= 6 else 1
-            $ int_choice = cur
-        "Refuse to choose.":
-            mc "I can't pick. Please don't make me."
-            $ jl_say(who, "That's not an answer.")
-            $ jl_say(cur, "That's the worst answer there is.")
-            $ attend(cur, -1)
-            $ attend(who, -1)
-            $ neglect[cur] += 1
-            $ neglect[who] += 1
-            $ noticed += 1
-            $ aware += 1
-            $ int_choice = cur
+                $ aware += 1
+                $ int_choice = cur
     $ jl_narrate("Then it's over, the way a held breath ends, and the room goes on pretending nothing happened.")
     play music t3
     hide sayori
