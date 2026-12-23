@@ -256,40 +256,88 @@ define jl_wound = {
 define jl_crossed = {
     ("natsuki", "sayori"): [
         "I'm done with you. Do you hear me? Done. Stop texting him, stop looking at him, stop haunting the edge of every room I'm in.",
-        "Go home to your empty house and stay there. Nobody here needs you."],
+        "Go home to your empty house and stay there. Nobody here needs you.",
+        "Don't you dare cry at me. You don't get to be the hurt one after that.",
+        "Take the smile off. I'm sick of watching you put it back on.",
+        "You can have the rest of the club. I'm not sharing a room with you today.",
+        "If you follow me out of here I will say worse, and I will mean it."],
     ("natsuki", "yuri"): [
         "Stay away from me. Stay away from him. I hope he never reads another word you write.",
-        "You're disgusting. You make my skin crawl, and everyone else is just too polite to say so."],
+        "You're disgusting. You make my skin crawl, and everyone else is just too polite to say so.",
+        "Don't look at me like I'm the cruel one. You started this in a whisper.",
+        "Keep your careful sentences. I'd rather be loud than that.",
+        "Get your bag. I don't want you in the chair next to mine.",
+        "Say one more soft thing and I will put the book in the corridor myself."],
     ("natsuki", "monika"): [
         "You're such a fucking bitch, Monika. Get out of this club. Nobody wants you here. Nobody ever did.",
-        "You're a fake, and your whole perfect life is fake, and one day everybody's going to see it."],
+        "You're a fake, and your whole perfect life is fake, and one day everybody's going to see it.",
+        "Stop smiling. You don't get to look calm after that.",
+        "Keep the desk. I'm not asking your permission to walk out.",
+        "Don't call this a meeting. You hurt someone and named it honesty.",
+        "I hope the door catches the part of you that thinks this is fine."],
     ("sayori", "natsuki"): [
         "I never liked you. I just pretended because it was easier. Do you understand? All of it. Pretend.",
-        "Go home, Natsuki. See if anyone's waiting."],
+        "Go home, Natsuki. See if anyone's waiting.",
+        "I laughed at your poems. Not with you. At them. I just never let you hear it.",
+        "You think being angry makes you brave. It makes the room smaller.",
+        "Don't come to my house. Don't text me. I'm done practising being your friend.",
+        "Leave the tin. I don't want a sweet thing from you today."],
     ("sayori", "yuri"): [
         "I hate you. I've hated you for weeks. I smiled the whole time and I hated you.",
-        "Nobody wants you here. We just don't have the heart to say it."],
+        "Nobody wants you here. We just don't have the heart to say it.",
+        "I used to think you were gentle. You're just afraid of being ordinary.",
+        "Stop apologising. It's how you make the rest of us feel rude for being here.",
+        "I don't want your tea, or your corner, or your voice in this room.",
+        "You can keep the quiet. I'm taking the rest of the afternoon away from you."],
     ("sayori", "monika"): [
         "You're not our president. You never were. You just sat in the chair first.",
-        "I hope he sees what you are. I hope he sees it tomorrow."],
+        "I hope he sees what you are. I hope he sees it tomorrow.",
+        "You don't get to tell me when my face is allowed. Not today.",
+        "I counted you, Monika. You came out short, and I'm done pretending that was kind.",
+        "Keep the club. I don't want a seat in a room you laid out.",
+        "If you write my name down after this, cross it out. I mean that."],
     ("yuri", "natsuki"): [
         "You're nothing. Do you understand? A loud, angry nothing, and I'm done being quiet about it.",
-        "I wish I'd never sat down at your table. I wish I'd never met any of you."],
+        "I wish I'd never sat down at your table. I wish I'd never met any of you.",
+        "Your voice fills the room and it still doesn't manage to say anything.",
+        "I am finished flinching so you can feel important.",
+        "Don't bring me anything sweet. I don't want a gift from a mouth like that.",
+        "Leave the shelf. Leave the chair. Leave me the quiet you keep spending."],
     ("yuri", "sayori"): [
         "I wish you'd never come to this club. Everything was quieter before you.",
-        "He'd be so much happier if you just went away and let him breathe."],
+        "He'd be so much happier if you just went away and let him breathe.",
+        "Your cheer is a noise. I have wanted it to stop since before today.",
+        "Don't tidy me. Don't pat my shoulder. I am not one of your little plans.",
+        "I would rather sit alone than be smiled at by someone who is working at it.",
+        "You turned kindness into a job, and I am tired of being the work."],
     ("yuri", "monika"): [
         "You're hollow. I looked, and there's nothing. There's never been anything.",
-        "I'll tell everyone what you are. Every single one of them. And I'll make sure he hears."],
+        "I'll tell everyone what you are. Every single one of them. And I'll make sure he hears.",
+        "You speak as if the room is yours. It isn't. Not the corner. Not me.",
+        "I have watched you edit people. I will not be a sentence you finish.",
+        "Don't come near my book. You have already put your hands on enough.",
+        "If you smile at me again I will repeat this, louder, and I will not be sorry."],
     ("monika", "natsuki"): [
         "You're dismissed. From the club, from my sight. Pack your things.",
-        "I could end your time in this club with a single sentence. Don't make me say it."],
+        "I could end your time in this club with a single sentence. Don't make me say it.",
+        "You've had your scene. It was loud, and it was not impressive.",
+        "Take the bag or leave it. Hovering is not an argument.",
+        "I have been patient with the performance. The performance is finished.",
+        "You may shout in the corridor. You will not shout over me in here."],
     ("monika", "sayori"): [
         "I've tolerated you. That's all it ever was. Tolerance.",
-        "You're a mistake I made in recruiting. I should have seen it on the first day."],
+        "You're a mistake I made in recruiting. I should have seen it on the first day.",
+        "The brightness was never convincing. I let it stand because it was useful.",
+        "You don't get to fall apart in this room and call the pieces honest.",
+        "I asked you to hold the afternoon together. You couldn't manage even that.",
+        "Go and be everyone's friend where I don't have to watch the work."],
     ("monika", "yuri"): [
         "You're a danger to this club, and I'll say so to anyone who asks.",
-        "Everyone can see what you are. They just let me be the one who says it."]}
+        "Everyone can see what you are. They just let me be the one who says it.",
+        "You confuse intensity with depth. Today it was only a mess.",
+        "Close the book. You don't get to hide in it while I am still talking.",
+        "The quiet corner was a courtesy. Consider the courtesy over.",
+        "If you're going to cry, do it somewhere that doesn't become the whole meeting."]}
 
 # What the target does after a wound, as (what happens, does she leave the room for the day).
 define int_wound_react = {
@@ -297,99 +345,231 @@ define int_wound_react = {
         ("Yuri doesn't answer. Her hand goes to her sleeve and stays there, gripping it, and her breath has gone shallow and careful.", False),
         ("Yuri stands up so fast her chair goes over. She doesn't pick it up. She walks out with her book clutched to her chest, and the door clicks shut behind her, very softly, which is somehow worse than a slam.", True),
         ("Yuri laughs once, a thin, broken sound, and sits back down with both hands pressed flat on the desk to stop them shaking.", False),
-        ("Yuri says nothing at all. She takes her bag, folds her sleeves over her wrists, and leaves the way someone leaves a library. I hear her footsteps all the way down the corridor.", True)],
+        ("Yuri says nothing at all. She takes her bag, folds her sleeves over her wrists, and leaves the way someone leaves a library. I hear her footsteps all the way down the corridor.", True),
+        ("Yuri's mouth shapes a word and doesn't let it out. She nods once, as if she's agreeing to something she hates.", False),
+        ("Yuri turns her book face down and keeps her eyes on the desk. She doesn't blink as often as she should.", False),
+        ("The chair scrapes. Yuri is already at the door, bag on one shoulder, the book left open where she was sitting.", True),
+        ("Yuri says 'excuse me' in a voice that isn't hers, and she's gone before anyone can answer it.", True)],
     "natsuki": [
         ("Natsuki's mouth opens and closes. For a second, in the white of her face, she looks about eight years old. Then the scowl slams back down, too fast, like a door.", False),
         ("Natsuki's face goes white, then red. 'Fine,' she says, very quietly, and picks up her bag. She doesn't slam the door. That's how I know it's bad.", True),
         ("Natsuki throws the nearest thing she can reach, a pencil case, which hits the wall and bursts open. Nobody moves. Then she's shaking, and she can't stop.", False),
-        ("Natsuki opens her mouth to shout, and nothing comes out. Then she grabs her bag and runs, and I hear her sneakers on the stairs.", True)],
+        ("Natsuki opens her mouth to shout, and nothing comes out. Then she grabs her bag and runs, and I hear her sneakers on the stairs.", True),
+        ("Natsuki laughs once, a sharp little bark, and presses the heel of her hand over her mouth as if she can put the sound back.", False),
+        ("Natsuki sits down hard and stares at the table. Her knee jumps. She puts both hands on it until it stops.", False),
+        ("Natsuki stands, catches her own chair with her hip, and walks out with her chin up and her eyes wet.", True),
+        ("'I'm getting water,' Natsuki says, which is not true, and she's through the door before the lie can sound like one.", True)],
     "sayori": [
         ("Sayori laughs, one bright little note, and it's the worst sound I've heard in this room. Her eyes are very wet and her smile hasn't moved.", False),
         ("Sayori nods, over and over, smiling, as if she's agreeing with a joke. 'You're right,' she says. 'You're right.' Then she's out of the door before the smile can fall.", True),
         ("Sayori's smile cracks right down the middle. She holds it together with both hands, pressing her fingers to her mouth.", False),
-        ("Sayori sits down very slowly and puts her head on her arms, as if she's just going to rest for a minute. She doesn't lift it again.", False)],
+        ("Sayori sits down very slowly and puts her head on her arms, as if she's just going to rest for a minute. She doesn't lift it again.", False),
+        ("Sayori finds her ribbon and twists it until the knot goes tight. She doesn't look at either of us.", False),
+        ("Sayori tries to start a new sentence and leaves it half finished, smiling at the half as if it were the whole.", False),
+        ("Sayori stands, still nodding, still bright, and walks out humming something that isn't a tune.", True),
+        ("Sayori gets as far as the doorway and stops, one hand on the frame. Then she goes, and the humming stops with her.", True)],
     "monika": [
         ("Monika's smile doesn't move at all. That's how I know. A real smile would have flinched.", False),
         ("Monika's smile holds all the way to the door. 'I think we should stop here for today,' she says, evenly, and walks out of her own club room with her back straight, and doesn't look back.", True),
         ("Monika straightens a stack of papers that's already straight. She does it twice. 'Well,' she says, in a perfectly normal voice. 'That was instructive.'", False),
-        ("Monika looks at me, only me, and for a second the whole performance drops. It's the face of someone checking she's still real. Then she puts it back on.", False)]}
+        ("Monika looks at me, only me, and for a second the whole performance drops. It's the face of someone checking she's still real. Then she puts it back on.", False),
+        ("Monika writes one word on the top sheet and crosses it out so hard the pen goes through the page.", False),
+        ("Monika folds her hands. The knuckles go pale. The smile stays exactly where she left it.", False),
+        ("Monika picks up her bag as if the meeting has simply ended. 'We'll resume tomorrow,' she says, and the corridor takes her.", True),
+        ("Monika laughs, lightly, and leaves in the middle of the laugh. The sound stays in the room after she doesn't.", True)]}
 
 define int_wound_thought = {
     "yuri": [
         "That isn't true. It was never true. It's just exactly the sort of lie that sounds like it might be.",
-        "She's been told this before, in other words, by other people. I can see it land on a bruise that's already there."],
+        "She's been told this before, in other words, by other people. I can see it land on a bruise that's already there.",
+        "I want to say her name, and I don't, because a name would make her have to answer.",
+        "She's looking at the closed book as if it might disagree with what was just said.",
+        "I think she's counting her breaths. I think she's losing the count.",
+        "The air feels thinner in her corner. I don't know a better way to say it.",
+        "Nobody is looking at her, which is its own way of looking.",
+        "I keep thinking I should move my chair. I keep not doing it."],
     "natsuki": [
         "That isn't true either. But Natsuki has spent years learning how to believe it.",
-        "She was already braced. That's the horror of it. She's been waiting for somebody to say it."],
+        "She was already braced. That's the horror of it. She's been waiting for somebody to say it.",
+        "The anger is real. The aim of it is what's shaking.",
+        "If anyone touched her shoulder now, I think she'd bite. I think she wants someone to risk it.",
+        "The scowl is doing all the work. The rest of her face has stopped helping.",
+        "She has decided not to cry in this room. I can see the decision, and what it costs.",
+        "I want to tell her to sit. I don't think she would hear it as kindness.",
+        "She looks at the door like it's a question, and then she looks at the table instead."],
     "sayori": [
         "I want to tell her it isn't true. I want to say it in the loudest voice I have, and I can't find the voice.",
-        "That's the one she's always been afraid someone would say. She told me once, sideways, on a swing."],
+        "That's the one she's always been afraid someone would say. She told me once, sideways, on a swing.",
+        "The smile is still there. I trust it less than anything else in the room.",
+        "I think she's trying to make the sentence smaller by agreeing with it.",
+        "Her hands are busy so her face doesn't have to be.",
+        "She's being so reasonable. That's the part that scares me.",
+        "If I laugh with her I'm helping. If I don't, I'm leaving her in it. I can't tell which is worse.",
+        "I want to say her name the way you do when you've dropped something. I don't."],
     "monika": [
         "I've never seen anyone hit her. It's strange how a perfect face can show a bruise.",
-        "She knows what that line is built from. She built it herself, years ago, and hid it where nobody looked."]}
+        "She knows what that line is built from. She built it herself, years ago, and hid it where nobody looked.",
+        "She's already sorting what this will mean tomorrow. I can see the sorting.",
+        "The voice is fine. The pen isn't. I believe the pen.",
+        "She heard every word, and she's angry that she heard them.",
+        "For a second she looked like a person who had been spoken to. Then she looked like the president again.",
+        "I don't know whether the apology belongs to her or to the room. Neither one feels like mine.",
+        "She's still in the chair. I think the chair is the only thing she's sure of."]}
 
 # When the MC stays with the girl who was left behind, and when he tells the speaker she went too far.
 define int_comfort = {
     "sayori": [
         "Thanks. Sorry. Sorry, this is a lot of noise to make in a club room.",
-        "Can you just sit here? Not talk. Just sit."],
+        "Can you just sit here? Not talk. Just sit.",
+        "You stayed. Okay. That helps. You don't have to do anything else.",
+        "I'm going to be quiet for a minute. Don't let it worry you. I'm still here.",
+        "Can you pass me the ribbon? I dropped it, and I don't want to bend down yet.",
+        "I'll tidy the room later. Not now. Now I just need the chair.",
+        "If you talk, talk about something small. Not this.",
+        "I'm glad it's you and not the door. I don't think I could do the door."],
     "natsuki": [
         "...Yeah. Fine. Just don't say anything nice or I'll lose it.",
-        "Tch. You didn't have to stay. ...Thanks."],
+        "Tch. You didn't have to stay. ...Thanks.",
+        "Sit down. Not close. Just sit, so the room isn't empty.",
+        "If you say it's okay I will actually hit you. Just be here.",
+        "Don't watch my hands. They're being stupid.",
+        "You can have the chair. I'm not using it properly anyway.",
+        "Don't tell her I was like this. I'll deny it, and I'll be good at it.",
+        "I'm not saying thank you again. You heard it. That's the quota."],
     "yuri": [
         "Thank you. I think I need to sit very still for a while.",
-        "You're staying. I... I'll try to be worth it."],
+        "You're staying. I... I'll try to be worth it.",
+        "Could you sit where I can see you? Not near. Just where I can see you.",
+        "I don't want tea, and I don't want a poem. I want the minute to end.",
+        "If I go quiet, I'm not asking you to fill it. Please don't.",
+        "Thank you for not going after her. I think I needed the one who stayed.",
+        "My voice is going to sound strange. Ignore the strange part.",
+        "You can read, if you want. I'll know you're here anyway."],
     "monika": [
         "That's kind. I'm all right. I've had a great deal of practice at being all right.",
-        "Stay, then. Don't say anything. It's a lovely change."]}
+        "Stay, then. Don't say anything. It's a lovely change.",
+        "You're more useful when you don't perform it.",
+        "I'll be myself again shortly. I'd rather you saw this for as little time as possible.",
+        "Don't tidy the papers. I need one thing in the room to be wrong.",
+        "Sit in the good chair. I don't want it.",
+        "If you apologise for them, I'll have to be gracious. Please don't make me.",
+        "Stay until the clock sounds ordinary. Then you can go."]}
 
 define int_called_out = {
     "sayori": [
         "I know. I know it was. I didn't know I could say something like that.",
-        "You're right. I'm sorry. I don't know where that came from."],
+        "You're right. I'm sorry. I don't know where that came from.",
+        "I heard it. I heard myself. I don't get to smile that one away.",
+        "You're right to say it. I was awful. I'll say so properly when I can stand up.",
+        "I don't want her to forgive me yet. I just don't want to have been that.",
+        "Okay. I'll stop talking. That's the least the room is owed.",
+        "I thought I was being honest. It came out mean. I can hear the difference now.",
+        "If you see her, tell her I'm sorry. I shouldn't be the one who walks in."],
     "natsuki": [
         "...Yeah. Yeah, okay. It was. I don't want to hear it. ...Yeah.",
-        "Don't. Don't lecture me. ...You're right. Shut up."],
+        "Don't. Don't lecture me. ...You're right. Shut up.",
+        "I know. You don't have to say the same thing twice.",
+        "It was too far. There. I said it. Don't make me decorate it.",
+        "She didn't deserve the last one. The ones before, maybe. Not the last one.",
+        "Fine. I'll shut up. That's the sorry. Take it.",
+        "Don't look so shocked. I can tell when I've been a jerk.",
+        "If I go after her I'll make it worse. So I'm staying. That's the apology."],
     "yuri": [
         "I know. I could hear myself saying it, and I couldn't stop.",
-        "You're right. I'm so sorry. I don't know who that was."],
+        "You're right. I'm so sorry. I don't know who that was.",
+        "Yes. It was too far. I knew the sentence, and I used it anyway.",
+        "I don't have an excuse that isn't another sentence. So I won't offer one.",
+        "Please don't make me repeat it. I agree with you. That's the whole of it.",
+        "I sounded like someone I wouldn't sit beside. I'm sorry you heard it.",
+        "I'll write the apology later. Saying it now would only be messy.",
+        "You're right. I'll be quiet. Quiet is the only decent thing I have left."],
     "monika": [
         "I know. I'll apologise. It'll be a very good apology, and it will still be true.",
-        "You're right. It wasn't fair. I'd like to say it won't happen again."]}
+        "You're right. It wasn't fair. I'd like to say it won't happen again.",
+        "Correct. I went past the line. I'll own the line, if not the way I crossed it.",
+        "You're right, and I dislike how badly I want to argue with a true thing.",
+        "I'll speak to her. Not this minute. This minute I'd only make it elegant.",
+        "Thank you for saying it to my face. Most people save it for the corridor.",
+        "I can hear you. I don't enjoy it. Those are different skills.",
+        "Leave it with me. I'll be decent about it. Decent is not the same as comfortable."]}
 
 # Walking out, for the speaker of a crossed line.
 define int_storm = {
     "sayori": [
         "Sayori's hands are shaking. She grabs her bag and goes, and the corridor swallows the sound of her.",
-        "Sayori stares at what she's said as if it's on the floor between us. Then she's gone, too fast to stop."],
+        "Sayori stares at what she's said as if it's on the floor between us. Then she's gone, too fast to stop.",
+        "Sayori puts the ribbon in her pocket like a prop she's finished with, and she leaves without the smile.",
+        "Sayori laughs once at nothing, starts to pick up a chair, and abandons it halfway.",
+        "Sayori backs up two steps, as if she might unsay it, and then she turns and goes.",
+        "The biscuit is still on the desk. Sayori doesn't take it. That's how fast she's moving.",
+        "Sayori says sorry to the doorframe on the way out, and not to either of us.",
+        "Sayori's bag hangs open. A pen drops. She doesn't stop for it."],
     "natsuki": [
         "Natsuki shoves her chair in so hard it bounces, grabs her bag, and goes. She doesn't slam the door. Her hands are shaking too much to slam it.",
-        "Natsuki is out of the room before the words have finished. I hear her breathing in the corridor, fast and furious, and then her footsteps."],
+        "Natsuki is out of the room before the words have finished. I hear her breathing in the corridor, fast and furious, and then her footsteps.",
+        "Natsuki wipes her face with her cuff on the way out and pretends she was fixing her hair.",
+        "Natsuki stops with her hand on the handle, says nothing, and leaves as if the pause insulted her.",
+        "The cupcake stays on its napkin. Natsuki looks at it and leaves it for somebody else.",
+        "Natsuki kicks the doorstop aside and doesn't look to see where it ends up.",
+        "Out in the corridor I hear her swear at a poster, not at us.",
+        "She takes the manga and nothing else. The chair is still turning when the door shuts."],
     "yuri": [
         "Yuri covers her mouth as if she could take it back. Then she turns and goes, very fast, with her sleeves pulled down over her fists.",
-        "Yuri leaves without her book. I've never seen her leave a book."],
+        "Yuri leaves without her book. I've never seen her leave a book.",
+        "Yuri closes the book on her pen and doesn't notice. The pen stays. She doesn't.",
+        "Yuri pushes her chair in without looking, as if neatness made leaving allowed.",
+        "Yuri stops in the doorway long enough for one breath, and spends it on nothing we can hear.",
+        "The door doesn't slam. Yuri catches it, and the softness is worse.",
+        "Yuri walks out with her shoulders up, as if the corridor were cold, and she doesn't look at the desk.",
+        "A loose page slides out of her bag. She sees it. She leaves it where it fell."],
     "monika": [
         "Monika looks at us both, straightens her cuffs, and walks out as if she's the one who's been wronged. The door closes with a perfect little click.",
-        "Monika smiles, a small, terrible smile, and leaves. She's still smiling when I hear her footsteps on the stairs."]}
+        "Monika smiles, a small, terrible smile, and leaves. She's still smiling when I hear her footsteps on the stairs.",
+        "Monika caps her pen, sets it parallel to the notebook, and leaves the neatness behind.",
+        "Monika lifts the club key off its hook. I don't know whether she means to bring it back.",
+        "She almost stops, as if she might close the meeting properly, and then she decides we don't get the ending.",
+        "Her footsteps in the corridor are perfectly even. That's the angriest thing about them.",
+        "Monika switches the light off as she goes. The room blinks. She doesn't.",
+        "She leaves the notebook open on the exact page. It's the only untidy thing she does."]}
 
 # What the girl who walked out says when the MC catches up with her.
 define int_chase = {
     "sayori": [
         "You came after me. Sorry. You shouldn't have. I'm not very good company right now.",
         "I'm okay. I'm just walking. I'm good at walking.",
-        "Don't be nice to me yet. I'll cry, and I don't want to cry in the corridor."],
+        "Don't be nice to me yet. I'll cry, and I don't want to cry in the corridor.",
+        "You don't have to fix the sentence. I just didn't want the corridor to be empty.",
+        "I said a thing I can't put back. Walking doesn't unsay it.",
+        "If you tell me it's all right, I'll believe you, and I don't think I should yet.",
+        "I'm going down to the stairwell. You can come. You can also not.",
+        "My face is still doing the smile. Ignore it. It's a habit, not a report."],
     "natsuki": [
         "What? What do you want? I'm fine. I'm just... walking. Leave me alone.",
         "...You came after me. Stupid. Now I have to be nice.",
-        "Don't look at me. My face is doing a thing. Don't look."],
+        "Don't look at me. My face is doing a thing. Don't look.",
+        "If you came to agree with her, turn around.",
+        "I didn't slam the door. I wanted to. That's the only good decision I made.",
+        "Don't hug me. Just stand there and be a person.",
+        "I'm walking the long way. You can do the first bit. Not the bit near home.",
+        "Say something stupid, so I can be angry at that instead."],
     "yuri": [
         "You followed me. I... I didn't think anyone would. I'm not very good at leaving gracefully.",
         "I'll be all right. I just need the stairwell. It's quiet there.",
-        "Please don't tell me it wasn't true. I need a minute before I can hear that."],
+        "Please don't tell me it wasn't true. I need a minute before I can hear that.",
+        "I know the book is still open. I'm choosing not to go back, which is new for me.",
+        "The stairwell smells like dust. It's still better than that room.",
+        "Stand on the step below me. I don't want to be looked down on.",
+        "I'm not going to give you a scene. I'm going to be quiet. That's the whole plan.",
+        "If you came to repeat her, I've already learned it."],
     "monika": [
         "You shouldn't have followed me. I'm perfectly composed. Look. See?",
         "I'll be back tomorrow. I always am. It's rather the problem.",
-        "Thank you for coming. I'd like to say I didn't need it."]}
+        "Thank you for coming. I'd like to say I didn't need it.",
+        "This is a poor corridor for a scene. You've started one anyway.",
+        "Don't tell me I was in the right. I know what being right feels like, and this isn't it.",
+        "Walk me as far as the stairs. I'll pretend that was where I was going.",
+        "Tomorrow I'll be impossible. Today you can have the last word.",
+        "I left the pen. I'm not walking back for a pen."]}
 
 define int_openers = {
     "sayori": [
@@ -666,16 +846,40 @@ define int_snark = {
 define int_lost_hard = {
     "sayori": [
         "Of course. Of course you did. I knew it, I did. I'm just so tired of knowing.",
-        "Don't worry about me. Nobody ever has to. That's the thing about me."],
+        "Don't worry about me. Nobody ever has to. That's the thing about me.",
+        "Right. I'll go and be pleased for you somewhere you don't have to watch.",
+        "You picked her. I can clap. I'm very practised at clapping for other people.",
+        "Don't explain it. An explanation is just a long way of leaving.",
+        "I hope the hour is worth it. I hope I'm not still counting it later.",
+        "I'll be ordinary by Monday. That's a promise, and it's also a warning.",
+        "I'm going to stop talking before I agree with you."],
     "natsuki": [
         "You're such an idiot. You know that? An idiot. Don't talk to me.",
-        "Forget it. Forget the poem, forget everything. I'm done."],
+        "Forget it. Forget the poem, forget everything. I'm done.",
+        "Cool. Have a lovely time in that chair.",
+        "Don't touch what I brought. It isn't for people who pick like that.",
+        "I heard you. My ears work. You don't get to stand there looking gentle about it.",
+        "Go on. I've got a shelf and a whole afternoon and neither of them needs you.",
+        "If you say my name softly I will throw the pencil case. Use a normal voice or none.",
+        "This is the bit where I pretend I wanted it. Watch. I'm excellent at that."],
     "yuri": [
         "I knew it. I'm sorry, I did. I knew it before I stood up. That's what makes it so stupid.",
-        "It's fine. I'm going to need a minute. Or a week. It's fine."],
+        "It's fine. I'm going to need a minute. Or a week. It's fine.",
+        "I understand. I'll make the understanding small enough to carry.",
+        "Go with her before I start memorising the way you said it.",
+        "I won't follow you. That's the only kindness still in my pocket.",
+        "Keep the poem. I don't want it back with this choice still on it.",
+        "I'll be in the library. That isn't an invitation. It's a place.",
+        "Don't watch me leave. I'm going to do it badly."],
     "monika": [
         "Mm. I see. Then I'll have to try harder next time, won't I? And I will.",
-        "I'll remember this moment. I want you to know I will."]}
+        "I'll remember this moment. I want you to know I will.",
+        "Noted. I'll move you to a different column.",
+        "Enjoy the afternoon. I've already started editing it.",
+        "You chose in front of me. I'll give you that. The nerve, if nothing else.",
+        "The club will survive one poor decision. I've survived several.",
+        "I'll smile at her tomorrow. You won't be able to tell what it cost.",
+        "That's enough. You've used up the part of me that asks a second time."]}
 
 init python:
     def jl_pick(a, b, deep):
