@@ -10,7 +10,7 @@ init -10 python:
     config.label_overrides["splashscreen"] = "afr_splash"
 
 # Shown once. Raise this number if the warnings change and players should see them again.
-define afr_notices_version = 1
+define afr_notices_version = 2
 default persistent.afr_notices_seen = 0
 
 label afr_splash:
@@ -52,18 +52,20 @@ screen afr_content_warning():
             mousewheel True
             draggable True
             vbox:
-                spacing 8
+                spacing 4
                 xsize 940
                 text "[config.name] contains disturbing and extreme material. It is not suitable for children, or for anyone who may be distressed by the following:" size 24 color "#ffffff"
-                text "- Self-harm and references to self-harm" size 24 color "#ffbbbb"
-                text "- Blood and injury imagery" size 24 color "#ffbbbb"
-                text "- Suicide and suicidal themes" size 24 color "#ffbbbb"
-                text "- Domestic abuse and child abuse" size 24 color "#ffbbbb"
-                text "- Bullying, harassment and emotional abuse" size 24 color "#ffbbbb"
-                text "- Psychological horror and disturbing imagery" size 24 color "#ffbbbb"
-                text "- Eating disorders and disordered eating" size 24 color "#ffbbbb"
-                text "- Depression, anxiety and other mental health themes" size 24 color "#ffbbbb"
-                text "- Death, grief and trauma" size 24 color "#ffbbbb"
+                text "- Self-harm and references to self-harm" size 22 color "#ffbbbb"
+                text "- Blood and injury imagery" size 22 color "#ffbbbb"
+                text "- Suicide and suicidal themes" size 22 color "#ffbbbb"
+                text "- Domestic abuse and child abuse" size 22 color "#ffbbbb"
+                text "- Bullying, harassment and emotional abuse" size 22 color "#ffbbbb"
+                text "- Strong language and profanity" size 22 color "#ffbbbb"
+                text "- Ruined friendships and bitter arguments between friends" size 22 color "#ffbbbb"
+                text "- Psychological horror and disturbing imagery" size 22 color "#ffbbbb"
+                text "- Eating disorders and disordered eating" size 22 color "#ffbbbb"
+                text "- Depression, anxiety and other mental health themes" size 22 color "#ffbbbb"
+                text "- Death, grief and trauma" size 22 color "#ffbbbb"
                 text "This list may not be complete. You can stop playing at any time." size 24 color "#ffffff"
                 text "If any of this is close to home, please look after yourself. findahelpline.com lists free, confidential support by country (UK and Ireland: Samaritans, 116 123. US: call or text 988)." size 21 color "#dddddd"
         textbutton "I understand. Continue":

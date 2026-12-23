@@ -111,15 +111,15 @@ label jealousy_spike(chosen, skip=None, key=""):
     $ jl_show(jl_a, True, "t21")
     $ jl_show(jl_b, True, "t22")
     $ jl_narrate("It starts quietly. Then it doesn't. %s and %s are suddenly very close to each other, and neither is looking at me." % (jl_an, jl_bn))
-    $ jl_say(jl_a, renpy.random.choice(jl_insults[(jl_a, jl_b)]))
-    $ jl_say(jl_b, renpy.random.choice(jl_insults[(jl_b, jl_a)]))
+    $ jl_say(jl_a, jl_pick(jl_a, jl_b, jl_tier == 3))
+    $ jl_say(jl_b, jl_pick(jl_b, jl_a, jl_tier == 3))
     $ jl_narrate("I'm not sure I should step in. I'm not sure either of them is really talking to the other.")
-    $ jl_say(jl_a, renpy.random.choice(jl_insults[(jl_a, jl_b)]), True)
+    $ jl_say(jl_a, jl_pick(jl_a, jl_b, jl_tier == 3), True)
     if jl_tier == 3:
         play music t7g
         $ jl_narrate("The words stop being words. They stack up, faster than I can read them.", True)
         call flicker
-        $ jl_say(jl_b, renpy.random.choice(jl_insults[(jl_b, jl_a)]), True)
+        $ jl_say(jl_b, jl_pick(jl_b, jl_a, jl_tier == 3), True)
         $ jl_narrate("it's not fair it's not fair it's not fair", True)
         $ jl_narrate("he looked at her longer he looked at her longer", True)
         $ jl_narrate("%d %d %d %d %d" % (jl_gap, jl_gap, jl_gap, jl_gap, jl_gap), True)

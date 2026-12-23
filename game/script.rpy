@@ -49,6 +49,8 @@ label start:
     $ y6_mum_trust = 0
     $ y7_went_to_house = False
     $ lesson_log = []
+    $ int_total = 0
+    $ int_today = False
     $ lesson_nudged = 0
     $ daichi_seen = False
     $ daichi_confronted = False

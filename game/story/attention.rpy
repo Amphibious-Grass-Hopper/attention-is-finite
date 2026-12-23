@@ -52,10 +52,12 @@ default walked_home = True
 default hub_left = 0
 default hub_pick = ""
 default hub_idx = 0
+default int_who = None
 
 label club_hub(day, slots, prompt):
     $ visited = []
     $ hub_left = slots
+    $ int_today = False
     while hub_left > 0:
         "[prompt]"
         menu:
@@ -69,6 +71,9 @@ label club_hub(day, slots, prompt):
                 $ hub_pick = "monika"
         $ visited.append(hub_pick)
         $ hub_left -= 1
+        $ int_who = int_candidate(hub_pick)
+        if int_who:
+            call neglect_interrupt(hub_pick, int_who)
         call expression ("d%d_%s" % (day, hub_pick))
         $ prompt = "Who next?"
     $ hub_idx = 0
