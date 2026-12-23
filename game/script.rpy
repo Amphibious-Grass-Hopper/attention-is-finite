@@ -50,6 +50,12 @@ label start:
     $ y7_went_to_house = False
     $ lesson_log = []
     $ int_total = 0
+    $ nb_sayori_told = False
+    $ nb_natsuki_heard = False
+    $ nb_natsuki_adult = False
+    $ nb_yuri_neighbour = False
+    $ nb_monika_resident = False
+    $ nb_street_count = 0
     $ int_today = False
     $ lesson_nudged = 0
     $ daichi_seen = False

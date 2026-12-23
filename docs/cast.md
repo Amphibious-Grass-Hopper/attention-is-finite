@@ -83,3 +83,11 @@ Teachers are only ever addressed as Mr/Ms/Mrs/Miss plus a surname, never a full 
 - English teacher: Ms. Hayashi (first seen in the Day 1 class exercise)
 - Maths teacher: Mr. Kimura (placeholder surname, change in `intro_maths`)
 - Principal: Mr. Aoki, receptionist: Ms. Mori (both introduced at the festival opening)
+
+## Neighbour scenes (neighbours.rpy)
+Names are invented placeholders; each is introduced in the scene and can be changed in the `cast_intro` line.
+- Mrs. Ishida (elderly, next to Sayori): Sayori ch7 (`nb_elderly_sayori`). Watches her lamp for Sayori's mum.
+- Kenji (young man, Natsuki's street): Natsuki ch7 (`nb_young_m_natsuki`). Hears the shouting through the wall. Points to adults who can help.
+- Emi (young woman, next to Yuri): Yuri ch7 (`nb_young_f_yuri`). Asked by Yuri's mum to keep watch. Mentions Daichi if `daichi_seen`.
+- Mr. Watanabe (resident, Monika's road): Monika ch7 (`nb_resident_monika`). Has heard the unfinished piano piece for years.
+- `nb_street`: random moment on the way home in Act 2 (max 4 per game, chance 0.3 from chapter 3). Reacts to the most neglected girl, or glitches if awareness is high.

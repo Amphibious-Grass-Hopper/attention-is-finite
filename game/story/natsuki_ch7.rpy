@@ -94,6 +94,7 @@ label natsuki_ch7:
     "I wait. A light comes on downstairs. After a minute, another, upstairs. I stay a while longer, to be sure. I don't know what I'm waiting for. The street is perfectly quiet."
     call flicker
     "For half a second, the green door isn't there. There's only a rectangle of flat grey, as if the house had been painted on a board and then left out in the rain. Then it's a door again, with a number, and a brass letterbox."
+    call nb_young_m_natsuki
     "I tell myself it was the light. I walk home along the canal, in the dusk, and there are no ducks."
     stop music fadeout 3.0
     return

@@ -85,6 +85,7 @@ label yuri_ch7:
     call yuri_father_scene
     scene bg residential_day
     with wipeleft_scene
+    call nb_young_f_yuri
     "I leave at dusk, in a thin, drizzly light. She stands in the porch and doesn't wave. She just watches me go to the end of the road, and when I turn the corner I look back, and she's still there, with the door open behind her and the light on."
     "At the corner, I take out the book she gave me, and open it to the last page. It's blank, apart from a line in her handwriting that wasn't there this morning: 'I've never shown anyone the cut before.'"
     "Underneath, in a different hand, round and even and very small: 'Thank you for not looking away.'"

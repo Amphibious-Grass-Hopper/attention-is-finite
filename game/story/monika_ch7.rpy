@@ -98,6 +98,7 @@ label monika_ch7:
     hide monika
     scene bg residential_day
     with dissolve_scene_full
+    call nb_resident_monika
     "On the bus I hum it. I can't help it. The tune that turns aside. I get as far as the place she can't get right, and then I realise I know how it goes."
     "I don't know how I know. I try to stop, and the bus goes round a bend, and I'm humming it again."
     stop music fadeout 3.0

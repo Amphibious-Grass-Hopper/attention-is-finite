@@ -45,6 +45,8 @@ label act2_driver:
         $ switch_pending = None
         if act2_ch >= 2 and renpy.random.random() < 0.5:
             call mini_lesson("act2")
+        if act2_ch >= 3 and nb_street_count < 4 and renpy.random.random() < 0.3:
+            call nb_street
         call route_chapter(route, act2_ch)
         if not switch_pending:
             call monika_pull_check
