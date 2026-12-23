@@ -575,6 +575,57 @@ define int_lost = {
         "That's your choice. I'd hate to be the sort of person who couldn't accept one.",
         "How very honest. I think I prefer lying, personally."]}
 
+# After being chosen, the winner takes one quiet, targeted shot at the girl who lost, as (winner, loser).
+define int_snark = {
+    ("natsuki", "sayori"): [
+        "Good. Some of us don't need a rescue committee.",
+        "Funny. You always seemed the type to cheer for second place.",
+        "Don't worry, Sayori. There's still the biscuit."],
+    ("natsuki", "yuri"): [
+        "Good call. Some people prefer conversations that don't come with footnotes.",
+        "Take notes, Yuri. This is what talking looks like.",
+        "I'd say don't take it personally, but I know you will."],
+    ("natsuki", "monika"): [
+        "Guess the president doesn't get every vote.",
+        "Wow. Almost like you can't just rearrange people.",
+        "Don't worry, Monika. I'll make sure he remembers to put you in the minutes."],
+    ("sayori", "natsuki"): [
+        "It's okay, Natsuki! Second place is still a place.",
+        "Loud isn't the same as chosen. But I'm sure you'll get there!",
+        "I'll save you a seat for next time. A far one."],
+    ("sayori", "yuri"): [
+        "Aw. Maybe next time you'll say it out loud.",
+        "It's all right, Yuri. You can read about it later.",
+        "Don't be sad. I'm sure there's a book about it."],
+    ("sayori", "monika"): [
+        "Even presidents get outvoted sometimes, Monika. Isn't that nice?",
+        "I hope the schedule has room for being wrong.",
+        "You can put it in the minutes."],
+    ("yuri", "natsuki"): [
+        "Maybe next time try asking nicely. People tend to notice.",
+        "No hard feelings, Natsuki. I'm sure you'll shout about it later.",
+        "It's okay. You've got the cupcakes. They never turn anyone down."],
+    ("yuri", "sayori"): [
+        "Don't worry, Sayori. You still have the biscuits. They're very loyal.",
+        "That's okay. You always land on your feet.",
+        "I'm sure you'll find someone else to smile at."],
+    ("yuri", "monika"): [
+        "I'm sure the minutes will call it unanimous.",
+        "Even you can't schedule everything, Monika.",
+        "It's all right. You can pretend you planned it."],
+    ("monika", "natsuki"): [
+        "Don't worry, Natsuki. We'll find you something to be in charge of.",
+        "Chin up. Not everyone gets picked on the first try.",
+        "Thank you for the honesty, Natsuki. There's always the kitchen."],
+    ("monika", "sayori"): [
+        "I knew you had good taste, Sayori. It's a pity some people can't say the same.",
+        "Don't look so crushed, Sayori. It was lovely. It just wasn't a contest.",
+        "It's all right. Someone has to be everyone's second choice."],
+    ("monika", "yuri"): [
+        "Don't be too disappointed, Yuri. Reading about it is practically the same.",
+        "There's no shame in a quiet defeat, Yuri.",
+        "I do hope you'll keep writing. You're so good at the sad ones."]}
+
 # Harder losses, used after the nastier fights (intensity 5 and up).
 define int_lost_hard = {
     "sayori": [
@@ -743,6 +794,7 @@ label neglect_interrupt(cur, who):
             "Go with [int_wn].":
                 mc "I'm sorry. I think I'd like to spend this time with [int_wn]."
                 $ jl_say(who, renpy.random.choice(int_won[who]))
+                $ jl_say(who, renpy.random.choice(int_snark[(who, cur)]))
                 $ jl_say(cur, int_lost_line(cur, int_lv))
                 $ attend(cur, -3)
                 $ attend(who, 2)
@@ -756,6 +808,7 @@ label neglect_interrupt(cur, who):
             "Stay with [int_cn].":
                 mc "I'm staying here. I'm sorry, [int_wn]."
                 $ jl_say(cur, renpy.random.choice(int_won[cur]))
+                $ jl_say(cur, renpy.random.choice(int_snark[(cur, who)]))
                 $ jl_say(who, int_lost_line(who, int_lv))
                 $ attend(cur, 2)
                 $ attend(who, -1)
