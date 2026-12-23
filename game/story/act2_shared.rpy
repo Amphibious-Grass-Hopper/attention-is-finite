@@ -83,49 +83,60 @@ label side_visit(already_out=False):
     if sv_girl is None:
         "The corridor is empty. Whoever was out here has already had their minute."
         return
-    "One of the others is in the corridor."
     if sv_girl == "sayori":
+        "Sayori is halfway down the corridor, holding a bun in both hands as if she has forgotten what a bun is for. She sees me, and the smile arrives after the eyes."
         show sayori 1k zorder 2 at t11
-        s "Oh! Don't mind me. I'm just practising being fine."
+        s "Oh. Don't mind me. I'm just practising being fine."
+        "There's a crumb on her cuff. I think she has been standing here longer than someone stands when they are only passing through."
         menu:
             "Stop and talk with her.":
                 mc "Hey. Have you got a minute?"
                 $ attend("sayori", 1)
                 $ noticed += 1
                 s 1x "You stopped. Okay. That'll last me a while."
+                s 1a "I saved you the middle. The middle is the sweet part. I don't know why I did that."
+                "She looks pleased, and a little frightened of being pleased."
             "Say you have to get back.":
                 mc "Sorry, I need to get back."
                 $ ignored += 1
                 s 1a "Go on, then. I'll be exactly here."
-                "When I come back past, she is exactly there. Exactly."
+                "When I come back past, she is exactly there. The bun is gone. She isn't."
     elif sv_girl == "natsuki":
+        "Natsuki is by the window with a lunch tin held against her chest. When she hears me, she turns the dent in the tin toward the wall."
         show natsuki 1c zorder 2 at t11
         n "If you're looking for her, she's inside. Obviously."
+        "Her ears are pink. I think she came out so nobody would see her waiting, and then I saw her."
         menu:
             "Ask how she's been.":
                 mc "How have you been, Natsuki?"
                 $ attend("natsuki", 1)
                 $ noticed += 1
                 n 1g "...Nobody's asked that since the first Tuesday. Whichever one that was."
+                n 5s "Don't make it a thing. There was a spare cupcake. It was going to get thrown out. That's the only reason."
+                "She doesn't hold the tin out. She also doesn't put it away."
             "Walk past.":
-                "I mumble something about needing water and keep walking."
+                mc "I just needed some water."
                 $ ignored += 1
                 n 5s "Yeah. Figures."
                 "In the window, her reflection stays facing me after she has turned."
     elif sv_girl == "yuri":
+        "Yuri is against the wall with a book closed against her chest, not open. She looks up, then at the book, as if she would rather I had seen that."
         show yuri 1u zorder 2 at t11
-        y "I was just getting some air. I'll go back in."
+        y "I was just getting some air. I'll go back in. Sorry."
+        "It's the same corridor as always. She is looking at one part of it as if the light is thinner there."
         menu:
             "Stop and talk with her.":
                 mc "Stay a minute?"
                 $ attend("yuri", 1)
                 $ noticed += 1
                 y 1u "You stopped. I didn't think you would."
+                y 2a "You don't have to. I mean it. The chair in there was very loud, and this bit of floor is quieter."
             "Say you have to get back.":
                 mc "Sorry, I need to get back."
                 $ ignored += 1
                 y 2a "Of course. I'll be here. Or I won't. It's the same corridor."
     else:
+        "Monika is by the noticeboard with a pen uncapped and nothing written under it yet. She smiles when she sees me. Her hand closes on the pen a second later than the smile."
         show monika 1a zorder 2 at t11
         m "Water. Good. You've been in there a while."
         menu:
@@ -134,10 +145,13 @@ label side_visit(already_out=False):
                 $ attend("monika", 1)
                 $ noticed += 1
                 m 1b "I do. I was hoping you'd use it."
+                m 1a "I won't write this down. Not yet. You don't have to look so worried."
+                "I think she already has."
             "Say you have to get back.":
                 mc "Sorry, I need to get back."
                 $ ignored += 1
                 m 1c "Then you should. I'll mark that you came out."
+                "She doesn't have a clipboard with her. I can't tell if that makes it better."
     return
 
 # The notebook. Qualitative only: no scores, no thresholds said out loud.
@@ -191,6 +205,14 @@ label relationship_journal:
             j_lines.append("Sayori copied one of my lines. She wrote it larger than the rest, as if size could make it stay.")
         if mw:
             j_lines.append("Monika's page is a list. One item is in my handwriting, and she hasn't crossed it out.")
+        if int_walked:
+            j_walk = [afr_gname[g] for g in int_walked if g in afr_gname]
+            if j_walk:
+                j_lines.append("%s left the room. I wrote the door, not what was said." % " and ".join(j_walk))
+        if int_total:
+            j_lines.append("There was an argument that wasn't about a poem. I didn't write down who started it.")
+        if int_wounds:
+            j_lines.append("Someone said a thing that can't be put back. I didn't copy it onto the page.")
     $ j_i = 0
     while j_i < len(j_lines):
         $ j_line = j_lines[j_i]

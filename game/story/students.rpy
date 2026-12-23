@@ -283,3 +283,35 @@ label school_hiro:
     "He doesn't wait for an answer. I don't think he wanted one. He wanted it heard."
     $ afr_cameo_hide("student_sarcastic")
     return
+
+# Chapter 9. Someone who already spoke notices that the week has moved.
+label school_later:
+    if 9 in school_seen:
+        return
+    $ school_seen.append(9)
+    scene bg corridor
+    with dissolve_scene_full
+    if left_girls:
+        "Daichi catches me between classes. He is still grinning, but he looks at the space beside me before he looks at my face."
+        $ afr_cameo("student_outgoing", "uniform", "smile", "center")
+        $ sd_left = afr_gname[left_girls[-1]]
+        $ sd_with = afr_gname[route]
+        student_outgoing "You used to be with [sd_left]. Now it's [sd_with]. I'm not keeping a chart. Other people are."
+        "He says it like a joke. He doesn't laugh after it. He bumps my shoulder and goes, already waving at someone who isn't me."
+        $ afr_cameo_hide("student_outgoing")
+    else:
+        $ sd_neg = afr_most_neglected()
+        if neglect[sd_neg] >= 2 and sd_neg != route:
+            "Mio is on the same landing as before, with the same lunchbox, as if the stairs have been holding her place."
+            $ afr_cameo("student_shy", "uniform", "sad", "center")
+            $ sd_negn = afr_gname[sd_neg]
+            student_shy "Um. I said it already. About [sd_negn]. She's still on her own. I didn't know if it had changed. It hasn't. Sorry."
+            "She goes down before I can tell her whether I already knew. I think she could see that I did."
+            $ afr_cameo_hide("student_shy")
+        else:
+            "Hiro is on the banister again. He looks me over the way you look at a clock you already know is wrong."
+            $ afr_cameo("student_sarcastic", "uniform", "crossed", "center")
+            student_sarcastic "Nothing's moved. That's the weird part. You look like a person something happened to, and the timetable didn't notice."
+            "He doesn't wait to be told he's right. I think he already decided he was."
+            $ afr_cameo_hide("student_sarcastic")
+    return

@@ -72,8 +72,11 @@ label monika_ch11:
     else:
         m 1a "Item seven: him. Matters arising: he didn't answer. Action: I'll decide it for both of us."
     $ mw_kept = afr_word(mw, 5, "")
+    $ mw_also = afr_word(mw, 0, "")
     if mw_kept:
         "Under the last item, in pencil, is a line from the page we wrote together: '[mw_kept]'."
+        if mw_also and mw_also != mw_kept:
+            "Higher up, in the margin, is [mw_also]. I remember choosing that one. She hasn't crossed it out either."
     "The room claps, warmly. She smiles at them. She sits, and her hand, on the chair arm, is shaking very slightly."
     hide monika
 

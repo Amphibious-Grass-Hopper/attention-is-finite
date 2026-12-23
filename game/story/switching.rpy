@@ -26,6 +26,8 @@ default morning_done = []
 # Girls who have already taken the one-step attention drop for an abrupt leaving.
 default faded_abrupt = []
 default school_seen = []
+# Routes the player has already arrived on. A late arrival gets one recap, then never again.
+default recap_seen = []
 
 init python:
     def can_switch_to(girl):
@@ -41,7 +43,7 @@ init python:
 
     def ensure_route_state():
         # Fill only what a skipped chapter never created. Never wipe a list the player earned.
-        lists = ("yw", "nw", "sw", "mw", "morning_done", "faded_abrupt", "sv_seen", "school_seen")
+        lists = ("yw", "nw", "sw", "mw", "morning_done", "faded_abrupt", "sv_seen", "school_seen", "recap_seen", "int_walked")
         scalars = {
             "sp_heavy": 0, "sp_light": 0, "yp_open": 0, "yp_hidden": 0,
             "np_cute": 0, "np_honest": 0, "mp_tidy": 0, "mp_true": 0,
@@ -75,9 +77,15 @@ label act2_driver:
                 call nb_street
             if act2_ch in (3, 5, 7) and act2_ch not in school_seen:
                 call school_day(act2_ch)
+            if act2_ch == 9 and 9 not in school_seen:
+                call school_later
             if act2_ch in (2, 5, 8):
                 call journal_offer
             $ morning_done.append(act2_ch)
+        if route not in recap_seen:
+            if act2_ch > 1:
+                call route_recap(route, act2_ch)
+            $ recap_seen.append(route)
         call route_chapter(route, act2_ch)
         if not switch_pending:
             call monika_pull_check
@@ -88,6 +96,57 @@ label act2_driver:
         else:
             $ act2_ch += 1
         call switch_fade
+    return
+
+# A late switch keeps the chapter number. This is the only look back, and it plays once per girl.
+# It does not run her earlier chapters and it does not move act2_ch.
+label route_recap(rr_girl, rr_upto):
+    "For a second I can feel the weeks I didn't spend with her. Not as memories. As the shape of them."
+    if rr_girl == "sayori":
+        if rr_upto > 1:
+            "There would have been a chair saved for me, and a list of small plans, and her smile arriving a moment late."
+        if rr_upto > 2:
+            "There would have been a bun she had already split, and a joke that landed after she did."
+        if rr_upto > 3:
+            "There would have been a rainy afternoon at her house, and a tiredness she tidied away before I was meant to see it."
+        if rr_upto > 4:
+            "There would have been a poem she copied out larger than the rest, as if size could make it stay."
+        if rr_upto > 5:
+            "There would have been the walk home, and the feeling that we had walked it before."
+    elif rr_girl == "natsuki":
+        if rr_upto > 1:
+            "There would have been a chair she pretended not to have moved, and a tin she didn't want me to open."
+        if rr_upto > 2:
+            "There would have been a tray that burned, and her saying it didn't matter while she scraped it clean."
+        if rr_upto > 3:
+            "There would have been a volume of manga with one panel she swore had changed."
+        if rr_upto > 4:
+            "There would have been a poem she called silly, written harder than a silly thing needs to be."
+        if rr_upto > 5:
+            "There would have been a shelf she counted, and a gap at the end she wouldn't explain."
+    elif rr_girl == "yuri":
+        if rr_upto > 1:
+            "There would have been the window seat, and a book she hid and then wanted me to see."
+        if rr_upto > 2:
+            "There would have been tea, and a shop, and her apologising for being happy about both."
+        if rr_upto > 3:
+            "There would have been a margin with a note in it that neither of us remembered writing."
+        if rr_upto > 4:
+            "There would have been a poem built out of words I chose, which she would have kept and not quite looked at."
+        if rr_upto > 5:
+            "There would have been the library after the bell, and a quiet she was afraid to name."
+    else:
+        if rr_upto > 1:
+            "There would have been the chair by the whiteboard, and a question she already knew the answer to."
+        if rr_upto > 2:
+            "There would have been a meeting that ran perfectly, and a walk home where she answered me before I asked."
+        if rr_upto > 3:
+            "There would have been notes in a drawer, in her handwriting, from a week I don't remember."
+        if rr_upto > 4:
+            "There would have been a poem that looked like an agenda, with one line that didn't."
+        if rr_upto > 5:
+            "There would have been a tally she showed me on purpose, and a smile that arrived half a second late."
+    "I didn't live any of it. I only know the shape. The week we're in is this one."
     return
 
 label route_chapter(rc_girl, rc_num):

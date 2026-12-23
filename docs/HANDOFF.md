@@ -9,10 +9,11 @@ Read this before the dated notes below. If an older note disagrees with this sec
 - The morning of a chapter runs once. That is the lesson, the street scene, the school beat (chapters 3, 5 and 7) and the notebook offer (chapters 2, 5 and 8). A switch does not run them again.
 - Leaving someone abruptly costs one attention point, once, on top of the neglect in the leaving scene. Later chapters do not take that point again. A gentle leaving does not take it.
 - Monika's pull is unchanged. If a switch happens on the chapter where she would have steered you, she can still do it on the repeated pass, with the new girl.
-- `yw`, `nw`, `sw` and `mw` start empty. Skipping a girl's chapter 4 does not crash her reply poem or her festival chapter, and the festival does not quote a word the player never chose.
-- The notebook does not show the numbers. It only mentions a girl, a leaving or a poem line when that thing happened.
-- Daichi, Mio and Hiro each stop the MC once, on chapters 3, 5 and 7.
-- A corridor visit can be any of the other three girls, weighted by neglect. Each girl gets it once.
+- `yw`, `nw`, `sw` and `mw` start empty, and the poem counters start at zero. Skipping a girl's chapter 4 does not crash her reply poem or her festival chapter. If she kept two of your words, the festival can mention both. It does not quote a word you never chose.
+- The notebook does not show the numbers. It mentions a girl, a leaving, a poem line, a walk-out or an argument only when that thing happened.
+- Daichi, Mio and Hiro each stop the MC once, on chapters 3, 5 and 7. On chapter 9 one of them notices whether someone was left, whether someone is still alone, or whether nothing seems to have moved.
+- A corridor visit can be any of the other three girls, weighted by neglect. Each girl gets it once, and the scene is hers, not a shared one with the name swapped.
+- The first time you join a route after chapter 1, there is one short memory of the weeks you skipped. It does not play those chapters and it does not change the chapter number. It does not happen again for that girl.
 - A classroom tie no longer always picks Sayori. It uses `afr_most_neglected()`.
 - Checked in this workspace on 23 December: `python tools/quickcheck.py` (0 problems) and `python tools/playtest_harness.py` (passed). Ren'Py lint is recorded under Testing. A route has not been played in a window.
 

@@ -132,6 +132,15 @@ label start:
     $ faded_abrupt = []
     $ sv_seen = []
     $ school_seen = []
+    $ recap_seen = []
+    $ sp_heavy = 0
+    $ sp_light = 0
+    $ yp_open = 0
+    $ yp_hidden = 0
+    $ np_cute = 0
+    $ np_honest = 0
+    $ mp_tidy = 0
+    $ mp_true = 0
 
     if not afr_testing:
         "Before we begin..."

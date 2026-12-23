@@ -21,7 +21,7 @@ def most_neglected(neglect, rng):
     return rng.choice([g for g in GIRLS if neglect[g] == top])
 
 
-def journal_about(attention, neglect, noticed, ignored, route, left_girls, left_state, sv_seen, yw, nw, sw, mw):
+def journal_about(attention, neglect, noticed, ignored, route, left_girls, left_state, sv_seen, yw, nw, sw, mw, int_walked=None, int_total=0, int_wounds=0):
     lines = []
     top = max(attention.values()) if attention else 0
     high = [g for g in GIRLS if attention.get(g, 0) == top and top > 0]
@@ -44,16 +44,34 @@ def journal_about(attention, neglect, noticed, ignored, route, left_girls, left_
     for bag, tag in ((yw, "yuri-word"), (nw, "natsuki-word"), (sw, "sayori-word"), (mw, "monika-word")):
         if bag:
             lines.append(tag)
+    if int_walked:
+        lines.append("walkout")
+    if int_total:
+        lines.append("interrupt")
+    if int_wounds:
+        lines.append("wound")
     return lines
 
 
-def run_act2(seed, switch_at=None, switch_to="natsuki", pull_ch=6):
+def ending_for(route, ignored, switches, attention, leave_min=10):
+    if ignored >= 8:
+        return "collapse"
+    high = [g for g in attention if attention[g] >= leave_min]
+    if len(switches) >= 2 and len(high) >= 2:
+        return "mixed"
+    if route not in GIRLS:
+        route = max(attention, key=attention.get)
+    return "act3_" + route
+
+
+def run_act2(seed, switch_at=None, switch_to="natsuki", pull_ch=6, leave_how="abrupt"):
     """switch_at is (route, chapter) or None. Returns what the loop did."""
     rng = random.Random(seed)
     act2_ch = 1
     route = "sayori"
     morning_done = []
     school_seen = []
+    recap_seen = []
     faded = []
     left_girls = []
     left_state = {}
@@ -66,6 +84,7 @@ def run_act2(seed, switch_at=None, switch_to="natsuki", pull_ch=6):
     fades = []
     played = []
     pulls = []
+    recaps = []
     pull_done = False
     while act2_ch <= 9:
         if act2_ch not in morning_done:
@@ -77,14 +96,21 @@ def run_act2(seed, switch_at=None, switch_to="natsuki", pull_ch=6):
             if act2_ch in (3, 5, 7) and act2_ch not in school_seen:
                 schools.append(act2_ch)
                 school_seen.append(act2_ch)
+            if act2_ch == 9 and 9 not in school_seen:
+                schools.append(9)
+                school_seen.append(9)
             if act2_ch in (2, 5, 8):
                 journals.append(act2_ch)
             morning_done.append(act2_ch)
+        if route not in recap_seen:
+            if act2_ch > 1:
+                recaps.append((route, act2_ch))
+            recap_seen.append(route)
         played.append((route, act2_ch))
         switched = switch_at == (route, act2_ch)
         if switched:
             left_girls.append(route)
-            left_state[route] = "abrupt"
+            left_state[route] = leave_how
             route = switch_to
         elif not pull_done and route != "monika" and act2_ch >= pull_ch:
             pulls.append((route, act2_ch))
@@ -106,6 +132,7 @@ def run_act2(seed, switch_at=None, switch_to="natsuki", pull_ch=6):
         "fades": fades,
         "played": played,
         "pulls": pulls,
+        "recaps": recaps,
         "attention": attention,
         "morning": morning_done,
     }
@@ -128,12 +155,14 @@ def main():
     check(switched["journals"].count(6) == 0, "journal is not offered on chapter 6")
     check(switched["journals"].count(5) == 1, "journal missing on chapter 5")
     check(switched["journals"].count(8) == 1, "journal missing on chapter 8")
-    check(switched["schools"] == [3, 5, 7], "school beats were %s" % switched["schools"])
+    check(switched["schools"] == [3, 5, 7, 9], "school beats were %s" % switched["schools"])
     check(switched["fades"].count(("sayori", 6)) == 1, "abrupt fade was %s" % switched["fades"])
     check(switched["attention"]["sayori"] == 11, "abrupt leave should cost one point, got %s" % switched["attention"]["sayori"])
     check(len(switched["streets"]) <= 4, "more than four street scenes")
     # Monika may pull on the new girl at the same chapter, because the switch skipped her this pass.
     check(switched["pulls"] == [("natsuki", 6)], "Monika pull was %s" % switched["pulls"])
+    check(switched["recaps"] == [("natsuki", 6)], "late recap was %s" % switched["recaps"])
+    check(switched["played"].count(("natsuki", 6)) == 1, "the recap moved or repeated the chapter")
 
     # No switch: pull lands on the original route, fade never runs, chapter 6 is not doubled.
     plain = run_act2(1, switch_at=None, pull_ch=6)
@@ -141,6 +170,12 @@ def main():
     check(plain["fades"] == [], "fade ran without a departure")
     check(plain["pulls"] == [("sayori", 6)], "pull without a switch was %s" % plain["pulls"])
     check(plain["route"] == "sayori", "route changed without a switch")
+    check(plain["recaps"] == [], "a recap played for the girl who started at chapter 1")
+
+    gentle = run_act2(1, switch_at=("sayori", 6), switch_to="natsuki", pull_ch=6, leave_how="gentle")
+    check(gentle["fades"] == [], "a gentle leaving still cost a point: %s" % gentle["fades"])
+    check(gentle["attention"]["sayori"] == 12, "gentle attention was %s" % gentle["attention"]["sayori"])
+    check(gentle["recaps"] == [("natsuki", 6)], "gentle switch recap was %s" % gentle["recaps"])
 
     # Across seeds, a repeated chapter never repeats its morning.
     for seed in range(30):
@@ -174,6 +209,15 @@ def main():
     check(afr_word(None, 4, "the gap at the end of the row") == "the gap at the end of the row", "missing poem list")
     check(afr_word(["a", "b", "c", "d", "the chair"], 4, "no") == "the chair", "earned word was dropped")
     check(afr_word(["only"], 5, "the line I didn't finish") == "the line I didn't finish", "short list indexed past the end")
+    check(afr_word(["rain", "sky", "small", "bright", "heavy", "biscuit"], 0, "") == "rain", "first earned word was dropped")
+    check(afr_word([], 0, "") == "", "an empty poem grew a second line")
+
+    # Endings. Ignored wins over a mixed route. Two real bonds and two switches mix. Otherwise the route.
+    attn = {"sayori": 12, "natsuki": 11, "yuri": 4, "monika": 1}
+    check(ending_for("sayori", 8, ["a", "b"], attn) == "collapse", "high ignored did not collapse")
+    check(ending_for("sayori", 0, ["a", "b"], attn) == "mixed", "two bonds and two switches did not mix")
+    check(ending_for("yuri", 0, ["a"], attn) == "act3_yuri", "a single switch left the route")
+    check(ending_for("nope", 0, [], {"sayori": 1, "natsuki": 3, "yuri": 0, "monika": 0}) == "act3_natsuki", "missing route did not fall back")
 
     # The notebook does not name a favourite nobody earned, and it does name a real one.
     blank = journal_about(
@@ -189,13 +233,21 @@ def main():
     check("leftout" in earned, "neglected girl missing from the notebook")
     check("abrupt" in earned, "abrupt leaving missing from the notebook")
     check("yuri-word" in earned and "natsuki-word" not in earned, "notebook quoted a poem that was not written")
+    check("walkout" not in earned and "wound" not in earned, "notebook described a fight that did not happen")
+    fought = journal_about(
+        {"sayori": 4, "natsuki": 1, "yuri": 0, "monika": 0},
+        {"sayori": 0, "natsuki": 0, "yuri": 0, "monika": 0},
+        0, 0, "sayori", [], {}, [], [], [], [], [],
+        int_walked=["yuri"], int_total=1, int_wounds=1,
+    )
+    check("walkout" in fought and "interrupt" in fought and "wound" in fought, "notebook missed a real argument: %s" % fought)
 
     if problems:
         print("%d problem(s):" % len(problems))
         for msg in problems:
             print(" -", msg)
         return 1
-    print("playtest harness: switch loop, fade, tie-break, poem fallback and notebook checks passed")
+    print("playtest harness: switch loop, fade, recap, endings, tie-break, poem fallback and notebook checks passed")
     return 0
 
 

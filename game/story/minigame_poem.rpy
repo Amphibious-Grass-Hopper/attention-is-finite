@@ -6,6 +6,14 @@ default yw = []
 default nw = []
 default sw = []
 default mw = []
+default sp_heavy = 0
+default sp_light = 0
+default yp_open = 0
+default yp_hidden = 0
+default np_cute = 0
+default np_honest = 0
+default mp_tidy = 0
+default mp_true = 0
 
 init python:
     def afr_word(words, index, fallback):

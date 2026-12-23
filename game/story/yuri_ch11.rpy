@@ -52,9 +52,14 @@ label yuri_ch11:
         else:
             yw4 = "stay where I am"
             yw_kept = False
+        yw_also = ""
+        if yw_words and yw_words[0]:
+            yw_also = yw_words[0]
     call afr_poem("yuri", "Seam", "There is a place in every room\nwhere the light is thinner.\nI used to stand beside it\nand pretend I couldn't feel it.\n\nThen someone sat beside me\nin the draughty chair,\nand the thin place didn't seem so lonely.\n\nI have kept your tickets.\nI have kept the shape of your hand\non the margin of a page.\n\nI am not asking the seam to close.\nI am asking it to stay open\njust long enough\nfor someone to say hello.\n\nIf it opens, I would " + yw4 + ".\nI have already decided.")
     if yw_kept:
         "One line is from the page we filled in together. She didn't look at me when she read it."
+        if yw_also and yw_also != yw4:
+            "The first word we chose was [yw_also]. She didn't read it. I still know it was mine."
     else:
         "None of it is a line I remember choosing. She wrote this one without me."
     show yuri 1a zorder 2 at t11
