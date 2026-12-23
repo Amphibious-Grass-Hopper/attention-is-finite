@@ -7,7 +7,8 @@
   `switching.rpy` loops chapters 1 to 9. `act3_sayori` (in `route_sayori.rpy`) calls ch10 (Festival Eve) and
   ch11 (Festival), which end in one of the ending labels (Fragile Good, Possessive Bad, or the Meta ending with
   three sub-endings). Each ending calls `sayori_after(kind)` from ch12 for its epilogue.
-- The other three routes (`route_natsuki/yuri/monika.rpy`) are short old drafts and need the same treatment.
+- Natsuki, Yuri and Monika also have first-draft chapters 1 to 12. The notes for each are below.
+  The short `act2_*` labels in `route_*.rpy` are only the fallback if a chapter label is missing.
 - Act 1 is about 8,000 words on one path. Target per route is 5 to 6 hours (about 75,000 to
   90,000 words), later 10 to 12 hours.
 
@@ -61,6 +62,11 @@ poems (Day 2, route poems) are still fixed text; (3) distinct backgrounds for ea
 
 ## Testing
 - Lint: copy `game/` into a Ren'Py project with the template's stand-in assets, run `renpy <project> lint`.
+  That lint has not been run in this workspace. The Ren'Py SDK and the DDLC template are not here.
+- `python tools/quickcheck.py` checks quotes, indentation and colons. It is not lint.
+- `python tools/playtest_harness.py` checks the switch-loop rules (one morning per chapter number, one
+  abrupt fade per departure, Monika's pull still allowed on the repeated pass), the neglect tie-break,
+  poem-word fallbacks and the notebook wording. It does not play the game.
 - The only expected lint note is `sfx/s_kill_glitch1.ogg is not loadable` (it lives in DDLC's `.rpa`).
 - Nothing here has been checked against the real template by Claude. The user plays it on Windows.
 - Menu pictures and minigame screens have not been viewed on screen by Claude.

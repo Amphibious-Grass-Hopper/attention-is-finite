@@ -1,7 +1,9 @@
 # Route switching: you can walk away from the girl you are with, but only when an event
 # makes the pull toward someone else impossible to ignore, and only if you have built
 # something real with the girl you leave. Leaving costs her a jealous scene first, and
-# her affection then either holds (you left gently) or fades (you left abruptly).
+# her affection then either holds (you left gently) or drops one step (you left abruptly).
+# That drop happens once per departure, not again on a later chapter and not again if the
+# chapter you left on plays a second time for the girl you moved to.
 # Each girl can be left once and never returned to.
 #
 # Tuning (change after playtesting):
@@ -18,6 +20,12 @@ default act2_ch = 1
 default monika_pull_ch = 5
 default monika_pull_style = "schedule"
 default monika_pull_done = False
+# Chapter numbers whose morning (lesson, street, school beat, notebook) has already run.
+# A switch keeps the chapter number, so the morning must not run a second time.
+default morning_done = []
+# Girls who have already taken the one-step attention drop for an abrupt leaving.
+default faded_abrupt = []
+default school_seen = []
 
 init python:
     def can_switch_to(girl):
@@ -31,11 +39,27 @@ init python:
         high = [g for g in attention if attention[g] >= leave_min]
         return len(switches) >= 2 and len(high) >= 2
 
+    def ensure_route_state():
+        # Fill only what a skipped chapter never created. Never wipe a list the player earned.
+        lists = ("yw", "nw", "sw", "mw", "morning_done", "faded_abrupt", "sv_seen", "school_seen")
+        scalars = {
+            "sp_heavy": 0, "sp_light": 0, "yp_open": 0, "yp_hidden": 0,
+            "np_cute": 0, "np_honest": 0, "mp_tidy": 0, "mp_true": 0,
+            "y10_stance": "", "n10_stance": "", "m10_door": "",
+        }
+        for name in lists:
+            if not isinstance(getattr(store, name, None), list):
+                setattr(store, name, [])
+        for name, value in scalars.items():
+            if getattr(store, name, None) is None:
+                setattr(store, name, value)
+
 # ---------------------------------------------------------------
 # The chapter driver. Plays one chapter at a time for whoever the current route is.
 # A switch in the middle of a chapter pair carries over to the new girl's matching chapter.
 # ---------------------------------------------------------------
 label act2_driver:
+    $ ensure_route_state()
     $ act2_ch = 1
     # Monika never steals anyone loudly. She steers. When and how is random each playthrough.
     $ monika_pull_ch = renpy.random.randint(3, 8)
@@ -43,10 +67,17 @@ label act2_driver:
     $ monika_pull_done = False
     while act2_ch <= 9:
         $ switch_pending = None
-        if act2_ch >= 2 and renpy.random.random() < 0.5:
-            call mini_lesson("act2")
-        if act2_ch >= 3 and nb_street_count < 4 and renpy.random.random() < 0.3:
-            call nb_street
+        # One morning per chapter number. Switching does not replay it and does not skip ahead.
+        if act2_ch not in morning_done:
+            if act2_ch >= 2 and renpy.random.random() < 0.5:
+                call mini_lesson("act2")
+            if act2_ch >= 3 and nb_street_count < 4 and renpy.random.random() < 0.3:
+                call nb_street
+            if act2_ch in (3, 5, 7) and act2_ch not in school_seen:
+                call school_day(act2_ch)
+            if act2_ch in (2, 5, 8):
+                call journal_offer
+            $ morning_done.append(act2_ch)
         call route_chapter(route, act2_ch)
         if not switch_pending:
             call monika_pull_check
@@ -73,8 +104,10 @@ label route_chapter(rc_girl, rc_num):
 label switch_fade:
     python:
         for g in left_girls:
-            if left_state.get(g) == "abrupt" and attention[g] > 0:
-                attention[g] -= 1
+            if left_state.get(g) == "abrupt" and g not in faded_abrupt:
+                faded_abrupt.append(g)
+                if attention.get(g, 0) > 0:
+                    attention[g] -= 1
     return
 
 # ---------------------------------------------------------------
@@ -98,6 +131,7 @@ label switch_offer(girl):
     return
 
 label switch_execute(new):
+    $ ensure_route_state()
     $ old = route
     call afr_meter_flash(0.7)
     "For a moment the numbers in the corner of everything rearrange themselves, like furniture being moved in the next room."

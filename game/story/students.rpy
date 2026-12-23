@@ -221,3 +221,65 @@ label festival_opening:
     $ afr_cameo_hide("english_teacher")
     $ afr_cameo_hide("principal")
     return
+
+# ---------------------------------------------------------------
+# One school-day beat per chosen chapter number. The driver only calls this from the
+# morning that has not already run, so a route switch cannot play it twice.
+label school_day(sd_ch):
+    if sd_ch in school_seen:
+        return
+    $ school_seen.append(sd_ch)
+    scene bg corridor
+    with dissolve_scene_full
+    if sd_ch == 3:
+        call school_daichi
+    elif sd_ch == 5:
+        call school_mio
+    else:
+        call school_hiro
+    return
+
+label school_daichi:
+    "Between classes the corridor is a river of bags. The boy from the window seat is coming the other way, and he grins like we already agreed to stop."
+    $ afr_cameo("student_outgoing", "uniform", "happy", "center")
+    $ sd_with = afr_gname[route]
+    student_outgoing "There you are. I was starting to think the club had eaten you."
+    student_outgoing "You've been glued to [sd_with] all week. People notice. I'm people."
+    if left_girls:
+        $ sd_left = afr_gname[left_girls[-1]]
+        student_outgoing "Also, [sd_left] looked like she'd lost a seat. I'm not asking. I'm just saying I saw it."
+    else:
+        student_outgoing "Anyway. Save me a poem, or whatever it is you do in there."
+    "He bumps my shoulder and goes, already waving at someone else. I think he means it kindly. I'm not sure the building does."
+    $ afr_cameo_hide("student_outgoing")
+    return
+
+label school_mio:
+    "The stairs are quieter than the corridor. Mio is on the landing with her lunchbox in both hands, as if she came up and then forgot why."
+    $ afr_cameo("student_shy", "uniform", "neutral", "center")
+    $ sd_neg = afr_most_neglected()
+    $ sd_negn = afr_gname[sd_neg]
+    if neglect[sd_neg] >= 2 and sd_neg != route:
+        student_shy "Um. Sorry. I keep seeing [sd_negn] on her own. I didn't know if you knew. You probably know. Sorry."
+        "She says it to the lunchbox more than to me. I don't have an answer that isn't an excuse."
+    else:
+        student_shy "The clock's still wrong. I checked. You don't have to say anything. I just wanted it said to someone."
+        "She smiles a very small apology and goes down the stairs before I can decide whether to thank her."
+    $ afr_cameo_hide("student_shy")
+    return
+
+label school_hiro:
+    "Hiro is leaning on the banister the way he leans on everything, as if it owes him an explanation."
+    $ afr_cameo("student_sarcastic", "uniform", "crossed", "center")
+    if len(left_girls) >= 2:
+        student_sarcastic "You change desks a lot for a club of four. I'm not keeping score. The building is."
+    elif left_girls:
+        $ sd_left = afr_gname[left_girls[-1]]
+        student_sarcastic "You used to sit with [sd_left]. Now you don't. I'm not asking why. I'm watching whether you know."
+    elif noticed > ignored:
+        student_sarcastic "You keep looking at things that aren't moving. That's either taste or a problem."
+    else:
+        student_sarcastic "You walk past the weird stuff. Smart. The weird stuff walks past you anyway."
+    "He doesn't wait for an answer. I don't think he wanted one. He wanted it heard."
+    $ afr_cameo_hide("student_sarcastic")
+    return

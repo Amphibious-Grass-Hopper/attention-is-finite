@@ -37,8 +37,17 @@ label natsuki_ch11:
     "She stops. She swallows. She looks down."
     python:
         nw_words = getattr(renpy.store, "nw", None) or []
-        nw4 = nw_words[4] if len(nw_words) > 4 else "this afternoon"
+        if len(nw_words) > 4 and nw_words[4]:
+            nw4 = nw_words[4]
+            nw_kept = True
+        else:
+            nw4 = "the gap at the end of the row"
+            nw_kept = False
     call afr_poem("natsuki", "Space on the Shelf", "I always leave a gap\nat the end of the row.\n\nIt isn't for a book.\nIt isn't for anything I own.\n\nIt's for whoever might come\nif there was room for them to.\n\nI used to think that was a silly way to live.\nThen someone sat in the chair I'd scooted,\nand I had to move a jar.\n\nIf I could keep one thing, it would be\n" + nw4 + ".\nI'm not asking for more.\nI'm asking for exactly that.\n\nI'm not very good at saying it,\nso I put it on a shelf.")
+    if nw_kept:
+        "I know that line. It's one I wrote with her, and she kept it."
+    else:
+        "I don't recognise the last line as mine. She wrote this one on her own."
     show natsuki 1g zorder 2 at t11
     "When she finishes, there's a pause so long that I hear the hall's old clock. Then someone, near the back, begins to clap. It spreads. It rolls through the room like a wave, and Natsuki stands there with her paper clutched to her chest, her eyes enormous."
     "She's looking at me. She's mouthing something. I can't tell what it is. I think it might be 'don't'. I think it might be 'don't stop'."

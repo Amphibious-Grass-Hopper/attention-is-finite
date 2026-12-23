@@ -16,7 +16,8 @@ Each AI job has a self-contained file in `docs/jobs/`. Start with `docs/jobs/00-
 - `game/script.rpy`: entry point and the order of days, perspective scenes, acts.
 - `game/story/attention.rpy`: hidden attention tracking, free-time hub, poem display.
 - `game/story/act1_*.rpy`, `day1_visits.rpy`, `act1_scenes.rpy`: shared Act 1.
-- `game/story/sayori_ch1..6.rpy`: Sayori route chapters (more to come).
+- `game/story/sayori_ch1..12.rpy`, and the same for Natsuki, Yuri and Monika: first-draft route chapters.
+  The driver in `switching.rpy` plays chapters 1 to 9. Festival chapters are 10 and 11.
 - `game/story/route_*.rpy`: older short Acts 2 and 3 and the endings for each girl.
 - `game/story/minigame_poem.rpy`: poem draft minigame. `perspective.rpy`: perspective scenes.
 - `game/story/startup.rpy`: content warning, AI disclosure and unofficial-mod screens shown before the template disclaimer and main menu. `choice_style.rpy`: choice-button position. The main menu is the template's own.

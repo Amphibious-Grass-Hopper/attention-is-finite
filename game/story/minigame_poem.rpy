@@ -1,8 +1,17 @@
 # Poem minigames. The standard poem game, its word bank and the class exercise live in poem_bank.rpy.
 # This file holds each girl's own route poem game.
-# yw and nw only get filled if that girl's chapter 4 minigame runs. A late route switch skips it.
+# yw, nw, sw and mw only get filled if that girl's chapter 4 minigame runs.
+# A late route switch skips it, so every later read has to survive an empty list.
 default yw = []
 default nw = []
+default sw = []
+default mw = []
+
+init python:
+    def afr_word(words, index, fallback):
+        if isinstance(words, (list, tuple)) and len(words) > index and words[index]:
+            return words[index]
+        return fallback
 
 # ---------------------------------------------------------------
 # Sayori's word list: sweet, sky, small, bright, heavy.
@@ -65,12 +74,14 @@ label sayori_poem_game(day):
 
 # Her reply, composed from the words you picked.
 label sayori_reply_poem:
-    $ sr_text = ("You said " + sw[0] + ".\nI wrote it down so it would stay.\n\n"
-        + "You kept something " + sw[1] + " for later.\nI kept you, mostly.\n\n"
-        + "The afternoon felt " + sw[2] + ".\nI wasn't there for the first half of it.\nI was already writing this.\n\n"
-        + "When you smile, it is " + sw[3] + ".\nI'm not asking it to stay.\nI'm asking it to come back.\n\n"
-        + "You would like to be " + sw[4] + ".\nSo would I. We can be it together.\n\n"
-        + "Please remember " + sw[5] + ".\nI wrote that one last, so it would be true.")
+    python:
+        bits = [afr_word(getattr(store, "sw", []), i, "the line I didn't finish") for i in range(6)]
+        sr_text = ("You said " + bits[0] + ".\nI wrote it down so it would stay.\n\n"
+            + "You kept something " + bits[1] + " for later.\nI kept you, mostly.\n\n"
+            + "The afternoon felt " + bits[2] + ".\nI wasn't there for the first half of it.\nI was already writing this.\n\n"
+            + "When you smile, it is " + bits[3] + ".\nI'm not asking it to stay.\nI'm asking it to come back.\n\n"
+            + "You would like to be " + bits[4] + ".\nSo would I. We can be it together.\n\n"
+            + "Please remember " + bits[5] + ".\nI wrote that one last, so it would be true.")
     $ Poem("sayori", text=sr_text, title="Reply").show()
     return
 
@@ -131,12 +142,14 @@ label yuri_poem_game(day):
     return
 
 label yuri_reply_poem:
-    $ yr_text = ("The library felt " + yw[0] + ".\nI noticed, and I did not say.\n\n"
-        + "I keep a " + yw[1] + " in the margin.\nYou found it before I'd finished hiding it.\n\n"
-        + "When you read my poem, I want you to " + yw[2] + ".\nI wrote that line three times.\nThis is the third.\n\n"
-        + "The quiet between us is " + yw[3] + ".\nI've started to listen to it.\n\n"
-        + "If a seam opened, I would " + yw[4] + ".\nThat is the truest thing on this page.\n\n"
-        + "Please keep " + yw[5] + ".\nI'm not asking for more than that.\nI'm asking for exactly that.")
+    python:
+        bits = [afr_word(getattr(store, "yw", []), i, "the line I didn't finish") for i in range(6)]
+        yr_text = ("The library felt " + bits[0] + ".\nI noticed, and I did not say.\n\n"
+            + "I keep a " + bits[1] + " in the margin.\nYou found it before I'd finished hiding it.\n\n"
+            + "When you read my poem, I want you to " + bits[2] + ".\nI wrote that line three times.\nThis is the third.\n\n"
+            + "The quiet between us is " + bits[3] + ".\nI've started to listen to it.\n\n"
+            + "If a seam opened, I would " + bits[4] + ".\nThat is the truest thing on this page.\n\n"
+            + "Please keep " + bits[5] + ".\nI'm not asking for more than that.\nI'm asking for exactly that.")
     $ Poem("yuri", text=yr_text, title="Reply").show()
     return
 
@@ -203,12 +216,14 @@ label natsuki_poem_game(day):
     return
 
 label natsuki_reply_poem:
-    $ nr_text = ("The room smelled like " + nw[0] + ".\nI wasn't going to say so.\nI'm saying so.\n\n"
-        + "My favourite thing is " + nw[1] + ".\nThat's not a joke, so don't laugh.\n\n"
-        + "When you read my poem, don't " + nw[2] + ".\nI wrote that in a hurry.\nI rubbed it out. I wrote it again.\n\n"
-        + "I'm not being " + nw[3] + ".\nI'm just tired of pretending I'm not.\n\n"
-        + "If I could keep one thing, it would be " + nw[4] + ".\nObviously I wouldn't say that out loud.\n\n"
-        + "Please " + nw[5] + ".\nThat's the whole poem.\nThat's all I wanted to ask.")
+    python:
+        bits = [afr_word(getattr(store, "nw", []), i, "the line I didn't finish") for i in range(6)]
+        nr_text = ("The room smelled like " + bits[0] + ".\nI wasn't going to say so.\nI'm saying so.\n\n"
+            + "My favourite thing is " + bits[1] + ".\nThat's not a joke, so don't laugh.\n\n"
+            + "When you read my poem, don't " + bits[2] + ".\nI wrote that in a hurry.\nI rubbed it out. I wrote it again.\n\n"
+            + "I'm not being " + bits[3] + ".\nI'm just tired of pretending I'm not.\n\n"
+            + "If I could keep one thing, it would be " + bits[4] + ".\nObviously I wouldn't say that out loud.\n\n"
+            + "Please " + bits[5] + ".\nThat's the whole poem.\nThat's all I wanted to ask.")
     $ Poem("natsuki", text=nr_text, title="Reply").show()
     return
 
@@ -275,12 +290,14 @@ label monika_poem_game(day):
     return
 
 label monika_reply_poem:
-    $ mr_text = ("MINUTES\n\n"
-        + "1. The room feels " + mw[0] + ".\n   Noted. Not for circulation.\n\n"
-        + "2. I am " + mw[1] + ".\n   I have never put that in writing.\n\n"
-        + "3. Please do not " + mw[2] + ".\n   (I'm aware I'm asking.)\n\n"
-        + "4. What I would like is " + mw[3] + ".\n   Proposed: you.\n   Seconded: me.\n\n"
-        + "5. If I could rewrite one thing, it would be " + mw[4] + ".\n   Motion carried, privately.\n\n"
-        + "Any other business: " + mw[5] + ".\n\nMeeting adjourned.\nPlease don't leave the room.")
+    python:
+        bits = [afr_word(getattr(store, "mw", []), i, "the line I didn't finish") for i in range(6)]
+        mr_text = ("MINUTES\n\n"
+            + "1. The room feels " + bits[0] + ".\n   Noted. Not for circulation.\n\n"
+            + "2. I am " + bits[1] + ".\n   I have never put that in writing.\n\n"
+            + "3. Please do not " + bits[2] + ".\n   (I'm aware I'm asking.)\n\n"
+            + "4. What I would like is " + bits[3] + ".\n   Proposed: you.\n   Seconded: me.\n\n"
+            + "5. If I could rewrite one thing, it would be " + bits[4] + ".\n   Motion carried, privately.\n\n"
+            + "Any other business: " + bits[5] + ".\n\nMeeting adjourned.\nPlease don't leave the room.")
     $ Poem("monika", text=mr_text, title="Reply").show()
     return

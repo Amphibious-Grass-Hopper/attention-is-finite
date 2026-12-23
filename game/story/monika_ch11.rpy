@@ -71,6 +71,9 @@ label monika_ch11:
         m 1a "Item seven: him. Matters arising: he trusts me. Action: I don't know what I'm going to do with that."
     else:
         m 1a "Item seven: him. Matters arising: he didn't answer. Action: I'll decide it for both of us."
+    $ mw_kept = afr_word(mw, 5, "")
+    if mw_kept:
+        "Under the last item, in pencil, is a line from the page we wrote together: '[mw_kept]'."
     "The room claps, warmly. She smiles at them. She sits, and her hand, on the chair arm, is shaking very slightly."
     hide monika
 

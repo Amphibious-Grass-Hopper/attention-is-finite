@@ -52,6 +52,11 @@ label sayori_ch11:
         call afr_poem("sayori", "Weather", "I have been the sunny one\nso long I forgot it was a job.\n\nThere are days I am all rain\nand I tidy the rain away.\n\nThere is someone who sits\non the floor with me anyway.\nHe does not count.\n\nI count for both of us,\nand it never comes out right.\n\nWhat if I stopped?\nWhat if the numbers just\nran out of paper?")
     else:
         call afr_poem("sayori", "Weather", "I have been the sunny one\nso long I forgot it was a job.\n\nThere are days I am all sky\nand days I am only small.\n\nThere is someone who stays\nwhatever the weather does.\nHe does not count.\n\nI count for both of us,\nand it never comes out right.\n\nWhat if I stopped?\nWhat if the numbers just\nran out of paper?")
+    $ sw_kept = afr_word(sw, 5, "")
+    if sw_kept:
+        "She doesn't read the line I gave her. I asked her to remember [sw_kept], and I think she kept it anyway."
+    else:
+        "I don't recognise the lines. She wrote this one without me."
     show sayori 1h zorder 2 at t11
     "I look up from the paper. The whole room's gone still. I can hear a clock. I don't remember there being a clock in the room."
     s 1h "That's it. Thank you for listening."

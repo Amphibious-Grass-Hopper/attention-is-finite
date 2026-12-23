@@ -48,8 +48,11 @@ label act2_open:
     call jealousy_spike(route, None, "chair")
     return
 
+default sv_seen = []
+
 # A short visit to someone who isn't the primary girl.
 # already_out: the caller is already in the corridor, so don't walk out a second time.
+# Each other girl gets this once. When they have all had it, the corridor stays empty.
 label side_visit(already_out=False):
     if not already_out:
         scene bg corridor
@@ -60,21 +63,27 @@ label side_visit(already_out=False):
         hide natsuki
         hide yuri
         hide monika
-    "One of the others is in the corridor."
     python:
         sv_names = ["sayori", "natsuki", "yuri", "monika"]
-        sv_others = [g for g in sv_names if g != route]
-        sv_top = max(attention[g] for g in sv_names)
-        sv_weights = []
-        for g in sv_others:
-            sv_weights.append(1 + neglect.get(g, 0) * 2 + max(0, sv_top - attention.get(g, 0)))
-        sv_roll = renpy.random.randint(1, sum(sv_weights))
-        sv_girl = sv_others[-1]
-        for g, w in zip(sv_others, sv_weights):
-            sv_roll -= w
-            if sv_roll <= 0:
-                sv_girl = g
-                break
+        sv_others = [g for g in sv_names if g != route and g not in sv_seen]
+        sv_girl = None
+        if sv_others:
+            sv_top = max(attention[g] for g in sv_names)
+            sv_weights = []
+            for g in sv_others:
+                sv_weights.append(1 + neglect.get(g, 0) * 2 + max(0, sv_top - attention.get(g, 0)))
+            sv_roll = renpy.random.randint(1, sum(sv_weights))
+            sv_girl = sv_others[-1]
+            for g, w in zip(sv_others, sv_weights):
+                sv_roll -= w
+                if sv_roll <= 0:
+                    sv_girl = g
+                    break
+            sv_seen.append(sv_girl)
+    if sv_girl is None:
+        "The corridor is empty. Whoever was out here has already had their minute."
+        return
+    "One of the others is in the corridor."
     if sv_girl == "sayori":
         show sayori 1k zorder 2 at t11
         s "Oh! Don't mind me. I'm just practising being fine."
@@ -129,6 +138,65 @@ label side_visit(already_out=False):
                 mc "Sorry, I need to get back."
                 $ ignored += 1
                 m 1c "Then you should. I'll mark that you came out."
+    return
+
+# The notebook. Qualitative only: no scores, no thresholds said out loud.
+label journal_offer:
+    "The notebook from the poem days is in my bag. The page with the names is still mostly blank."
+    menu:
+        "Open it.":
+            call relationship_journal
+        "Leave it shut.":
+            "I leave it shut. The page can stay blank a bit longer."
+    return
+
+label relationship_journal:
+    scene bg notebook
+    with dissolve_scene_full
+    "I open it on my knee. The handwriting is mine, and some of it I don't remember meaning."
+    python:
+        j_lines = []
+        j_top = max(attention.values()) if attention else 0
+        j_high = [g for g in girls if attention.get(g, 0) == j_top and j_top > 0]
+        if not j_high:
+            j_lines.append("I haven't really sat with anyone yet. The page looks like I meant to.")
+        elif len(j_high) > 1:
+            j_lines.append("I've been splitting my time. The page won't pick a name for me.")
+        else:
+            j_lines.append("Most of the afternoons have gone to %s. I didn't write that down on purpose." % afr_gname[j_high[0]])
+        j_left_out = [afr_gname[g] for g in girls if neglect.get(g, 0) >= 2 and g != route]
+        if j_left_out:
+            j_lines.append("I keep not seeing %s. The blank next to the name is starting to look like a choice." % " and ".join(j_left_out))
+        else:
+            j_lines.append("Nobody has been left waiting long enough that I had to write it down. I don't trust that.")
+        if noticed > ignored:
+            j_lines.append("I've been writing down the strange things. The page is getting crowded.")
+        elif ignored > noticed:
+            j_lines.append("There are gaps where I decided not to look. The gaps are the longest lines.")
+        else:
+            j_lines.append("Some things I wrote down. Some I crossed out. They take up the same amount of page.")
+        if left_girls:
+            j_who = afr_gname[left_girls[-1]]
+            if left_state.get(left_girls[-1]) == "abrupt":
+                j_lines.append("I left %s quickly. The sentence is short because I didn't stay to finish it." % j_who)
+            else:
+                j_lines.append("I left %s, and I tried to say it kindly. The page can tell I tried." % j_who)
+        if sv_seen:
+            j_lines.append("In the corridor I stopped for %s." % " and ".join(afr_gname[g] for g in sv_seen if g in afr_gname))
+        if yw:
+            j_lines.append("Yuri's page still has a line of mine on it. I can read it. I'm not sure she meant me to keep it.")
+        if nw:
+            j_lines.append("Natsuki's page has a word I picked, underlined so hard the paper is thin.")
+        if sw:
+            j_lines.append("Sayori copied one of my lines. She wrote it larger than the rest, as if size could make it stay.")
+        if mw:
+            j_lines.append("Monika's page is a list. One item is in my handwriting, and she hasn't crossed it out.")
+    $ j_i = 0
+    while j_i < len(j_lines):
+        $ j_line = j_lines[j_i]
+        "[j_line]"
+        $ j_i += 1
+    "I close it before I can add a number. Numbers are how this started."
     return
 
 # Something of the other girls leaking into an ending.

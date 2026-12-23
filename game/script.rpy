@@ -27,6 +27,8 @@ label start:
     $ aware = 0
     $ yw = []
     $ nw = []
+    $ sw = []
+    $ mw = []
     $ sayori_done = []
     $ ch4_natsuki_taste = False
     $ ch5_swings = ""
@@ -126,6 +128,10 @@ label start:
     $ switch_pending = None
     $ legacy_played = []
     $ act2_ch = 1
+    $ morning_done = []
+    $ faded_abrupt = []
+    $ sv_seen = []
+    $ school_seen = []
 
     if not afr_testing:
         "Before we begin..."

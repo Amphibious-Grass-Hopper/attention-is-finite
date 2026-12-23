@@ -31,7 +31,8 @@ label mini_lesson(where="act2"):
         call lesson_seat_change
 
     # At most one extra event per lesson.
-    $ lesson_worst = max(["sayori", "natsuki", "yuri", "monika"], key=lambda g: neglect[g])
+    # Ties are random. max() on this list would hand every tie to Sayori.
+    $ lesson_worst = afr_most_neglected()
     $ lesson_roll = renpy.random.random()
     $ lesson_corridor = False
     if neglect[lesson_worst] >= 2 and lesson_roll < 0.75 and lesson_nudged < 4:
