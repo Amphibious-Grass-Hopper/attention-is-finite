@@ -110,3 +110,15 @@ The user builds a ZIP with Build Distributions, then the Mac friend extracts it 
 - `lessons.rpy`: `mini_lesson(where)` plays a short class on `bg class_day` (DDLC's own background from the template, defined as `image bg class_day = "bg/class.png"`; no file is added by the mod). Four activities (read aloud, called on, pair work, seat change) plus at most one extra: a teacher nudge about the most neglected girl, a classmate noticing a switch (`left_girls`), or a short corridor beat for one girl.
 - Called in Act 1 Day 2 (after lunch) and Day 4 (start), and before about half of Act 2 chapters from chapter 2. Days 1 and 3 already have their own class exercise.
 - Still to do: neglected girls interrupting when you are with another girl, club-room state changes, neighbour scenes.
+
+## Neglect interruptions and insults (interrupts.rpy)
+- In `club_hub`, after you pick a girl, the most neglected *other* girl may cut in (once per hub, max 6 per game). Chance and intensity come from `neglect` plus the attention gap.
+- Intensity: level 2-3 tense, 4+ argument (`audio.t7`), 5+ deep insults, 6+ distorted `audio.t7g`, glitched text, the meter flashing.
+- Deep insults are in `jl_deep` (3 per ordered pair). `jl_pick(a, b, deep)` also feeds the tier-3 jealousy spike in `jealousy.rpy`.
+- Insult rule: character flaws and how each girl comes across only. Never a girl's family, illness or self-harm.
+- Music: only the template's track names (`t7`, `t7g`) are referenced. No audio is in the repo. They load from the player's own DDLC `audio.rpa`.
+
+## Perspective cards
+- New banner cards (user-made, transparent, 1280x720) live in `game/mod_assets/perspective/`. The old cards were purged from all history on Dec 23.
+- They show at `persp_zoom = 0.67` in the centre (the banners already span about 90 percent of the canvas width). Change it in `perspective.rpy`.
+- Content warning version is now 2 (added profanity, ruined friendships and arguments), so everyone sees the notices again once.
