@@ -303,16 +303,87 @@ define int_pitch = {
         "I've never asked you for anything. I'm asking now."]}
 
 define int_won = {
-    "sayori": "Really? Me? ...Okay. Okay, good. Sit down, I'll find the biscuits.",
-    "natsuki": "...Obviously. Obviously you'd pick me. Hmph. Sit, then.",
-    "yuri": "Y-you chose me. I... thank you. I won't waste it.",
-    "monika": "Good. That was the right call. Come on. Walk with me."}
+    "sayori": [
+        "Really? Me? ...Okay. Okay, good. Sit down, I'll find the biscuits.",
+        "You picked me. Sorry, I'm crying a bit. It's the happy kind. I think.",
+        "I knew. I didn't know. I'm so glad I didn't have to know.",
+        "Okay! Okay. I'll be so good. I'll be the best company. Watch.",
+        "Thank you. Thank you for saying it out loud.",
+        "Oh! Sorry, I forgot what to do with my hands. Sit. Sit anywhere. Sit next to me.",
+        "I didn't think you would. I'm going to remember this for ages.",
+        "Come on. I know a quiet bench. We won't even have to talk."],
+    "natsuki": [
+        "...Obviously. Obviously you'd pick me. Hmph. Sit, then.",
+        "W-well, duh. Took you long enough. Don't look so smug.",
+        "Good. Good! I mean. Fine. Whatever. That's... acceptable.",
+        "Idiot. You didn't have to make such a big thing of it. ...Thanks.",
+        "Don't read into it, okay? You just chose right. That's all.",
+        "Hah! Did you hear that? He picked me!",
+        "...I'm not blushing. It's hot in here. Shut up and sit.",
+        "Come on, then. I've got manga you haven't read. You're going to read it. Now."],
+    "yuri": [
+        "Y-you chose me. I... thank you. I won't waste it.",
+        "Oh. I had a speech prepared, for if you said no. I don't have one for this.",
+        "You're sure? Okay. Okay. Please don't change your mind. Not yet.",
+        "I'll be quiet. I mean, I'll try to talk. I'll try both. I'll do my best.",
+        "My hands are shaking. It's only that. It's only happiness. I think that's what this is.",
+        "Thank you for not making me beg. I would have. I'm sorry that's true.",
+        "I've read about moments like this. It's smaller than the books say. And much better.",
+        "Could we go somewhere quieter? I'd like to hear you properly."],
+    "monika": [
+        "Good. That was the right call. Come on. Walk with me.",
+        "I knew you'd see sense. I'm glad you did it without being asked twice.",
+        "Thank you. I'll make it worth your while. I always do.",
+        "Of course. Naturally. Sit with me. I've saved the good chair.",
+        "That's all I wanted. Honestly. It's a very small thing to ask for.",
+        "That's a very sensible decision. I'll remember that you made it.",
+        "Well. That settles that, doesn't it? Come on. I've got something to show you.",
+        "I won't gloat. I'll just be very, very pleased."]}
 
 define int_lost = {
-    "sayori": "Oh. Okay. That's okay. I'll just go and sit down. I'm good at sitting.",
-    "natsuki": "Whatever. FINE. I didn't want to sit there anyway. Idiot.",
-    "yuri": "Yes. Of course. I... thank you for being honest.",
-    "monika": "I see. That's very informative. I'll adjust my expectations accordingly."}
+    "sayori": [
+        "Oh. Okay. That's okay. I'll just go and sit down. I'm good at sitting.",
+        "It's fine. It's totally fine. I'm smiling. See? I'm still smiling.",
+        "I understand. Really. I'll go and tidy the tea things. Somebody should.",
+        "Okay. Maybe next time. There's always a next time. ...Right?",
+        "That's okay! I'm glad one of us gets to be happy. I mean it. I do.",
+        "Sorry I made you choose. I shouldn't have. I'll be quieter."],
+    "natsuki": [
+        "Whatever. FINE. I didn't want to sit there anyway. Idiot.",
+        "Yeah, yeah. Have fun. See if I care.",
+        "Tch. Good luck. You'll need it, picking like that.",
+        "It's not like I wanted to be picked. Don't look at me.",
+        "Hmph. Your loss. I make really good cupcakes.",
+        "...Fine. Fine! Just don't expect me to be nice about it later."],
+    "yuri": [
+        "Yes. Of course. I... thank you for being honest.",
+        "I understand. I think I understood before you said it.",
+        "That's all right. I'll go back to my book. It's always there.",
+        "Please don't apologise. It would only make it worse.",
+        "Thank you for telling me. It's easier than guessing.",
+        "Of course. I hope you'll both be very happy."],
+    "monika": [
+        "I see. That's very informative. I'll adjust my expectations accordingly.",
+        "Of course. A fair decision. I'll respect it.",
+        "I'll be in the clubroom, if anyone needs the president. Though it seems someone has decided already.",
+        "Noted. Enjoy your afternoon. I'll be sure to enjoy mine.",
+        "That's your choice. I'd hate to be the sort of person who couldn't accept one.",
+        "How very honest. I think I prefer lying, personally."]}
+
+# Harder losses, used after the nastier fights (intensity 5 and up).
+define int_lost_hard = {
+    "sayori": [
+        "Of course. Of course you did. I knew it, I did. I'm just so tired of knowing.",
+        "Don't worry about me. Nobody ever has to. That's the thing about me."],
+    "natsuki": [
+        "You're such an idiot. You know that? An idiot. Don't talk to me.",
+        "Forget it. Forget the poem, forget everything. I'm done."],
+    "yuri": [
+        "I knew it. I'm sorry, I did. I knew it before I stood up. That's what makes it so stupid.",
+        "It's fine. I'm going to need a minute. Or a week. It's fine."],
+    "monika": [
+        "Mm. I see. Then I'll have to try harder next time, won't I? And I will.",
+        "I'll remember this moment. I want you to know I will."]}
 
 init python:
     def jl_pick(a, b, deep):
@@ -337,6 +408,11 @@ init python:
         if renpy.random.random() < min(0.9, 0.18 * best_lv):
             return best
         return None
+
+    def int_lost_line(g, lv):
+        if lv >= 5 and renpy.random.random() < 0.5:
+            return renpy.random.choice(int_lost_hard[g])
+        return renpy.random.choice(int_lost[g])
 
     def int_opener(g):
         fresh = [o for o in int_openers[g] if o not in int_used_open]
@@ -415,8 +491,8 @@ label neglect_interrupt(cur, who):
     menu:
         "Go with [int_wn].":
             mc "I'm sorry. I think I'd like to spend this time with [int_wn]."
-            $ jl_say(who, int_won[who])
-            $ jl_say(cur, int_lost[cur])
+            $ jl_say(who, renpy.random.choice(int_won[who]))
+            $ jl_say(cur, int_lost_line(cur, int_lv))
             $ attend(cur, -3)
             $ attend(who, 2)
             $ neglect[who] = max(0, neglect[who] - 3)
@@ -428,8 +504,8 @@ label neglect_interrupt(cur, who):
             $ int_choice = who
         "Stay with [int_cn].":
             mc "I'm staying here. I'm sorry, [int_wn]."
-            $ jl_say(cur, int_won[cur])
-            $ jl_say(who, int_lost[who])
+            $ jl_say(cur, renpy.random.choice(int_won[cur]))
+            $ jl_say(who, int_lost_line(who, int_lv))
             $ attend(cur, 2)
             $ attend(who, -1)
             $ neglect[who] += 2 if int_lv >= 6 else 1
