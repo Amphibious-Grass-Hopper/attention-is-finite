@@ -49,7 +49,9 @@ label sayori_ch5:
     show sayori 4a zorder 2 at t11
     "Sayori runs the last few steps, which she shouldn't, because the ground is wet. She skids, and I reach out, and she doesn't fall, but the crisps go everywhere."
     s 1l "That's rude. That's very rude of the ground."
+    $ afr_alt("sayori", "casual", "hugknees")
     "She sits on the low swing and kicks off gently, her shoes dragging a tiny groove in the mud. I take the other one. It creaks under me with a sound I know in my teeth."
+    $ afr_alt_clear("sayori")
     "We swing in silence for a while, a few feet apart, not quite in time."
     s 1x "Remember what you told me here? That you'd always push if I asked?"
     "We have had no such conversation. Not this week. Not that I know of."

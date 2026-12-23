@@ -48,3 +48,13 @@ init 11 python:
 
     def afr_cameo_hide(tag):
         renpy.hide(tag)
+
+    def afr_alt(girl, outfit, expr, pos="center", z=2):
+        # Hand-made <girl>_alt sprites. Censored mode, and missing art, leave the template sprite up.
+        shown = afr_cameo(girl + "_alt", outfit, expr, pos, z)
+        if shown:
+            renpy.hide(girl)
+        return shown
+
+    def afr_alt_clear(girl):
+        renpy.hide(girl + "_alt")

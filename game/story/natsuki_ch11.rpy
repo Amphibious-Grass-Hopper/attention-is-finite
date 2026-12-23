@@ -35,7 +35,9 @@ label natsuki_ch11:
     "She's holding a single sheet of paper. She doesn't read it at first. She looks out at the faces, one after another, and I watch her find mine."
     n 1c "This is called 'Space on the Shelf'. It's short. Don't laugh. If you laugh I'll..."
     "She stops. She swallows. She looks down."
-    $ nw4 = nw[4] if len(nw) > 4 else "this afternoon"
+    python:
+        nw_words = getattr(renpy.store, "nw", None) or []
+        nw4 = nw_words[4] if len(nw_words) > 4 else "this afternoon"
     call afr_poem("natsuki", "Space on the Shelf", "I always leave a gap\nat the end of the row.\n\nIt isn't for a book.\nIt isn't for anything I own.\n\nIt's for whoever might come\nif there was room for them to.\n\nI used to think that was a silly way to live.\nThen someone sat in the chair I'd scooted,\nand I had to move a jar.\n\nIf I could keep one thing, it would be\n" + nw4 + ".\nI'm not asking for more.\nI'm asking for exactly that.\n\nI'm not very good at saying it,\nso I put it on a shelf.")
     show natsuki 1g zorder 2 at t11
     "When she finishes, there's a pause so long that I hear the hall's old clock. Then someone, near the back, begins to clap. It spreads. It rolls through the room like a wave, and Natsuki stands there with her paper clutched to her chest, her eyes enormous."
@@ -66,6 +68,6 @@ label natsuki_ch11:
             mc "Put me wherever you want, Natsuki."
             $ control += 2
             call ending_natsuki_bad
-        "Speak to her from outside the screen." if aware >= 2:
+        "Speak to her from outside the screen." if aware >= aware_true:
             call ending_natsuki_true
     return

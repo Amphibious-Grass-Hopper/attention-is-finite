@@ -88,6 +88,6 @@ label sayori_ch11:
             mc "You. Just you. For the whole hour. I don't want anyone else."
             $ control += 2
             call ending_sayori_bad
-        "Answer her as yourself, not as [player]." if aware >= 2:
+        "Answer her as yourself, not as [player]." if aware >= aware_true:
             call ending_sayori_true
     return

@@ -216,7 +216,9 @@ label lesson_corridor_sayori:
 label lesson_corridor_natsuki:
     scene bg corridor
     with wipeleft_scene
+    $ afr_alt("natsuki", "uniform", "sleeves")
     "In the corridor, Natsuki's pushing her sleeve down over her wrist so hard that the cuff's gone grey."
+    $ afr_alt_clear("natsuki")
     show natsuki 1c zorder 2 at t11
     n 1c "What are you looking at? I'm cold. It's cold. You don't have to look at me like that."
     "A teacher passing by asks if she's all right, and she tells her, quite politely, to mind her own business, and then she's walking away fast, and I can't tell whether she's angry or about to cry."

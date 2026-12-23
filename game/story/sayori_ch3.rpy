@@ -67,7 +67,9 @@ label sayori_ch3:
     "I wait. I don't know whether to ask, or whether asking would be like pressing on a bruise."
     s 1g "Some mornings, when I wake up, my smile isn't there. Like it's gone missing. Like it's a set of keys, and I have to go and look for it."
     s 1h "I always find it. It's usually somewhere in the house. But some days I have to look for a long time, and by the time I find it, I'm already really tired."
+    $ afr_alt("sayori", "home", "tired")
     "She says it so evenly. It sounds like she's reading from a note she wrote for herself, and the words have a worn-in feeling, the way a phrase does when you've said it to the ceiling a lot."
+    $ afr_alt_clear("sayori")
     s 1x "I don't want you to worry. It's not like that. It's just that I thought, if I told you, then you'd know where to look. If I ever lost it for good."
     "My throat has gone tight. I want to say the right thing. I'm desperately aware that I don't know what it is."
     menu:
@@ -81,7 +83,7 @@ label sayori_ch3:
         "Ask what she needs right now.":
             mc "What do you need, right now? I'll do it."
             $ attend("sayori", 2)
-            $ control += 0
+            $ control += 1
             s 1g "I don't... nobody's asked me that. Not like that."
             s 1h "Could you stay for the soup? And not leave straight after?"
             mc "I can stay as long as you want."
@@ -90,7 +92,9 @@ label sayori_ch3:
             mc "It's going to be okay."
             s 1k "Yeah."
             s 1a "I know. That's what everyone says."
+            $ afr_alt("sayori", "casual", "smilecrack")
             "She smiles, and it's perfectly shaped, and it doesn't reach anywhere. I've said what people say. I'm not sure it was what she needed."
+            $ afr_alt_clear("sayori")
             $ ignored += 1
         "Ask if she's told anyone.":
             mc "Does your mum know? Or Monika?"

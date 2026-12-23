@@ -6,7 +6,7 @@ default ignored = 0       # how often the player lets one slide
 
 init python:
     def attend(girl, amount=1):
-        attention[girl] += amount
+        attention[girl] = max(0, attention[girl] + amount)
 
 # Very short tear, for the first crack
 label flicker:

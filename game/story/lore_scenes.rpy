@@ -26,6 +26,7 @@ label yuri_bully_scene:
     "Daichi is standing very close to Yuri, with his head tilted and his hands in his pockets. His voice is the same warm voice he used on me. It's light, and friendly, and pitched so only she can hear."
     student_outgoing "Aww, you're shaking. Is it because of me? Sorry. I keep forgetting. You get so nervous. It's honestly kind of sad to watch."
     student_outgoing "Nobody's going to sit with you at the festival, you know. Not even the club. They're just being nice because they feel sorry for you. Everyone can tell. You're a bit much, Yuri. You're creepy."
+    $ afr_alt("yuri", "uniform", "sleeves")
     "Yuri doesn't answer. She's looking at the floor. Her hand has gone to her sleeve, and she's pulling the cuff down over her knuckles, over and over, the way you'd rub at a stain."
     student_outgoing "Oh no. Look. You dropped your book."
     "He knocks it out of her arms with the back of his hand. It hits the floor and skids. He puts his foot on it, lightly, almost gently, and then looks up, and sees me."
@@ -35,6 +36,7 @@ label yuri_bully_scene:
     "He leans in as he gives it to her. I'm sure I'm not meant to hear."
     student_outgoing "Say anything and I'll tell them you're making it up. Who'd believe you?"
     $ daichi_seen = True
+    $ afr_alt_clear("yuri")
     menu:
         "Tell Daichi to leave her alone.":
             mc "Daichi. I saw that. Leave her alone."
@@ -86,7 +88,9 @@ label yuri_father_scene:
     scene bg yuri_bedroom
     with dissolve_scene_full
     show yuri 1u zorder 2 at t11
+    $ afr_alt("yuri", "casual", "book")
     "The rain's eased off. She stands up, and goes to the foot of the bed, and kneels, and pulls out a flat cloth parcel from underneath it. It's wrapped three times and tied. She carries it back to me in both hands, the way you'd carry something that might spill."
+    $ afr_alt_clear("yuri")
     y 3a "This is the other thing. I've never shown anyone. I don't think you'll find it very interesting. I just want you to see it."
     "She unties it. Inside there's a thin, soft-cornered book with a cloth cover, and a handful of photographs with the colour fading out of them. In the top one a small boy is laughing at the camera, with a gap where his front teeth should be."
     y 1u "That's my dad. When he was seven. He's got a ridiculous haircut. He said his mum cut it with a bowl."
@@ -99,7 +103,9 @@ label yuri_father_scene:
             mc "Would you read me the first page? If you want to."
             $ attend("yuri", 2)
             "She opens it very carefully. She reads, and her voice isn't the shy one. It's slower, warmer, almost like she's borrowing his. 'Once upon a time, there was a girl who was never lost, because she always knew where the books were.'"
+            $ afr_alt("yuri", "casual", "tears")
             "When she stops, she's crying without any fuss, tears just running down, and she doesn't wipe them."
+            $ afr_alt_clear("yuri")
         "Tell her you're so sorry.":
             mc "Yuri. I'm so sorry. That's... I'm so sorry."
             $ attend("yuri", 1)
@@ -115,7 +121,9 @@ label yuri_father_scene:
     y 3a "When it all gets too big. When the day's been too loud and there's nowhere to put it. I hurt myself."
     "She says it so quietly that I almost don't catch it."
     y 1u "I cut. My arms. I've done it for a long time. I wear sleeves in the summer so nobody asks. I'm not telling you so that you'll fix it. I'm telling you because I'd like to be known by one person, all of me. And because I'm so afraid you'll be frightened of me."
+    $ afr_alt("yuri", "casual", "cuff")
     "She pulls her cuff down over her hand, tight, and holds it there. She doesn't push it up. She doesn't have to. I look at her face."
+    $ afr_alt_clear("yuri")
     y 3a "I keep a craft knife in my bag. I tell myself it's for crafts. It isn't, really. It's so that I feel like I could choose."
     $ y7_told_about_self = True
     menu:
@@ -148,7 +156,9 @@ label yuri_father_scene:
 # ---------------------------------------------------------------
 # Natsuki route chapter 2: a small tell while baking (kept short; the full account is in chapter 7).
 label natsuki_sleeve_beat:
+    $ afr_alt("natsuki", "uniform", "sleeves")
     "She pushes her sleeve up to read the timer on the oven, and then yanks it back down so fast that she knocks a spoon off the counter. It's a warm room. The window's open. She's wearing a long-sleeved shirt under her blazer."
+    $ afr_alt_clear("natsuki")
     "I don't say anything. She watches me not say anything, and her shoulders come down by about a centimetre."
     n 1l "I brought the sugar from the shop. The flour as well. I'm not allowed to keep stuff at home, so don't ask. It's just easier here."
     return
@@ -167,7 +177,9 @@ label monika_family_scene:
     m 1d "I was seen all the time. Seen in front of a hundred people. And not once did anyone know me. It took me a very long time to learn that those aren't the same thing."
     m 1c "I was raised to be impressive. I wasn't raised to be held."
     m 1d "I don't say this to be pitied. I say it because you were about to tell me I'm wonderful, and I couldn't bear it, not tonight."
+    $ afr_alt("monika", "formal", "tears")
     "She laughs a little, and it's wet at the edges, and she covers it with a cough. I know what's coming next is mine to answer, and that whatever I do will be remembered."
+    $ afr_alt_clear("monika")
     hide monika
     return
 
@@ -178,5 +190,7 @@ label monika_parents_festival:
     "He puts a hand on her shoulder as he says it. It sits there. It doesn't squeeze, or hold. It's placed, like a hand on a trophy."
     "Monika smiles the perfect smile. 'Pleased to meet you.' It's so good that I'd believe it, if I hadn't seen it up close."
     monika_mum "We brought you something. We felt dreadful about your birthday."
+    $ afr_alt("monika", "formal", "gift")
     "She takes out a small box from her handbag. It's pale blue, with a white ribbon, and she presses it into Monika's hands. It's a necklace, and it's very beautiful, and Monika thanks her with great sincerity. She doesn't open it."
+    $ afr_alt_clear("monika")
     return

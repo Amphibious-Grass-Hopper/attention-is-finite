@@ -1,5 +1,8 @@
 # Poem minigames. The standard poem game, its word bank and the class exercise live in poem_bank.rpy.
 # This file holds each girl's own route poem game.
+# yw and nw only get filled if that girl's chapter 4 minigame runs. A late route switch skips it.
+default yw = []
+default nw = []
 
 # ---------------------------------------------------------------
 # Sayori's word list: sweet, sky, small, bright, heavy.

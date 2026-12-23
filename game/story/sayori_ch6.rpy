@@ -40,7 +40,7 @@ label sayori_ch6:
     menu:
         "Agree. You'll try.":
             mc "Okay. I'll try to be fairer."
-            $ control += 0
+            $ control += 1
             $ attend("monika", 1)
             m 1k "Thank you. That's a relief. You really do make this easier."
             "She looks lighter, and a bit smaller, like someone who's put down a heavy bag. For a second her shoulders sag, and she catches them and straightens."
@@ -106,7 +106,7 @@ label sayori_ch6:
     s 1k "It's not. It's just very, very heavy, when you're the only one holding it."
     "I want to say that she isn't. I want to tell her it's already shared, that I've got half. But I'm aware that I'm also the person who's agreed, a minute ago, to give out portions."
 
-    call side_visit
+    call side_visit(True)
 
     scene bg club_day
     with wipeleft_scene

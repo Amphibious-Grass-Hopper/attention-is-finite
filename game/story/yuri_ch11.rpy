@@ -44,7 +44,9 @@ label yuri_ch11:
     "She stands there for a moment. She takes a breath. She finds my eyes, and holds them, and I find I can't look away."
     y 1u "This is called 'Seam'. I wrote it last night."
     $ y11_heard_her_read = True
-    $ yw4 = yw[4] if len(yw) > 4 else "look through it"
+    python:
+        yw_words = getattr(renpy.store, "yw", None) or []
+        yw4 = yw_words[4] if len(yw_words) > 4 else "look through it"
     call afr_poem("yuri", "Seam", "There is a place in every room\nwhere the light is thinner.\nI used to stand beside it\nand pretend I couldn't feel it.\n\nThen someone sat beside me\nin the draughty chair,\nand the thin place didn't seem so lonely.\n\nI have kept your tickets.\nI have kept the shape of your hand\non the margin of a page.\n\nI am not asking the seam to close.\nI am asking it to stay open\njust long enough\nfor someone to say hello.\n\nIf it opens, I would " + yw4 + ".\nI have already decided.")
     show yuri 1a zorder 2 at t11
     "She finishes, and there's a long silence, a full, real one. Then somebody at the back starts to clap, and then everyone does. She stands there, absolutely still, with the paper held in front of her like a shield, and the corner of her mouth trembles, and then, slowly, she smiles."
@@ -80,6 +82,6 @@ label yuri_ch11:
             mc "Only you. Nothing behind us."
             $ control += 2
             call ending_yuri_bad
-        "Look directly into the cut and answer her." if aware >= 2:
+        "Look directly into the cut and answer her." if aware >= aware_true:
             call ending_yuri_true
     return

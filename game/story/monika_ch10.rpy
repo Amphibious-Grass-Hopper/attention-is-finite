@@ -74,7 +74,7 @@ label monika_ch10:
             "I say goodnight at the door. She says it back. She doesn't ask me to stay, and I don't offer, and the quiet between us is full and careful, and sits there like a shared secret."
     hide monika
 
-    if aware >= 2:
+    if aware >= aware_true:
         scene bg club_day
         with dissolve_scene_full
         call afr_meter_flash(1.5)

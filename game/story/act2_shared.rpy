@@ -3,6 +3,9 @@
 default route = "sayori"
 default control = 0     # how far the player lets her take over
 default aware = 0       # how far she is allowed to know
+# True-ending gate. Noticing on a full route can pass it (Natsuki, the lowest, tops out at 14).
+# Never taking those choices stays at 0, and two casual notices are no longer enough.
+define aware_true = 6
 
 label act2_open:
     $ persistent.afr_act2 = True
@@ -45,12 +48,34 @@ label act2_open:
     call jealousy_spike(route, None, "chair")
     return
 
-# A short visit to someone who isn't the primary girl
-label side_visit:
-    scene bg corridor
-    with wipeleft_scene
-    "I step out for water. One of the others is in the corridor."
-    if route != "sayori":
+# A short visit to someone who isn't the primary girl.
+# already_out: the caller is already in the corridor, so don't walk out a second time.
+label side_visit(already_out=False):
+    if not already_out:
+        scene bg corridor
+        with wipeleft_scene
+        "I step out for water."
+    else:
+        hide sayori
+        hide natsuki
+        hide yuri
+        hide monika
+    "One of the others is in the corridor."
+    python:
+        sv_names = ["sayori", "natsuki", "yuri", "monika"]
+        sv_others = [g for g in sv_names if g != route]
+        sv_top = max(attention[g] for g in sv_names)
+        sv_weights = []
+        for g in sv_others:
+            sv_weights.append(1 + neglect.get(g, 0) * 2 + max(0, sv_top - attention.get(g, 0)))
+        sv_roll = renpy.random.randint(1, sum(sv_weights))
+        sv_girl = sv_others[-1]
+        for g, w in zip(sv_others, sv_weights):
+            sv_roll -= w
+            if sv_roll <= 0:
+                sv_girl = g
+                break
+    if sv_girl == "sayori":
         show sayori 1k zorder 2 at t11
         s "Oh! Don't mind me. I'm just practising being fine."
         menu:
@@ -64,7 +89,7 @@ label side_visit:
                 $ ignored += 1
                 s 1a "Go on, then. I'll be exactly here."
                 "When I come back past, she is exactly there. Exactly."
-    else:
+    elif sv_girl == "natsuki":
         show natsuki 1c zorder 2 at t11
         n "If you're looking for her, she's inside. Obviously."
         menu:
@@ -78,17 +103,44 @@ label side_visit:
                 $ ignored += 1
                 n 5s "Yeah. Figures."
                 "In the window, her reflection stays facing me after she has turned."
+    elif sv_girl == "yuri":
+        show yuri 1u zorder 2 at t11
+        y "I was just getting some air. I'll go back in."
+        menu:
+            "Stop and talk with her.":
+                mc "Stay a minute?"
+                $ attend("yuri", 1)
+                $ noticed += 1
+                y 1u "You stopped. I didn't think you would."
+            "Say you have to get back.":
+                mc "Sorry, I need to get back."
+                $ ignored += 1
+                y 2a "Of course. I'll be here. Or I won't. It's the same corridor."
+    else:
+        show monika 1a zorder 2 at t11
+        m "Water. Good. You've been in there a while."
+        menu:
+            "Stop and talk with her.":
+                mc "Have you got a minute?"
+                $ attend("monika", 1)
+                $ noticed += 1
+                m 1b "I do. I was hoping you'd use it."
+            "Say you have to get back.":
+                mc "Sorry, I need to get back."
+                $ ignored += 1
+                m 1c "Then you should. I'll mark that you came out."
     return
 
-# Something of the other girls leaking into an ending
+# Something of the other girls leaking into an ending.
+# Each girl who isn't the route, and who was actually attended, can leak. More than one may.
 label residual:
     if route != "yuri" and attention["yuri"] >= 4:
         "On the desk there is a cup of tea I didn't pour. It is still hot."
-    elif route != "natsuki" and attention["natsuki"] >= 4:
+    if route != "natsuki" and attention["natsuki"] >= 4:
         "There is a cupcake wrapper in my pocket, folded very small, very neatly."
-    elif route != "sayori":
+    if route != "sayori" and attention["sayori"] >= 4:
         "For one frame, the person beside me is wearing a red bow."
-    else:
+    if route != "monika" and attention["monika"] >= 4:
         "For one frame, the voice saying my name is Monika's."
     return
 

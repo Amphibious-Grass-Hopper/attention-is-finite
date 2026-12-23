@@ -20,7 +20,9 @@ label monika_ch11:
     $ afr_cameo("monika_mum", "formal", "neutral", "left")
     $ afr_cameo("monika_dad", "formal", "neutral", "right")
     "By the door, two people in very good coats are standing exactly where the queue starts, as if the queue had been arranged round them. I'd know them anywhere. She has her mother's height, and her father's way of being looked at."
+    $ afr_alt("monika", "formal", "smile")
     "Monika crosses the room to them, and her smile is the one I've learned to watch. It's perfect, and it's the first one she's had to hold up since she walked in."
+    $ afr_alt_clear("monika")
     monika_dad "A school festival. Well. It's a decent turnout. Student clubs are an excellent line on an application, Monika, but I'd hoped for something a little more... marketable."
     m 1a "It's a literature club, Dad. It's about the writing."
     monika_mum "Darling, you look thin. Have you been eating properly? We can only stay twenty minutes. The Hendersons are expecting us at four."
@@ -89,6 +91,6 @@ label monika_ch11:
         "Tell her she's in charge. 'You know best.'":
             mc "You're in charge. Do what you think is best."
             call ending_monika_bad
-        "Put your eye to the thing that counts, and answer her yourself." if aware >= 2:
+        "Put your eye to the thing that counts, and answer her yourself." if aware >= aware_true:
             call ending_monika_true
     return
