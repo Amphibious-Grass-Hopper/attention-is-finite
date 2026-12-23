@@ -122,3 +122,10 @@ The user builds a ZIP with Build Distributions, then the Mac friend extracts it 
 - New banner cards (user-made, transparent, 1280x720) live in `game/mod_assets/perspective/`. The old cards were purged from all history on Dec 23.
 - They show at `persp_zoom = 0.67` in the centre (the banners already span about 90 percent of the canvas width). Change it in `perspective.rpy`.
 - Content warning version is now 2 (added profanity, ruined friendships and arguments), so everyone sees the notices again once.
+
+
+## Interruption update (Dec 23)
+- 10 openers per girl (`int_openers`), never repeating within a playthrough until all have been used. Reactions, retorts and "who's better" pitches are also random pools.
+- The argument is 3 to 6 lines, picked at random from mild, deep (6 per pair) and rough (profanity and name-calling, 3 per pair) pools by intensity. `[player]` is the MC's name.
+- Wounds (`jl_wound`): rare backstory-based cruelty, at most 3 per playthrough, only at intensity 5+. Each is followed by the target visibly breaking and an MC thought that refuses the claim. Never a call to harm oneself.
+- Ending: both girls pitch, then "Who's better?". Go with the interrupter: the girl you were with -3, the interrupter +2 (+1 more if she was badly neglected), and the visit switches to her. Stay: +2 for her, -1 for the other and extra neglect. Refuse: both -1, noticed +1, aware +1.

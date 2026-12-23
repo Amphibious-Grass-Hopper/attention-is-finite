@@ -74,6 +74,10 @@ label club_hub(day, slots, prompt):
         $ int_who = int_candidate(hub_pick)
         if int_who:
             call neglect_interrupt(hub_pick, int_who)
+            if int_choice == int_who:
+                $ visited.remove(hub_pick)
+                $ visited.append(int_who)
+                $ hub_pick = int_who
         call expression ("d%d_%s" % (day, hub_pick))
         $ prompt = "Who next?"
     $ hub_idx = 0
