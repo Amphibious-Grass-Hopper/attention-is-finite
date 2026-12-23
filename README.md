@@ -1,4 +1,4 @@
-# Attention Is a Finite Resource
+# Attention Is a Finite
 
 A free, unofficial Doki Doki Literature Club fan mod. Not affiliated with Team Salvato.
 The repository is private. Do not publish it or redistribute the game.
