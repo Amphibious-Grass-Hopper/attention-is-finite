@@ -1,5 +1,10 @@
 # Art status
 
+## Read this first (23 December 2026)
+The lists under this heading are a log. The later a dated block is, the more it replaces an earlier "still being made" line.
+
+In the story right now: reception is the festival opening, canteen_table is the Day 4 lunch, cooking_room is Natsuki's baking scenes, and club_festival, corridor_festival and festival_stage are the festival. The wide canteen, counsellor_room, staff_room and train_interior are registered and not used as a `scene`. Canteen and reception are not still being made.
+
 ## Backgrounds: supplied (game/mod_assets/bg/*.jpg, 1280x720, registered in game/story/backgrounds.rpy)
 Convenience store inside (counter and aisle, day and evening), homes (bedroom, kitchen, living room, exterior) for Sayori, Natsuki, Yuri and Monika; bakery, bookshop, library, piano room; city street, riverbank, cafe, park, store, train station, courtyard, school entrance, stairs and roof (day and night where made).
 Image names are `bg <file name without extension>`, for example `scene bg natsuki_kitchen`.

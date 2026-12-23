@@ -1,7 +1,7 @@
-This is a Ren'Py visual novel (a DDLC mod). Before editing, read AGENTS.md, docs/style.md and docs/renpy_cheatsheet.md.
+This is a Ren'Py visual novel (a DDLC mod). Before editing, read AGENTS.md, docs/style.md, docs/renpy_cheatsheet.md and docs/HANDOFF.md. HANDOFF's "Current" section is the status. The dated notes under it are history.
 - Make small, focused edits. Do not rewrite whole files or change story events unless asked.
 - Copy syntax from the cheat sheet or from existing files. Never invent sprite, background or transition names.
 - A block line ends with exactly one colon. Never write "::".
-- Work on the local-draft branch, never full-draft. Start commit messages with [local].
+- Work on the local-draft branch, never full-draft. Start commit messages with [local]. full-draft is the reviewed branch. You do not commit to it.
 - After every edit run: python tools/quickcheck.py. It must report 0 problems before you finish.
 - Keep character voices as described in docs/style.md. If unsure about a voice or a story decision, stop and ask the user.

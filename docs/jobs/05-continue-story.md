@@ -4,8 +4,7 @@ Read `CLAUDE.md`, `docs/style.md`, `docs/HANDOFF.md`, the route outline in `docs
 Then write the next chapters.
 
 ## Current state
-See `docs/HANDOFF.md`. In short: shared Act 1 is written; Sayori chapters 1 to 6 are written; route switching is built;
-Sayori's Act 3 and endings are an older short draft. Next: Sayori chapters 7 to 12, then Natsuki, Yuri and Monika.
+See the Current section of `docs/HANDOFF.md`. In short: shared Act 1 is written, and all four routes have first-draft chapters 1 to 12, with route switching. Do not start by writing Sayori chapters 7 to 12. Those files already exist. Next work is whatever HANDOFF's Current section still lists as untested or unwritten.
 
 ## Method
 1. Write one chapter per file, 3,000 to 6,000 words, following the outline and `docs/style.md`.

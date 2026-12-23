@@ -28,4 +28,4 @@ from control, not cruelty. Dark endings are implied, not graphic, never sexual.
 - Switching: pointed events at end of ch4 (Sayori) and ch6 (Natsuki).
 
 ## Status
-All 12 chapters written as a first draft. Lint clean and 30 random playthroughs ran without a crash. Not yet run in the real game.
+All 12 chapters are written as a first draft. An older note on this line said lint and 30 scripted playthroughs were clean. That check has not been repeated from this workspace, and the route has not been played in the real game. Use `docs/HANDOFF.md` for the latest test result.

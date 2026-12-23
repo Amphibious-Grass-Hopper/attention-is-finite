@@ -18,8 +18,8 @@ story or the wording unless it breaks the rules below.
 ## Where things go
 - Shared Act 1: `game/story/act1_*.rpy`, `day1_visits.rpy`, `act1_scenes.rpy`.
 - Route chapters: `game/story/<girl>_ch<N>.rpy` with `label <girl>_ch<N>:`. The driver in `switching.rpy` finds them
-  by that name and plays chapters 1 to 6 for the current route, so no extra wiring is needed.
-- Act 3 and endings: `route_<girl>.rpy` (older drafts, being replaced).
+  by that name and plays chapters 1 to 9 for the current route, so no extra wiring is needed for those chapters.
+- Act 3 and endings: `route_<girl>.rpy` calls chapters 10 and 11, then an ending. The old `act2_*` labels in those files are a fallback only.
 - Variables: `attend("sayori", 1)` adds affection. `noticed`, `ignored`, `control`, `aware` are counters.
   `neglect["natsuki"] += 1` records neglect.
 

@@ -1,5 +1,23 @@
 # Handoff
 
+## Current (23 December 2026)
+Read this before the dated notes below. If an older note disagrees with this section, this section is the one to follow.
+
+- The project is private and not for release. Playable work is on `full-draft`. `main` is still a one-line placeholder, on purpose, until the user publishes.
+- Act 1 is Days 0 to 4. Each of the four routes has a first draft of chapters 1 to 12.
+- `act2_driver` plays chapters 1 to 9 for the current route. A switch keeps that chapter number: the new girl does not start again at chapter 1, and the chapter does not skip ahead.
+- The morning of a chapter runs once. That is the lesson, the street scene, the school beat (chapters 3, 5 and 7) and the notebook offer (chapters 2, 5 and 8). A switch does not run them again.
+- Leaving someone abruptly costs one attention point, once, on top of the neglect in the leaving scene. Later chapters do not take that point again. A gentle leaving does not take it.
+- Monika's pull is unchanged. If a switch happens on the chapter where she would have steered you, she can still do it on the repeated pass, with the new girl.
+- `yw`, `nw`, `sw` and `mw` start empty. Skipping a girl's chapter 4 does not crash her reply poem or her festival chapter, and the festival does not quote a word the player never chose.
+- The notebook does not show the numbers. It only mentions a girl, a leaving or a poem line when that thing happened.
+- Daichi, Mio and Hiro each stop the MC once, on chapters 3, 5 and 7.
+- A corridor visit can be any of the other three girls, weighted by neglect. Each girl gets it once.
+- A classroom tie no longer always picks Sayori. It uses `afr_most_neglected()`.
+- Checked in this workspace on 23 December: `python tools/quickcheck.py` (0 problems) and `python tools/playtest_harness.py` (passed). Ren'Py lint is recorded under Testing. A route has not been played in a window.
+
+The dated sections under this one are the history. Do not treat a "still to do" line in them as current if this section already says the work exists.
+
 ## Where things stand (Dec 2026)
 - Shared Act 1 (Day 0 to Day 4) is written in the new style, with free-time hubs, a poem
   draft minigame (Days 1 and 3) and four perspective scenes (Monika, Sayori, Natsuki, Yuri).
@@ -46,10 +64,11 @@ Done: Day 2 argument now checks who was actually read; name prompt at the start;
 to sit with; poems moved to bedtime (Days 1 and 3) with a classroom exercise in their place; random poem bank with
 girl-tagged words; reactions quote only lines the player picked; ties are broken at random; Act 1 perspective scenes
 depend on what happened; perspective cards shown at two thirds size (`persp_zoom`).
-Still to do: (1) perspectives inside Sayori, Natsuki, Yuri and Monika routes are still scripted; (2) the girls' own
+Still open from this list: (1) not every route perspective follows the choice. Ones that do include Natsuki ch3, ch8 and ch9, Yuri ch8, and Monika ch3. Sayori ch3's perspective does not. The others were not rechecked one by one. (2) the girls' own
 poems (Day 2, route poems) are still fixed text; (3) distinct backgrounds for each girl's home and other places;
 (4) the "obsessive and argumentative with horror" reaction when you pick one girl (jealousy spike);
 (5) other menus with an "Ask..." option that never re-asks (only the Day 3 one is fixed).
+Later sections override (4): jealousy spikes were added on 22 December.
 
 ## Next steps
 1. All four routes now have a first draft. The user playtests everything in the real game; fix what they report.
@@ -61,15 +80,27 @@ poems (Day 2, route poems) are still fixed text; (3) distinct backgrounds for ea
 5. Optional: rework the old `act2_*` fallback labels in the `route_*.rpy` files.
 
 ## Testing
-- Lint: copy `game/` into a Ren'Py project with the template's stand-in assets, run `renpy <project> lint`.
-  That lint has not been run in this workspace. The Ren'Py SDK and the DDLC template are not here.
-- `python tools/quickcheck.py` checks quotes, indentation and colons. It is not lint.
-- `python tools/playtest_harness.py` checks the switch-loop rules (one morning per chapter number, one
-  abrupt fade per departure, Monika's pull still allowed on the repeated pass), the neglect tie-break,
-  poem-word fallbacks and the notebook wording. It does not play the game.
-- The only expected lint note is `sfx/s_kill_glitch1.ogg is not loadable` (it lives in DDLC's `.rpa`).
-- Nothing here has been checked against the real template by Claude. The user plays it on Windows.
-- Menu pictures and minigame screens have not been viewed on screen by Claude.
+Repeatable checks, in order. Say which of them you actually ran.
+
+1. `python tools/quickcheck.py` from the repo root. It must print `0 problem(s) found`. This is quotes, indentation and colons only.
+2. `python tools/playtest_harness.py`. It checks the switch loop, the one-step abrupt fade, the neglect tie-break, a missing poem word, and the notebook rules. It does not launch the game.
+3. Ren'Py lint. Use Ren'Py 8 and the DDLC Mod Template 2.0 (Python 3). Copy this repo's `game` folder into the template's `game` folder without deleting the template's own `screens.rpy`, `options.rpy` or `definitions`. The three DDLC `.rpa` files stay in the template and are never committed. Then run `renpy.sh <template> lint`.
+4. Play, on a machine with the template. For each of these, write down the route, the chapter, and whether it crashed:
+   - New game through the Act 2 chair choice, once per girl.
+   - Stay on one route through chapter 9, then the festival.
+   - Switch at chapter 6 from Sayori to Natsuki, and from Sayori to Yuri. Chapter 11 must run. The morning of chapter 6 must not play twice.
+   - Save on the chapter after a switch, load, and confirm the route and the chapter.
+   - One abrupt leaving and one gentle leaving. The abrupt one drops a point once.
+
+Last run in this workspace, 23 December 2026, Ren'Py 8.4.1.25072401:
+- quickcheck: 0 problems.
+- playtest harness: passed.
+- Lint was run on a copy of DDLC Mod Template 2.0 with this repo's `game` folder copied over it. The template's `screens.rpy` and `options.rpy` were kept. The DDLC `.rpa` files were not available, so the template raised `DDLCRPAsMissing: audio.rpa` during init and then lint continued.
+- Lint exit code 0. It parsed 6,910 dialogue blocks, 175 menus, 1,002 images and 45 screens. There were 2,838 "not loadable" notes. Those are DDLC images, music and sounds that live in the `.rpa` files, not missing mod files.
+- Two notes that are not missing archives: `screens.rpy` language_selector is reported missing from the template's `definitions/splash.rpy` (that file is the template's, and the screen is not in this repo). `game/story/title.rpy` defines `config.name`, which the template's `options.rpy` also defines. The mod's name wins. It is a redefinition, not a crash.
+- Not done, because the `.rpa` files are not here and there is no game window: launching the game, playing each route, the chapter-6 switches, or a save and load.
+
+When the `.rpa` files are present, the only expected missing-file note is `sfx/s_kill_glitch1.ogg`, and only if that file is not inside the archive you used. Menu screens have not been looked at in a window from this workspace.
 
 ## Distribution
 The user builds a ZIP with Build Distributions, then the Mac friend extracts it over his own DDLC.
@@ -89,14 +120,14 @@ The user builds a ZIP with Build Distributions, then the Mac friend extracts it 
 
 ## Second playtest batch (status)
 - Done: jealousy spikes after big choices (jealousy.rpy), perspective lead-in and caption, perspective cards at 0.67 size, route perspective scenes for Natsuki ch3/ch8/ch9 now depend on the choices made, 38 custom backgrounds installed (see docs/art_shotlist.md).
-- Still to do: make the other route perspective scenes (Sayori, Yuri, Monika) depend on choices; semi-random girls' own poems with relevant reactions; audit every "Ask why" menu so it re-asks; audit hard-coded affection numbers.
+- Still to do: route perspectives that do not yet follow the choice (Sayori ch3 does not; Yuri ch8 and Monika ch3 do); semi-random girls' own poems with relevant reactions; audit every "Ask why" menu so it re-asks; audit hard-coded affection numbers.
 - Not tested in the real game: jealousy scenes, perspective caption, name prompt, new backgrounds.
 
 ## Students and staff (Dec 21)
-- Six students have sprites and scenes (`students.rpy`: Day 2 lunch, festival crowd). The friendly non-binary and reserved male students are skipped by the user's choice.
+- Six students have sprites and scenes (`students.rpy`: Day 2 lunch, festival crowd, and one school-day beat each for Daichi, Mio and Hiro in Act 2). The friendly non-binary and reserved male students are skipped by the user's choice.
 - Festival opening (reception sign-in, principal speech) runs in every route's chapter 11.
 - Day 4 note numbers now show the real attention values. Other hard-coded affection numbers in chapters still need an audit.
-- Backgrounds ready but unused: counsellor_room, staff_room, train_interior. canteen and reception are being made by the user.
+- Backgrounds that were unused on this date: counsellor_room, staff_room, train_interior. Canteen and reception were supplied the next day. See the 22 December note. Do not read this bullet as "they are still being made".
 
 ## Dynamic layer (Dec 22)
 - Festival crowd and the principal's speech now react to real state: switches (`left_girls`), `noticed` vs `ignored`, `neglect`, `attention` via `favourite()`, and `aware`. Helpers `afr_most_neglected()` and `afr_least_attended()` are in `students.rpy`.
@@ -110,12 +141,12 @@ The user builds a ZIP with Build Distributions, then the Mac friend extracts it 
 - The author's backstories are in `docs/lore/`. Written into: Sayori ch3, ch5 (father), ch7, ch8; Natsuki ch2 (sleeve tell), ch7 (mother's promise, father disclosed when attention >= 6); Yuri ch5 (Daichi bullying, `yuri_bully_scene`), ch7 (`yuri_father_scene`: father, mother, bullying, self-harm said plainly, help offered); Monika ch7 (`monika_family_scene`), ch11 (`monika_parents_festival`). Scenes live in `lore_scenes.rpy`.
 - Startup: `startup.rpy` shows the content warning, the AI disclosure and the unofficial-mod notice before the template's own disclaimer and the main menu, every launch. It hooks the template's `splashscreen` through `config.label_overrides`. The harness has its own splashscreen, so delete `startup.rpy` from the test copy before playtests (lint it first).
 - The main menu is the template's. The AI pictures of the four girls (4 CGs and 2 menu pictures) are deleted. `cg_*` scenes now use the author's blank pictures with the DDLC sprite on top.
-- Still to do: more of the lore in the other routes' later chapters, the mini lesson before club, neglect interruptions, neighbour scenes.
+- Still to do: more of the lore in later chapters that do not use it yet. Mini lessons, neglect interruptions and neighbour scenes are already written. See the sections below.
 
 ## Mini lessons (Dec 22)
 - `lessons.rpy`: `mini_lesson(where)` plays a short class on `bg class_day` (DDLC's own background from the template, defined as `image bg class_day = "bg/class.png"`; no file is added by the mod). Four activities (read aloud, called on, pair work, seat change) plus at most one extra: a teacher nudge about the most neglected girl, a classmate noticing a switch (`left_girls`), or a short corridor beat for one girl.
-- Called in Act 1 Day 2 (after lunch) and Day 4 (start), and before about half of Act 2 chapters from chapter 2. Days 1 and 3 already have their own class exercise.
-- Still to do: neglected girls interrupting when you are with another girl, club-room state changes, neighbour scenes.
+- Called in Act 1 Day 2 (after lunch) and Day 4 (start), and before about half of Act 2 chapters from chapter 2. Days 1 and 3 already have their own class exercise. From 23 December the Act 2 call happens once per chapter number, not once per switch.
+- Interruptions are in `interrupts.rpy`. Neighbour scenes are in `neighbours.rpy`. There is no separate "club room changes state" system yet.
 
 ## Neglect interruptions and insults (interrupts.rpy)
 - In `club_hub`, after you pick a girl, the most neglected *other* girl may cut in (once per hub, max 6 per game). Chance and intensity come from `neglect` plus the attention gap.

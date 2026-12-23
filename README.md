@@ -1,6 +1,7 @@
 # Attention Is a Finite Resource
 
 A free, unofficial Doki Doki Literature Club fan mod. Not affiliated with Team Salvato.
+The repository is private. Do not publish it or redistribute the game.
 
 ## Try the draft
 1. Set up the Ren'Py 8 SDK and DDLC Mod Template 2.0, with DDLC's `.rpa` files in the template's `game` folder.
