@@ -86,5 +86,8 @@ label monika_ch5:
     with wipeleft_scene
     "I walk home slowly. At the corner there's a shop with a mirror in its window, tilted so that you can see the street behind you. I look, and I see, for a heartbeat, a girl at the end of the road, with a clipboard held to her chest, watching me go."
     "I turn. There's nobody there. When I look at the mirror again, there's only the street, and a bus, and a long grey sky."
+    "I stand there until the bus has gone. The clipboard girl doesn't come back. I keep expecting the glass to try again, and it doesn't, which is somehow worse."
+    "At home I put my bag down and don't unpack it. The green rubber band is still on the bedside table, where I left it, and for a moment I can't remember which day I put it there."
+    "If I had asked one more question, I think she would have answered. I also think the answer would have been a door. I don't know which of those I'm more afraid of."
     stop music fadeout 3.0
     return

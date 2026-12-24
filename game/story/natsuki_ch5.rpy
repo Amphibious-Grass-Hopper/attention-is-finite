@@ -73,5 +73,28 @@ label natsuki_ch5:
     n 1c "Nothing. We were organising. Stop standing in the doorway."
     "She flashes me one look as she turns. It isn't a thank-you, exactly. It's closer to a warning, or a plea, or both. It says: don't say anything. It says: please remember."
     "I nod, very slightly. She looks away. The shelf's behind her, and the gap in the left-hand row, and none of the others see it. Only the two of us."
+
+    scene bg residential_day
+    with wipeleft_scene
+    show natsuki 1c zorder 2 at t11
+    "She walks as far as the gate with me and then pretends she was going that way anyway."
+    if n5_helped_count and n5_moved_things:
+        n 1l "You didn't laugh. And you moved the jar. That's two things. Don't collect them."
+        mc "I wasn't going to."
+        n 5s "...Good. People who collect things start charging."
+    elif n5_helped_count:
+        n 1g "If you tell anyone about the hand, I'll deny the hand. I'll deny the shelf. I'll deny the whole afternoon."
+        mc "There's nothing to tell."
+        "She looks at me like she's checking the size of the lie, and then she decides it's the right size."
+    elif n5_moved_things:
+        n 1c "The gap's still there. I checked before we left. Don't make it a speech."
+        mc "I won't."
+        n 1l "Okay. Then... thanks. For the holding. Shut up."
+    else:
+        n 1c "You can go. I'm fine. Shelves don't actually matter."
+        "She says it to the pavement. Her bag is on the wrong shoulder. She doesn't fix it until she's sure I'm not going to."
+    "At the corner she stops. She doesn't wave. She lifts the bag strap with one finger, which is as close as she gets."
+    hide natsuki
+
     stop music fadeout 3.0
     return

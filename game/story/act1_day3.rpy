@@ -1,6 +1,8 @@
 # Act 1, Day 3 - the first jealousy (revised, with hub)
 
 label act1_day3:
+    call d3_morning
+
     scene bg club_day
     with dissolve_scene_full
     play music t6

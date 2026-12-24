@@ -57,6 +57,26 @@ label natsuki_ch4:
         "I look back at the words afterwards, while she's putting her pens away. Most of them are the cute ones. The cupcakes, the cat tins, the vanilla. I've kept it light. I'm not sure if that was kind, or if it was only safe."
         "She noticed. She doesn't say it. She looks at me, with her chin up, and says, 'It's cute,' in a flat little voice, and slides it into her notebook."
 
+    "She doesn't get up. She lines her pens up, pink, red, the chewed one, and then she ruins the line by picking the chewed one up again."
+    n 1c "You can go. I'm not keeping you. I've got manga. I've always got manga."
+    menu:
+        "Stay until she tells you to properly.":
+            mc "I'll go when you mean it."
+            $ attend("natsuki", 2)
+            n 4w "I do mean it! I... ugh."
+            n 1l "Five minutes. And don't look like you won."
+            "We read a page of something with too many sound effects. She corrects my pronunciation of a word that isn't a word. I let her."
+        "Ask which pen is the real one.":
+            mc "Why's that one chewed?"
+            $ attend("natsuki", 1)
+            n 1g "It's not. It's just old. Old things look like that."
+            "She puts it in her pocket instead of the case. I don't point it out."
+        "Go, since she said to.":
+            mc "All right. I'll leave you to it."
+            $ neglect["natsuki"] += 1
+            n 1c "Good. Finally someone who listens."
+            "She says it to the pens. The pens don't answer, and neither do I."
+
     scene bg corridor
     with wipeleft_scene
     "On my way out, Yuri catches my sleeve. It's so unexpected that I nearly drop my bag. She's holding a book to her chest, and she's gone a little pink, and she looks as if she's decided to do something brave."

@@ -95,5 +95,7 @@ label yuri_ch6:
     with wipeleft_scene
     "I walk home with a paper bag of cupcakes, each in its own little paper case, each with a tiny cat face piped on in pink icing. I put one on my windowsill that night, next to the lamp."
     "It's still there in the morning. I don't eat it. I don't quite know why."
+    "I dream, or I think I dream, that the icing cat has opened its eyes. When I actually wake up, the cupcake is the same, and the lamp is still on, and my hand is on the book I was reading before I sat down."
+    "I didn't mean to leave the lamp. I turn it off. The room goes thin and ordinary, and I miss the thinness of the other kind."
     stop music fadeout 3.0
     return

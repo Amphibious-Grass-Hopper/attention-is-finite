@@ -108,5 +108,7 @@ label act1_day0:
     "It's blank. No brand, no ingredients."
     "I put it in my pocket anyway."
 
+    call d0_class
+
     stop music fadeout 2.0
     return

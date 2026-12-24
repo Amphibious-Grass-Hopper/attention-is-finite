@@ -46,6 +46,25 @@ label monika_ch4:
         "I look at the words again while she's finding her pen. Most of them are the tidy ones. The turnout, the timetable, the snacks. I've kept it neat. She's good at neat. I'm not sure it was kind."
         "She sees. She reads it down the margin, with her finger, the way you check a bill, and I see the very small flicker, at item four, of something like disappointment, folded away so fast it might not have happened."
 
+    "She doesn't file it straight away. She leaves the page on the piano lid, under the dust sheet's folded edge, as if the room might finish reading it for her."
+    m 1a "Stay a minute. The others will assume we're still working. They're very good at assuming."
+    "We sit. The radiator ticks. From the clubroom I can hear Natsuki arguing with a cupboard, and Sayori laughing once, and then not laughing."
+    menu:
+        "Ask if she meant the last line.":
+            mc "Did you mean it? The line about not leaving."
+            $ attend("monika", 1)
+            m 1c "I meant the writing of it. Meaning it out loud is a different job."
+            "Her thumb finds the corner of the page and bends it, then smooths it flat. I pretend I didn't see the bend."
+        "Sit without talking.":
+            $ attend("monika", 2)
+            "I don't fill it. She looks at me once, as if she's checking I'm still choosing to be here, and then she looks at the window."
+            m 1b "This is nicer than a meeting. Don't tell the meeting."
+        "Say we should get back.":
+            mc "We should go back. They'll wonder."
+            $ control += 1
+            m 1k "Of course. Wondering is untidy."
+            "She says it lightly. She picks the page up a second before she needed to."
+
     scene bg corridor
     with wipeleft_scene
     "On my way out, a bright voice calls my name. I turn. Sayori's standing by the lockers, holding a juice box with a straw in it, and swinging it slightly, back and forth. She's smiling a bit too much."

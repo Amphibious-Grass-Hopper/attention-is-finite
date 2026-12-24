@@ -15,6 +15,7 @@ Read this before the dated notes below. If an older note disagrees with this sec
 - A corridor visit can be any of the other three girls, weighted by neglect. Each girl gets it once, and the scene is hers, not a shared one with the name swapped. It is called from each route's own chapter 6, not from the old fallback labels.
 - The first time you join a route after chapter 1, there is one short memory of the weeks you skipped. It does not play those chapters and it does not change the chapter number. It does not happen again for that girl.
 - A tie no longer always picks Sayori. Lessons, the street, and who interrupts all choose at random among the girls who are equally worst off. The festival drawing only names a favourite when her attention is actually higher.
+- Act 1 day 0 now continues into the classroom after the gate, and day 3 starts with a walk that only mentions the girl the player actually ended the previous afternoon with. The four chapter 4s have a short stay-or-go after the poem, before anyone comes to pull you away.
 - An interruption can happen once on each club afternoon: Act 1 days 1, 2, 3, 7 and 8. Day 5 is messages, so nobody walks in. `int_cap` is 5, which is the real maximum.
 - Checked in this workspace on 24 December: `python tools/quickcheck.py` (0 problems) and `python tools/playtest_harness.py` (passed, including the tie-breaks, the interruption cap and the chapter 6 corridor calls). Ren'Py lint is recorded under Testing. A route has not been played in a window.
 

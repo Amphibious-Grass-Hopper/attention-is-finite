@@ -152,6 +152,24 @@ label sayori_ch4:
     "She goes back to the whiteboard. As she turns, I hear her say something quietly to herself. It might be 'still just before.' It might be nothing at all."
     "Sayori's hand finds mine under the table. Her fingers are cold. She squeezes once, hard, and then lets go."
 
+    "She doesn't let the minute end there. She turns her poem over, blank side up, and draws a very small window in the corner."
+    s 1a "That's us. You don't have to say it's good. It's a window. Windows are easy."
+    menu:
+        "Add a line to the drawing.":
+            mc "It needs a person in it."
+            $ attend("sayori", 2)
+            "I draw a stick figure with a bow that is mostly a circle. She laughs into her sleeve."
+            s 4r "He looks like he's about to fall out. I'll hold the frame. That's my job."
+        "Tell her you like that she drew it at all.":
+            mc "I like that you drew it. The poem was already enough."
+            $ attend("sayori", 1)
+            s 1l "Enough is a nice word. I don't hear it much. People say more. More is heavier."
+        "Turn it back to the words.":
+            mc "The poem's the bit that matters."
+            $ control += 1
+            s 1k "Right. Yes. The words. I'll be serious."
+            "She turns it over. The window is hidden. She keeps her thumb on the corner, as if she might flip it back."
+
     # A pull from Natsuki
     show natsuki 1c zorder 2 at t21
     "Natsuki has come over with the page she wrote with Yuri. She holds it against her chest at first, then puts it down in front of me, face up."

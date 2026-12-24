@@ -52,6 +52,26 @@ label yuri_ch4:
         "I look at the words again, as she's folding it up. Most of them are the hidden ones. The curtains, the closed doors, the quiet. If the poem is a house, I've drawn the blinds."
         "She notices. I watch her notice. She looks at me as if she's trying to read what's behind the curtain, and then folds the page carefully along its crease and says, 'It's okay. I'm good at curtains.'"
 
+    "She doesn't stand up. Her hands stay on the notebook, flat, as if the page might leave if she lets it."
+    y 1a "We don't have to go back yet. Monika said ten minutes. I think we've used four. I was counting. Sorry."
+    menu:
+        "Stay for the other six.":
+            mc "Then we've got six. I'm not in a hurry."
+            $ attend("yuri", 2)
+            y 2a "Oh. Then I'll... I'll try to use them. On purpose."
+            "She tells me, very quietly, about a sentence she cut because it was too much. She doesn't read me the sentence. I think that's the point."
+        "Ask what she cut.":
+            mc "What was the sentence?"
+            $ attend("yuri", 1)
+            $ aware += 1
+            y 1u "It was about being seen and not minding. I don't think I'm ready for it to be on paper. Paper keeps things."
+            "She almost smiles. It gets as far as her mouth and stops."
+        "Say four is enough.":
+            mc "Four's plenty. We can stop."
+            $ ignored += 1
+            y 1u "Of course. I talk too long. I know I do."
+            "She closes the notebook. The sound is small and very final."
+
     # Natsuki / Sayori pull
     scene bg corridor
     with wipeleft_scene
