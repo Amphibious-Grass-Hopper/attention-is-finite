@@ -27,19 +27,18 @@ label sayori_after(kind):
     elif kind == "bad":
         scene bg club_day
         with dissolve_cg
-        "It's a perfect morning. The club room's spotless."
-        "There's a desk by the window with a cupcake on it. I don't know who the cupcake was for. The desk's the only one left, with two chairs pulled up beside it."
+        "The next morning the club room is spotless, and it doesn't feel like a victory."
+        "Two chairs are out. The other two are stacked, neatly, by the cupboard. On the cupboard is a bag of sweets with a note in round writing: 'If you come back. I'm not in.'"
         show sayori 1a zorder 2 at t11
-        "Sayori's waiting for me, with her hands folded, and the neatest bow I've ever seen. She hasn't got a single hair out of place. She hasn't got a single anything out of place."
-        s 1a "Good morning! I saved you the good chair."
+        "Sayori is already there. The bow is straight. She has been sitting with her hands folded, practising a face that doesn't ask for anything."
+        s 1a "Morning. I saved you the good chair."
         mc "Where is everyone?"
-        s 4a "Who?"
-        "She asks it so lightly that I almost forget I meant to ask. I open my mouth, and the names are right there, on my tongue, and then they're not."
-        "On the wall, in her round clear handwriting, is a banner. It says, 'THE CLUB.' Under it, in smaller letters, are two words, and I can't read them from here."
-        s 1k "It's nice, isn't it? Quiet. No-one counting anymore."
-        "I look at her. She's smiling, and her smile's the same width, to the pixel, as it was yesterday, and the day before. I try to remember when it last moved."
-        "She says the same sentence again, and again. I think I'm supposed to answer."
-        s 1a "Walk home with me?"
+        "She looks at the stacked chairs. For a second I think she'll say their names. Her mouth opens. What comes out is smaller."
+        s 1k "I put them where they won't have to watch me need you. I thought that was generous. It was just me being frightened of a full room."
+        s 1l "You let me. That's the bit I can't tidy. You said just me, or you said the sharing thing in the voice that means you've already decided I'll take the whole hour. I can't tell those apart anymore."
+        "She tries the smile. It gets halfway and she lets it drop, and the dropping is the most honest thing she's done all week."
+        s 1x "I don't want to be good at this. Being good at it is how I lost them."
+        "We sit. The tea is for two. She made four cups out of habit, and two of them go cold on the windowsill, and neither of us throws them away."
     elif kind == "next":
         scene bg club_day
         with dissolve_cg

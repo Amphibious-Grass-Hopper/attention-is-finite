@@ -119,30 +119,45 @@ label ending_yuri_together:
 
 label ending_yuri_dark:
     show yuri 1s zorder 2 at t11
-    y "Beside me. There's no 'behind' anymore, but it was sweet of you to ask."
-    scene black
+    y "Beside you. That's a kind sentence. I think you meant it to have a door in it."
+    "She smiles, and the smile is for the sentence, not for me. I recognise it. It's the face she wears when someone has said the line she wrote down and then threw away."
+    y 1u "I've heard that one before. Not from you. From the version of you that wants me calm. A door, so it looks like I could leave. I won't use it. You know I won't. That's why it's safe to offer."
+    scene bg library
     with dissolve_cg
-    play music t9
-    "The club is a small square of light, a long way off, with three shapes in it."
-    y "Are you comfortable?"
-    "I am. That is the difficulty."
-    y "Then don't look at the square. It just makes them call."
-    "I don't look. After a while, they don't call."
+    play music t2
+    show yuri 1a zorder 2 at t11
+    "She doesn't lock anything. She just stops mentioning the festival. The noise outside gets thinner because she stops turning her head toward it, and I stop too, because every time I did she checked my face to see if I wanted to go."
+    y 2a "I used to think being seen would be the frightening part. It wasn't. The frightening part was how quickly I started arranging the room so you would keep seeing only me."
+    y 1s "If the others are in the light, you'll be polite, and I'll count the minutes until you're polite to me again. I can't bear the counting. So I made the light smaller. I called it a corner. It was a corner. Now it's the whole library, and I did that with wanting."
+    "She pours tea. Her hand is steady. Steadiness is the thing she practised so I wouldn't have to look after her, and looking after her was the thing I did instead of trusting her, and she learned the shape of it."
+    y 3a "Are you comfortable?"
+    mc "I think so."
+    y 1u "That's what I was afraid you'd say. Comfortable is how you stay when leaving would be unkind. I don't know how to be loved by someone who is only being kind."
+    "She looks at the door. She could name them. I watch her decide not to, because their names would make the room wider, and a wider room is where I might stand somewhere that isn't next to her."
+    y 1s "Stay. I'll be very quiet. I'll be the sort of person who doesn't ask for more than a chair. I just... I already asked for all of them. I don't know where to put that down."
+    "I stay. The tea doesn't go cold. I wish it would. A cold cup would mean time had moved, and time moving might have let someone else walk in."
     call yuri_after("dark")
     call afr_end("Together In The Dark")
     return
 
 label ending_yuri_bad:
     show yuri 3f zorder 2 at t11
-    y "Nothing behind us. I'll make sure of it."
-    "She draws her finger down the air. Each thing I could have gone back to falls on the far side."
-    scene black
+    y "Nothing behind us. I'll... I'll try to make that true. You asked."
+    "She doesn't sound triumphant. She sounds like someone who has been handed a knife and told it was a favour."
+    scene bg library
     with dissolve_cg
-    "Sayori's voice. The smell of icing. The sound of chairs."
-    y "You won't need those. I remember them for you. Briefly."
-    call afr_crack("There is no one else to choose.")
+    play music t2
+    show yuri 1u zorder 2 at t11
+    "She takes the shoebox off the shelf. It is too full. Tickets, a pen, a chair number written on a scrap, and under those, three names in her small hand, each crossed once. Not scratched out. Crossed, the way you close a book you still mean to remember."
+    y 1u "I didn't want them hurt. I wanted them somewhere they couldn't stand between us. You said nothing behind. I didn't know how else to do 'nothing.'"
+    mc "I didn't mean erase them."
+    y 2a "I know what you meant. You meant the feeling. Feelings don't stay feelings when someone like me is listening. I make them into a room."
+    "She sets a name down, Sayori's, and her finger stays on it."
+    y 4a "She brought me tea when I couldn't look at anyone. I crossed her out because you were looking at her for a second and I felt the whole week tip. That's not love. That's the part of me that thinks love is a locked margin."
+    y 1s "And you kept choosing the locked one. The quiet one. The one where I didn't have to share the page. So I got better at locking. I'm very good at it now. I wish I had been worse."
+    "The festival is still going, somewhere past the glass. She doesn't close the curtain. She just sits with her back to it, and the box on her knees, and waits to see if I will ask her to open a name again."
+    "I don't. That is how we got here. Not a single cruel afternoon. A lot of afternoons where only-you was the easier kindness."
     call yuri_after("bad")
-    y "Now. Tell me everything. We have the only afternoon."
     call afr_end("Isolation")
     return
 

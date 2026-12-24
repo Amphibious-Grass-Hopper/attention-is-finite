@@ -38,14 +38,14 @@ The dated sections under this one are the history. Do not treat a "still to do" 
   `minigame_poem.rpy`. The driver loops chapters 1 to 9. `act3_yuri` (in `route_yuri.rpy`) calls ch10 (Festival Eve)
   and ch11 (Festival), which end in an ending label. Each ending calls `yuri_after(kind)` from ch12.
 - Yuri ch8 is an overwhelmed-day scene handled with care (listening good, fixing bad); the 'cut' stays symbolic
-  and never refers to self-harm. The user will darken and finalise the special endings after all routes are built.
+  and never refers to self-harm. The dark endings are heartbreak, not horror: she keeps him by putting the others away, and she knows the obsession is what did it.
 
 ## Natsuki route (first draft complete)
 - Plan in `docs/natsuki_outline.md`. Chapters 1 to 12 written (`natsuki_ch1..12.rpy`), with Natsuki's poem game in
   `minigame_poem.rpy`. The driver loops chapters 1 to 9. `act3_natsuki` (in `route_natsuki.rpy`) calls ch10 and
   ch11, which end in an ending label. Each ending calls `natsuki_after(kind)` from ch12.
 - Natsuki's home life is handled gently and by implication (ch7, ch8). Listening helps; fixing and pity do not.
-  Ch8 suggests a trusted adult. Keep it that way. The user will finalise the dark and special endings after all routes.
+  Ch8 suggests a trusted adult. Keep it that way. Her bad ending is the labelled shelf: she held on until there was no one left to give the spare cupcakes to.
 
 ## Monika route (first draft complete)
 - Plan in `docs/monika_outline.md`. Chapters 1 to 12 written (`monika_ch1..12.rpy`), with Monika's poem game
@@ -54,7 +54,7 @@ The dated sections under this one are the history. Do not treat a "still to do" 
   `monika_after(kind)` from ch12 (kinds: partner, bad, partnership, honest, adjourned).
 - Monika is never flat: slips show feeling. Perspective scenes: `persp_monika_ch3`, `persp_monika_ch8`,
   `persp_yuri_monika9`. Switch offers at the end of ch4 (Sayori) and ch6 (Natsuki).
-- The user will finalise the dark and special endings after all routes are built and playtested.
+- Her bad ending is the register. She rules the other names through because being the one who manages him was easier than sharing him, and she misses them anyway.
 
 ## Monika's pull (random)
 - In the Sayori, Natsuki and Yuri routes, Monika steers the MC toward her once. `act2_driver` picks a random chapter
@@ -78,7 +78,7 @@ Later sections override (4): jealousy spikes were added on 22 December.
 2. Then lengthen every route toward the 5 to 6 hour target (each is about 20,000 to 29,000 words now, against
    75,000 to 90,000). Add chapters, free-time scenes and minigames. Keep Sayori ch8, Natsuki ch7/8 and Yuri ch8
    tones (listening helps, fixing hurts; trusted adult suggested, never graphic).
-3. Then the dark and special endings, as the user directs.
+3. Dark endings are in. They are upsetting because of how the route got there, not because they are frightening. Do not add horror back into them.
 4. Done: shared Act 1 Days 5 to 8 (see "Act 1 Days 5 to 8" below).
 5. Optional: rework the old `act2_*` fallback labels in the `route_*.rpy` files.
 

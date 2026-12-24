@@ -30,21 +30,33 @@ label ending_sayori_good:
     return
 
 label ending_sayori_bad:
-    show sayori 4a zorder 2 at t11
-    s "You mean it? Then watch. I've been getting good at this."
+    show sayori 1l zorder 2 at t11
+    s "You mean it. Just me."
+    "She says it the way she says she's fine. Bright, and a little late."
+    s 1g "Okay. Then I should tidy. You've been choosing all week. I can do this one."
     scene bg club_day
     with dissolve_cg
+    play music t2
     show sayori 1a zorder 2 at t11
-    "Natsuki's manga goes first. Then the smell of tea. Then the name of the girl who made it."
-    s "Is anything missing?"
+    "She doesn't smash anything. She puts Natsuki's manga back in the cupboard, spines out, the way Natsuki likes them. She rinses Yuri's cup and turns it upside down on the rack. She caps Monika's marker and sets it in the tray."
+    "Each thing she puts away, she tells me why, in a small voice, as if she's explaining a joke that stopped being funny."
+    s 1k "If they're here, you'll have to look at them. And if you look at them, I start counting. I'm so tired of counting."
+    mc "Sayori."
+    s 1h "I know. I know it isn't kind. I practised being kind and it came out as sharing, and sharing came out as less of me."
+    "Her bow is perfect. She did it twice. I watched her undo the first one because it had a loop that stuck out."
+    s 4a "Is anything missing?"
+    "The room smells like paper and nothing else. The chair by the window is still warm. I don't know from who."
     mc "I don't think so."
-    s 4r "Perfect!"
-    call flicker
-    "She has not blinked since I answered. Her smile is the same size it was, to the pixel."
-    call sayori_after("bad")
+    "That was the wrong answer. I can see it land. She smiles anyway, because a smile is what I stayed for, back when the sky was heavy and I offered her an umbrella and then spent the year holding it over one person."
+    s 1l "I got good at this. That's the awful part. I thought if I was the only one who needed you, you'd never have to pick. You wouldn't get it wrong. I wouldn't have to watch you get it right for someone else."
+    s 1x "And now there's no one to be jealous of, and I still feel it. It's just aimed at the chairs."
+    "She sits in the one next to mine. She doesn't take my hand. I think she's afraid that if she does, I'll notice how cold it is and start checking, and checking was the thing that made her think she had to be looked after, and being looked after turned into being the whole afternoon."
     s 1a "Walk home with me?"
-    s "Walk home with me?"
-    s "Walk home with me?"
+    "She asks it once. She hears herself, and she shuts her mouth on the second time."
+    s 1k "Sorry. I was going to say it until you did. That's... that's the old trick. I don't want the trick. I want you to want the walk."
+    "I do walk. That's the part I'll have to live with. She keeps half a step ahead, so I can't see her face, and every so often she touches the pocket where the sweets used to be. It's empty. She left them in the club, next to the capped marker, in case someone came back and was hungry."
+    "No one is coming back. She knows. She left them anyway."
+    call sayori_after("bad")
     call afr_end("Possessive Bad")
     return
 

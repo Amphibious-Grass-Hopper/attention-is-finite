@@ -19,30 +19,26 @@ label yuri_after(kind):
         "That night, in the margin of the book, I find a line in her tiny hand: 'I left the last page blank. I'm going to start filling it in tomorrow. Would you like to help?'"
         "I write 'yes'. The pencil doesn't go through the page this time. It just rests there, and the word looks right."
     elif kind == "dark":
-        scene black
+        scene bg library
         with dissolve_cg
-        "I don't remember leaving the library. I remember that the lamp was green, and that it was warm."
-        "There's a small room, with a window and a desk and a chair. There's a pot of tea on the desk that never seems to go cold. There are books on the walls, and every one of them is a book I'd have liked."
+        "The next day the lamp is on again. She has saved the seat. She has also saved the three seats she hopes I won't use, by putting books on them, gently, as if the books were sleeping."
         show yuri 1a zorder 2 at t11
-        "Yuri's there, as she always is, reading in the other chair. She looks up every few minutes, to check I'm still there, and each time she smiles, as though it's a small surprise."
-        y 1a "Are you comfortable? I can open the window. I can change the book."
-        mc "I'm fine."
-        "It's true. That's the strange part. I don't want for anything. I try to remember what I might have wanted, and I can think of a lot of names, but they've lost their faces, like words repeated too often."
-        "In the corner of the ceiling, very faintly, a pale line runs from wall to wall. It hasn't moved. It doesn't need to."
-        y 1u "You're not sad? I'd understand. I just want you to be sure. It's a very quiet life."
-        "I tell her I'm not sad. It's easy. She's very kind. I stay."
+        y 1a "I can move them. If you want. I put them there so the chairs would look taken, and then I wouldn't have to watch you not choose them."
+        mc "You don't have to keep doing that."
+        y 1u "I do, a little. You offered me a door and then you stayed so still that the door stopped being real. I filled the quiet, because quiet was where you used to decide I was the difficult one and try to fix me."
+        "She takes one book off a chair. She holds it. She puts it back."
+        y 2a "This is the weakness. Not the books. The part where I would rather be your only comfortable place than a person you could leave and come back to."
+        "We read. She turns a page when I do, half a second after, so we stay together. I notice. She notices me notice. She doesn't stop."
     elif kind == "bad":
-        scene black
+        scene bg library
         with dissolve_cg
-        "The club room, in the dark. A single desk lamp. The chair across from me is empty, and the one beside me is empty, and the one beside that."
-        show yuri 1a zorder 2 at t11
-        "Yuri sits very close. She's wearing a cardigan I haven't seen before. She's holding the shoebox on her lap, and it's so full that the lid doesn't close."
-        y 1a "I kept everything. I kept all of it. Look. Your tickets, your pens, the chair you sat in on the first day."
-        "She sets the box down, and lifts out a single slip of paper, and holds it up to the light. I can't read it. It's covered in names, in her small neat writing, and each one has been crossed out, very gently, with a single line."
-        y 2a "I didn't want them to hurt. I only wanted them somewhere safe. It's very quiet where they are."
-        "I listen. She's right. There's no one in the hall, no footsteps, no laughter. Even the radiator has stopped ticking."
-        y 1u "It's only us now. It's what you said you wanted."
-        "I did say that. I remember saying it. I don't remember what I meant."
+        "She brings the shoebox again. The lid still doesn't close."
+        show yuri 1u zorder 2 at t11
+        y 1u "I tried to uncross one. My hand wouldn't. It isn't that I hate them. It's that you said nothing behind us, and I believed you, and belief is a habit I don't know how to break politely."
+        "She reads me a line from the margin, one she wrote before any of this, about a reader who isn't in the room. She goes quiet when she finishes."
+        y 1s "I made the room so small that the reader is always in it. That was supposed to be the happy version. I can't find the page I was saving for anyone else."
+        "Outside, someone laughs in the corridor. She flinches, then looks ashamed of the flinch."
+        y 4a "If they come in, I'll be nice. I'll pour tea. And the whole time I'll be waiting for you to look back at me, and that waiting is the thing that empties me out. You taught me the waiting was worth it. I wish you hadn't been so easy to believe."
     elif kind == "held":
         scene bg library
         with dissolve_cg

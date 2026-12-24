@@ -19,16 +19,17 @@ label monika_after(kind):
         hide natsuki
         "After, in the music corridor, she plays me the tune that turns aside. This time, she lets it turn. It goes somewhere I didn't expect, and she laughs, and says, 'Oh. So that's where it goes.'"
     elif kind == "bad":
-        scene black
-        with dissolve_cg
-        "I do exactly what she says. It's very easy. She's so good at it. Every morning there's a schedule, and every schedule is a kindness, and I follow each one, and I'm never late."
         scene bg club_day
         with dissolve_cg
+        "The next meeting is on the board in her handwriting. Two names. A time. No 'come if you like.'"
         show monika 1a zorder 2 at t11
-        "There are four chairs at the long table. Only two are ever used. Nobody's said anything about the others. I've stopped noticing the empty ones, the way you stop noticing a clock."
-        m 1a "How was your day?"
-        "I tell her. She listens, and nods, and ticks something. It's a good day. It's the same day. I think, at the very edge of a thought, that I've told her this before, and that she'll ask me again tomorrow."
-        "The lock on the door is very quiet. I never hear it turn. I only notice, now and then, that there's a ribbon on her wrist, and that it's green, and that she's smiling."
+        "She has made tea for four and poured two cups. The other two sit on the side, still full. She hasn't thrown them out. Throwing them out would be a decision, and she is trying, now, not to make one more."
+        m 1c "I wrote the note. I said we were using the room for paperwork. It isn't a lie if I do some paperwork."
+        mc "You could tell them to come."
+        m 1d "If they come, I'll host. I'll be wonderful. And I'll watch your eyes to see who you greet first, and I will hate myself for watching, and I will do it anyway. That's the thing you rewarded. The watching. The fixing. The being ahead of the room."
+        "She turns the ruler over in her hands. She doesn't pick up the pen."
+        m 1a "I miss them. I need you to hear that I miss them and I still won't unlock the door, because unlocking it feels like asking you to leave. You let me become the person who would rather miss them."
+        "We drink the two cups. The other two go cold. She washes all four, carefully, and puts them back in a row, and for a moment the row looks like a club. Then she turns the spare chairs to face the wall, so she doesn't have to see them waiting."
     elif kind == "partnership":
         scene bg residential_day
         with dissolve_cg

@@ -106,11 +106,23 @@ label ending_monika_partner:
     return
 
 label ending_monika_bad:
-    show monika 1k zorder 2 at t11
-    m "Best. I know exactly what's best."
-    scene black
+    show monika 1c zorder 2 at t11
+    m "Best. I know exactly what's best. That's the job you kept handing me."
+    "She says it with the club voice. The smile arrives on time. Her hands, on the register, are already holding the ruler."
+    scene bg club_day
     with dissolve_cg
-    "Three names are removed from the register, neatly, with a ruler."
+    play music t2
+    show monika 1a zorder 2 at t11
+    "She doesn't tear the page. She rules a line through three names, slowly, so the line is straight. Sayori. Natsuki. Yuri. She says each one as the ruler passes, which is worse than silence, because she still likes them."
+    m 1d "They'll think I moved the meeting. I'll write them a note that sounds like me. I'm very good at sounding like me."
+    mc "You don't have to do this."
+    m 2b "You spent the route letting me. Every time the room got difficult, you looked at me to make it even. So I made it even. Even, with two people, is a very small sum."
+    "The ruler stops. She could lift it. She looks at the unmarked part of the page, the part where my name is, and her thumb covers it, as if she's afraid the line will keep going out of habit."
+    m 1c "This is the weakness. Not the deleting. The part where I would rather be the only person who knows what you need than one of four girls you might sit with and forget to thank."
+    m 1a "I wanted a real afternoon. I built a timetable around it until the afternoon couldn't move. And you called that love, because it was tidy, and tidy meant you didn't have to choose."
+    "She caps the pen. She doesn't look proud. She looks like someone who has won a vote she was the only one left to count."
+    m 1k "How was your day?"
+    "It's the same question as yesterday. We both hear it. Neither of us laughs. She ticks the box beside it anyway, because an unticked box would mean the day had gone somewhere she didn't plan, and unplanned is where she loses me."
     call monika_after("bad")
     call afr_end("Control")
     return

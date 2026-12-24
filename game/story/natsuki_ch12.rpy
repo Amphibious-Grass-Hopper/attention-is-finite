@@ -16,18 +16,19 @@ label natsuki_after(kind):
         "It isn't a happy ending. It's something better, or at least something truer. She sits down. She takes out a tin. She puts a cupcake on my desk, with a tiny face, and says, 'It's not an apology. It's just... it's for being here.'"
         "I eat it. It's strawberry in the middle."
     elif kind == "bad":
-        scene black
+        scene bg club_day
         with dissolve_cg
-        "The club room's very bright, and very neat. There's a shelf on the far wall, and everything on it has a label. A tin. A jar. A cup. A small card with a name."
-        show natsuki 1a zorder 2 at t11
-        "Natsuki's standing by it, with her hands folded, and the smile she wears when she's sure. She doesn't look sad. She doesn't look angry. She looks like someone who has finally got the shelf right."
-        n 1a "It's much better, isn't it? Everything in its place. Nothing to spill."
-        "I look at the shelf. I look at the cards. On the one nearest me, in tiny neat capitals, there's a word that I know is mine, and under it, a single line: 'KEEP.'"
-        mc "Where is everyone?"
-        n 4c "Who?"
-        "She asks it lightly. I open my mouth, and I know there's a list. I can feel the shapes of it, like the dents in a pillow. But I can't read it."
-        n 1a "Don't worry about it. It's tidy now. There's exactly enough room."
-        "On the wall behind her, the clock has stopped at five past three. Neither of us seems to mind."
+        "Monday, and the shelf is still perfect. That is the problem."
+        show natsuki 1c zorder 2 at t11
+        "She has remade the cupcake. The old one would have been fine. She redid it because fine isn't held in place."
+        n 1c "Don't say it's too much. I already know. I did it again anyway."
+        mc "You could take the labels off."
+        n 1l "If I take them off, things move. Things that move leave. You leave. I worked that out the week you started telling me what the shelf was for."
+        "She sits. She doesn't eat. There are three other cupcakes in the tin, iced and cooling, and no one to give them to. She made them before she remembered."
+        n 5s "I was going to walk them down the corridor. I got as far as the door. Then I thought, if they take one, they'll take the chair, and I only just got the chair to stay."
+        "She pushes the tin toward me, then pulls it back an inch, then hates herself for the inch."
+        n 1g "Eat yours. Leave the rest. I'll throw them out when you're not looking, so it doesn't count as wasting them on nobody."
+        "I eat mine. It's strawberry. It tastes like an apology she won't let herself call an apology, from a girl who learned that needing people was how she got crowded out, and decided the cure was a room with one name in it."
     elif kind == "shelf":
         scene bg club_day
         with dissolve_cg

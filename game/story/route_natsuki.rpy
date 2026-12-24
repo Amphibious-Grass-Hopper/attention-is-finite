@@ -114,20 +114,24 @@ label ending_natsuki_good:
 
 label ending_natsuki_bad:
     show natsuki 1l zorder 2 at t11
-    n "Good. Hold still."
-    scene black
-    with dissolve_cg
-    "The corridor goes first. Then the window. Then whatever was outside the window."
+    n "Good. Then stop moving. If you move, I have to start again."
+    "She isn't angry. She's careful, the way she is with icing, when one wobble ruins the face."
     scene bg club_day
     with dissolve_cg
-    show natsuki 1a zorder 2 at t11
-    "Only two things in the room have edges. Her, and me."
-    n "See? No clutter."
-    mc "What day is it?"
-    n 4c "I threw those out."
-    call afr_crack("THERE IS EXACTLY ENOUGH ROOM.")
+    play music t2
+    show natsuki 1c zorder 2 at t11
+    "The others aren't thrown out. That's what I expected, and it would have been easier. They're just not in the room. Their things are. She has put every one of them on the shelf, with a label, in handwriting that tries very hard to be neat and still shakes on the capitals."
+    n 1g "Sayori's sweets. Yuri's bookmark. Monika's marker. If they're labelled, nobody can say I lost them. If they're labelled, they have a place, and the place isn't next to you."
+    mc "You didn't have to."
+    n 4b "You told me to hold still. Or you spent the week deciding where I stood and calling it looking after me. I stopped being able to tell."
+    "She puts a cupcake on the desk. The cat face is perfect. She hates that it's perfect. I can see it in the way she won't look at it."
+    n 1l "I used to leave a gap. For when somebody came. Then somebody came, and it was you, and the gap filled up, and I thought if I kept everything else exactly where I put it, you couldn't be moved either."
+    n 5s "That's the stupid part. I know it's stupid. I did it anyway, because the last time I didn't hold on, people put their jars on my shelf and smiled like I should be grateful for the company."
+    "Her arms are folded so tightly I can see the mark of her own fingers."
+    n 1c "There's exactly enough room now. That's what I wanted. Say it back, so I know I won."
+    "I don't know how to say she won the wrong thing. She is waiting with her chin up, and the chin is trembling, and if I tell her the room is too small she will hear it as me leaving."
+    "So I sit in the left-hand chair, the one she pointed at, and the label with my name on it stays where she stuck it, and neither of us peels it off."
     call natsuki_after("bad")
-    n "Here. Your one's on the left."
     call afr_end("Control")
     return
 
