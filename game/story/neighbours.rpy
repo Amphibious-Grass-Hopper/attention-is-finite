@@ -178,7 +178,7 @@ label nb_resident_monika:
 label nb_street:
     python:
         nb_street_count += 1
-        nb_worst = max(girls, key=lambda g: neglect.get(g, 0))
+        nb_worst = afr_most_neglected()
         nb_wl = neglect.get(nb_worst, 0)
     scene bg residential_day
     with dissolve_scene_full

@@ -8,6 +8,9 @@
 # Insults stay on character flaws and how each girl comes across. They never use a girl's family,
 # her illness or her self-harm as a weapon.
 
+# One interruption per club afternoon. Those afternoons are Act 1 days 1, 2, 3, 7 and 8.
+# Day 5 is text messages, so nobody can walk in. Five is the real maximum.
+define int_cap = 5
 default int_total = 0
 default int_today = False
 default int_choice = None
@@ -890,17 +893,23 @@ init python:
         return neglect.get(g, 0) + max(0, (attention[current] - attention[g]) // 3)
 
     def int_candidate(current):
-        if int_today or int_total >= 6:
+        if int_today or int_total >= int_cap:
             return None
-        best, best_lv = None, 1
+        # Level has to clear 1. A tie at that level is a random girl, not whoever is first in the list.
+        eligible = []
+        best_lv = 1
         for g in girls:
             if g == current or g in visited:
                 continue
             lv = int_level(g, current)
             if lv > best_lv:
-                best, best_lv = g, lv
-        if best is None:
+                best_lv = lv
+                eligible = [g]
+            elif lv == best_lv and lv > 1:
+                eligible.append(g)
+        if not eligible:
             return None
+        best = renpy.random.choice(eligible)
         if renpy.random.random() < min(0.9, 0.18 * best_lv):
             return best
         return None

@@ -25,6 +25,8 @@ label monika_ch8:
     "Monika turns to look at her. Yuri shrinks. It's not an unkind look. It's not a look at all. It's the absence of the usual one."
     m 1d "Everyone. Please. I just need to... one minute."
     "She puts the poems down, very precisely, in a straight line. She sets the pen on top. She squares it."
+    if nb_monika_resident:
+        "I think of a man at the bus stop who has never heard her finish the piece. I don't say so. She would hate that I had been on that road at all."
     "And then she keeps going. She straightens the pen, and the line of poems, and the stapler, and a mug that isn't hers. She moves faster. Her hands start to shake and she tucks them behind her."
     m 2b "I had it all worked out. I had it organised, and I had it in the right order, and I don't understand why it won't, why, it should have been fine, I did the sheet, I made it equal, I made it FAIR."
     "Her voice cracks at the last word. She puts a hand over her mouth, as if she could take it back."

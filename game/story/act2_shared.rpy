@@ -213,6 +213,20 @@ label relationship_journal:
             j_lines.append("There was an argument that wasn't about a poem. I didn't write down who started it.")
         if int_wounds:
             j_lines.append("Someone said a thing that can't be put back. I didn't copy it onto the page.")
+        if nb_sayori_told:
+            j_lines.append("Mrs Ishida watches the lamp in the evening. I wrote it down so I would remember the street is watching too.")
+        if nb_natsuki_adult:
+            j_lines.append("I said I would tell a teacher what I was told about Natsuki. I wrote the promise, not the guess.")
+        elif nb_natsuki_heard:
+            j_lines.append("Someone on Natsuki's street hears the green door. I haven't told anyone who could do more than listen.")
+        if nb_yuri_neighbour:
+            j_lines.append("The woman next door keeps asking Yuri in. She keeps thanking her and taking nothing. I didn't write the woman's name where Yuri might see it.")
+        if nb_monika_resident:
+            j_lines.append("A man on Monika's road has never heard the piece end. I didn't write the bar.")
+        if daichi_confronted:
+            j_lines.append("I told Daichi I saw him. The page doesn't have his answer. I already know it.")
+        elif daichi_seen:
+            j_lines.append("I saw the corridor. I picked up the book. I didn't say his name.")
     $ j_i = 0
     while j_i < len(j_lines):
         $ j_line = j_lines[j_i]

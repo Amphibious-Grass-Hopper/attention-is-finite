@@ -8,6 +8,15 @@ init python:
         top = max(neglect.values())
         return renpy.random.choice([g for g in girls if neglect[g] == top])
 
+    def afr_most_neglected_except(skip):
+        # The school alerts are about someone other than the girl you are already with.
+        # Drop her before the tie, or a tie can pick her and then throw the alert away.
+        pool = [g for g in girls if g != skip]
+        if not pool:
+            return None
+        top = max(neglect[g] for g in pool)
+        return renpy.random.choice([g for g in pool if neglect[g] == top])
+
     def afr_least_attended():
         low = min(attention.values())
         return renpy.random.choice([g for g in girls if attention[g] == low])
@@ -87,7 +96,9 @@ label fc_outgoing:
         student_outgoing "Hang on, didn't you use to hang around with [lg]? Not judging. Okay, I'm judging a tiny bit."
         "It's a joke, and it lands somewhere that isn't funny. He doesn't seem to notice."
     student_outgoing "I'm sure about everything. I'm usually wrong, but I'm completely sure."
-    if daichi_seen and route == "yuri":
+    if daichi_confronted and route == "yuri":
+        "He goes off through the bunting with his arms in the air. Everyone he passes lights up. I told him I saw what he did. He is still the one they wave at."
+    elif daichi_seen and route == "yuri":
         "He goes off through the bunting with his arms in the air. Everyone he passes lights up. I think about the corridor, and the foot on the book, and I feel the smile go out of my face."
     else:
         "He goes off through the bunting with his arms in the air, and I'm still smiling after he's gone."
@@ -168,8 +179,10 @@ label fc_artistic:
     "He shows me a corner of the page and then folds it away. I catch a pencil outline of my own shoulders, and four lines, standing very straight, behind them."
     $ fv = favourite()
     $ lo = afr_least_attended()
-    if fv != lo:
+    if attention[fv] > attention[lo]:
         student_artistic "The closest one is drawn so dark it's gone through the paper. The furthest one I could hardly finish. It's [afr_gname[fv]], isn't it? The dark one. I don't know why I know."
+    else:
+        student_artistic "I tried to make one of them darker. The pencil wouldn't. They're all the same weight."
     $ afr_cameo_hide("student_artistic")
     return
 
@@ -257,9 +270,9 @@ label school_daichi:
 label school_mio:
     "The stairs are quieter than the corridor. Mio is on the landing with her lunchbox in both hands, as if she came up and then forgot why."
     $ afr_cameo("student_shy", "uniform", "neutral", "center")
-    $ sd_neg = afr_most_neglected()
-    $ sd_negn = afr_gname[sd_neg]
-    if neglect[sd_neg] >= 2 and sd_neg != route:
+    $ sd_neg = afr_most_neglected_except(route)
+    if sd_neg and neglect[sd_neg] >= 2:
+        $ sd_negn = afr_gname[sd_neg]
         student_shy "Um. Sorry. I keep seeing [sd_negn] on her own. I didn't know if you knew. You probably know. Sorry."
         "She says it to the lunchbox more than to me. I don't have an answer that isn't an excuse."
     else:
@@ -300,8 +313,8 @@ label school_later:
         "He says it like a joke. He doesn't laugh after it. He bumps my shoulder and goes, already waving at someone who isn't me."
         $ afr_cameo_hide("student_outgoing")
     else:
-        $ sd_neg = afr_most_neglected()
-        if neglect[sd_neg] >= 2 and sd_neg != route:
+        $ sd_neg = afr_most_neglected_except(route)
+        if sd_neg and neglect[sd_neg] >= 2:
             "Mio is on the same landing as before, with the same lunchbox, as if the stairs have been holding her place."
             $ afr_cameo("student_shy", "uniform", "sad", "center")
             $ sd_negn = afr_gname[sd_neg]

@@ -10,6 +10,8 @@ label sayori_ch8:
     "Monday, and her desk is empty. It's not that she's late. Sayori's never been late for anything in her life that didn't involve a bus or a bed. The empty chair is just sitting there, tucked in, being quiet."
     "I check my phone under the desk. Nothing since last night, when she sent a single picture of a cloud, and the word 'hi'."
     "I looked at that picture for a long time. It was a perfectly ordinary cloud. I couldn't tell you why it made my chest feel tight."
+    if nb_sayori_told:
+        "I think of the lamp in her window, and of Mrs Ishida looking for it. I didn't look last night. I should have."
     show natsuki 1c zorder 2 at t11
     "At break Natsuki walks over to my desk and stands there, arms folded, frowning at a spot just past my shoulder. It takes me a moment to understand she's come to ask me something."
     n 1c "Is she sick?"

@@ -6,6 +6,7 @@ If those rules change, change this file in the same commit.
 """
 import random
 import sys
+from pathlib import Path
 
 GIRLS = ["sayori", "natsuki", "yuri", "monika"]
 
@@ -21,7 +22,49 @@ def most_neglected(neglect, rng):
     return rng.choice([g for g in GIRLS if neglect[g] == top])
 
 
-def journal_about(attention, neglect, noticed, ignored, route, left_girls, left_state, sv_seen, yw, nw, sw, mw, int_walked=None, int_total=0, int_wounds=0):
+def int_level(girl, current, neglect, attention):
+    return neglect.get(girl, 0) + max(0, (attention[current] - attention[girl]) // 3)
+
+
+def int_candidate(current, visited, neglect, attention, int_today, int_total, rng, cap=5):
+    """Mirror of int_candidate. A tie at the top level is random. Level must clear 1."""
+    if int_today or int_total >= cap:
+        return None
+    eligible = []
+    best_lv = 1
+    for girl in GIRLS:
+        if girl == current or girl in visited:
+            continue
+        level = int_level(girl, current, neglect, attention)
+        if level > best_lv:
+            best_lv = level
+            eligible = [girl]
+        elif level == best_lv and level > 1:
+            eligible.append(girl)
+    if not eligible:
+        return None
+    best = rng.choice(eligible)
+    if rng.random() < min(0.9, 0.18 * best_lv):
+        return best
+    return None
+
+
+def street_worst(neglect, rng):
+    top = max(neglect[g] for g in GIRLS)
+    return rng.choice([g for g in GIRLS if neglect[g] == top])
+
+
+def school_alert(neglect, route, rng):
+    pool = [g for g in GIRLS if g != route]
+    top = max(neglect[g] for g in pool)
+    return rng.choice([g for g in pool if neglect[g] == top])
+
+
+def artist_has_contrast(attention):
+    return max(attention.values()) > min(attention.values())
+
+
+def journal_about(attention, neglect, noticed, ignored, route, left_girls, left_state, sv_seen, yw, nw, sw, mw, int_walked=None, int_total=0, int_wounds=0, nb_sayori_told=False, nb_natsuki_adult=False, nb_natsuki_heard=False, nb_yuri_neighbour=False, nb_monika_resident=False, daichi_confronted=False, daichi_seen=False):
     lines = []
     top = max(attention.values()) if attention else 0
     high = [g for g in GIRLS if attention.get(g, 0) == top and top > 0]
@@ -50,6 +93,20 @@ def journal_about(attention, neglect, noticed, ignored, route, left_girls, left_
         lines.append("interrupt")
     if int_wounds:
         lines.append("wound")
+    if nb_sayori_told:
+        lines.append("ishida")
+    if nb_natsuki_adult:
+        lines.append("teacher")
+    elif nb_natsuki_heard:
+        lines.append("kenji")
+    if nb_yuri_neighbour:
+        lines.append("emi")
+    if nb_monika_resident:
+        lines.append("watanabe")
+    if daichi_confronted:
+        lines.append("confronted")
+    elif daichi_seen:
+        lines.append("witnessed")
     return lines
 
 
@@ -241,6 +298,63 @@ def main():
         int_walked=["yuri"], int_total=1, int_wounds=1,
     )
     check("walkout" in fought and "interrupt" in fought and "wound" in fought, "notebook missed a real argument: %s" % fought)
+    remembered = journal_about(
+        {g: 1 for g in GIRLS}, {g: 0 for g in GIRLS}, 0, 0, "yuri", [], {}, [], [], [], [], [],
+        nb_natsuki_adult=True, nb_natsuki_heard=True, daichi_confronted=True, daichi_seen=True,
+        nb_sayori_told=True, nb_yuri_neighbour=True, nb_monika_resident=True,
+    )
+    check("teacher" in remembered and "kenji" not in remembered, "the teacher promise lost to the earlier rumour")
+    check("confronted" in remembered and "witnessed" not in remembered, "confronting Daichi was stored as only watching")
+    check("ishida" in remembered and "emi" in remembered and "watanabe" in remembered, "a neighbour was forgotten: %s" % remembered)
+
+    flat = {g: 4 for g in GIRLS}
+    attn0 = {g: 0 for g in GIRLS}
+    interrupters = set()
+    for seed in range(80):
+        pick = int_candidate("natsuki", [], flat, attn0, False, 0, random.Random(seed))
+        if pick:
+            interrupters.add(pick)
+    check(interrupters == {"sayori", "yuri", "monika"}, "an interruption tie left someone out: %s" % interrupters)
+    without_sayori = set()
+    for seed in range(80):
+        pick = int_candidate("sayori", [], flat, attn0, False, 0, random.Random(seed))
+        if pick:
+            without_sayori.add(pick)
+    check(without_sayori == {"natsuki", "yuri", "monika"}, "excluding Sayori still biased the tie: %s" % without_sayori)
+    higher = dict(flat)
+    higher["yuri"] = 9
+    strict = {int_candidate("sayori", [], higher, attn0, False, 0, random.Random(seed)) for seed in range(25)}
+    strict.discard(None)
+    check(strict == {"yuri"}, "a higher interruption level did not win: %s" % strict)
+    blocked = int_candidate("sayori", [], higher, attn0, False, 5, random.Random(1))
+    check(blocked is None, "the fifth interruption did not close the cap")
+
+    street = {street_worst(flat, random.Random(seed)) for seed in range(40)}
+    check(street == set(GIRLS), "a street tie always chose %s" % street)
+    uneven = dict(flat)
+    uneven["monika"] = 8
+    check(all(street_worst(uneven, random.Random(seed)) == "monika" for seed in range(10)), "the street ignored the highest neglect")
+
+    school = {school_alert(flat, "sayori", random.Random(seed)) for seed in range(30)}
+    check("sayori" not in school and school == {"natsuki", "yuri", "monika"}, "the school alert could still hide a tied girl: %s" % school)
+    split = {"sayori": 1, "natsuki": 1, "yuri": 4, "monika": 4}
+    school_high = {school_alert(split, "sayori", random.Random(seed)) for seed in range(20)}
+    check(school_high == {"yuri", "monika"}, "the school alert missed a real tie: %s" % school_high)
+
+    check(not artist_has_contrast({g: 3 for g in GIRLS}), "equal attention still looked like a favourite")
+    check(artist_has_contrast({"sayori": 4, "natsuki": 4, "yuri": 1, "monika": 1}), "a real gap was treated as a tie")
+
+    root = Path(__file__).resolve().parents[1]
+    for girl in GIRLS:
+        chapter = (root / "game" / "story" / ("%s_ch6.rpy" % girl)).read_text()
+        check("call side_visit" in chapter, "%s chapter 6 does not call side_visit" % girl)
+    interrupts = (root / "game" / "story" / "interrupts.rpy").read_text()
+    check("define int_cap = 5" in interrupts and "int_total >= int_cap" in interrupts, "the interruption cap is not the five club afternoons")
+    street_src = (root / "game" / "story" / "neighbours.rpy").read_text()
+    check("nb_worst = afr_most_neglected()" in street_src and "max(girls, key=" not in street_src, "the street still breaks ties by list order")
+    school_src = (root / "game" / "story" / "students.rpy").read_text()
+    check("afr_most_neglected_except(route)" in school_src, "the school alert still picks before it filters")
+    check('if attention[fv] > attention[lo]' in school_src, "the festival drawing still treats a tie as a favourite")
 
     if problems:
         print("%d problem(s):" % len(problems))

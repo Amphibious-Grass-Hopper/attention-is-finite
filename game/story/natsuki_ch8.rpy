@@ -9,6 +9,10 @@ label natsuki_ch8:
     with dissolve_scene_full
     play music t8
     "She isn't at school on Friday. Nobody says anything. Sayori looks at the empty desk and then away; Yuri's hand moves to her cup and stops. Monika marks something on her clipboard, very briefly, and doesn't look up."
+    if nb_natsuki_adult:
+        "I already told a teacher the things I was sure of. Standing here, that promise feels smaller than the empty desk."
+    elif nb_natsuki_heard:
+        "Kenji told me what the walls hear. I still haven't told anyone who could do more than listen, and the empty desk makes that feel like a choice."
     "I send three messages. The first says 'You okay?' The second says 'No pressure.' The third says nothing at all. It's a picture of a duck."
     "Nothing comes back. At four o'clock I go to the canal. I don't know why. I think I'm hoping I'll find her feeding the ducks."
     "She isn't there. But on the bench with the plaque, wrapped in a plastic bag, there's a battered paperback I recognise. It's Volume Two. There's a note tucked in, in red pen: 'DON'T LOOK FOR ME.'"

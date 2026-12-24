@@ -10,12 +10,13 @@ Read this before the dated notes below. If an older note disagrees with this sec
 - Leaving someone abruptly costs one attention point, once, on top of the neglect in the leaving scene. Later chapters do not take that point again. A gentle leaving does not take it.
 - Monika's pull is unchanged. If a switch happens on the chapter where she would have steered you, she can still do it on the repeated pass, with the new girl.
 - `yw`, `nw`, `sw` and `mw` start empty, and the poem counters start at zero. Skipping a girl's chapter 4 does not crash her reply poem or her festival chapter. If she kept two of your words, the festival can mention both. It does not quote a word you never chose.
-- The notebook does not show the numbers. It mentions a girl, a leaving, a poem line, a walk-out or an argument only when that thing happened.
-- Daichi, Mio and Hiro each stop the MC once, on chapters 3, 5 and 7. On chapter 9 one of them notices whether someone was left, whether someone is still alone, or whether nothing seems to have moved.
-- A corridor visit can be any of the other three girls, weighted by neglect. Each girl gets it once, and the scene is hers, not a shared one with the name swapped.
+- The notebook does not show the numbers. It mentions a girl, a leaving, a poem line, a walk-out, an argument, a neighbour, or Daichi only when that thing happened.
+- Daichi, Mio and Hiro each stop the MC once, on chapters 3, 5 and 7. On chapter 9 one of them notices whether someone was left, whether someone is still alone, or whether nothing seems to have moved. Mio and the chapter 9 follow-up pick the most neglected girl who is not the current route, so a tie with the route does not hide the other girl.
+- A corridor visit can be any of the other three girls, weighted by neglect. Each girl gets it once, and the scene is hers, not a shared one with the name swapped. It is called from each route's own chapter 6, not from the old fallback labels.
 - The first time you join a route after chapter 1, there is one short memory of the weeks you skipped. It does not play those chapters and it does not change the chapter number. It does not happen again for that girl.
-- A classroom tie no longer always picks Sayori. It uses `afr_most_neglected()`.
-- Checked in this workspace on 23 December: `python tools/quickcheck.py` (0 problems) and `python tools/playtest_harness.py` (passed). Ren'Py lint is recorded under Testing. A route has not been played in a window.
+- A tie no longer always picks Sayori. Lessons, the street, and who interrupts all choose at random among the girls who are equally worst off. The festival drawing only names a favourite when her attention is actually higher.
+- An interruption can happen once on each club afternoon: Act 1 days 1, 2, 3, 7 and 8. Day 5 is messages, so nobody walks in. `int_cap` is 5, which is the real maximum.
+- Checked in this workspace on 24 December: `python tools/quickcheck.py` (0 problems) and `python tools/playtest_harness.py` (passed, including the tie-breaks, the interruption cap and the chapter 6 corridor calls). Ren'Py lint is recorded under Testing. A route has not been played in a window.
 
 The dated sections under this one are the history. Do not treat a "still to do" line in them as current if this section already says the work exists.
 
@@ -150,7 +151,7 @@ The user builds a ZIP with Build Distributions, then the Mac friend extracts it 
 - Interruptions are in `interrupts.rpy`. Neighbour scenes are in `neighbours.rpy`. There is no separate "club room changes state" system yet.
 
 ## Neglect interruptions and insults (interrupts.rpy)
-- In `club_hub`, after you pick a girl, the most neglected *other* girl may cut in (once per hub, max 6 per game). Chance and intensity come from `neglect` plus the attention gap.
+- In `club_hub`, after you pick a girl, the most neglected *other* girl may cut in (once per hub, and only on a club afternoon). Chance and intensity come from `neglect` plus the attention gap. A tie is random. `int_cap` in `interrupts.rpy` is 5: days 1, 2, 3, 7 and 8. Day 5 is texts and does not interrupt.
 - Intensity: level 2-3 tense, 4+ argument (`audio.t7`), 5+ deep insults, 6+ distorted `audio.t7g`, glitched text, the meter flashing.
 - Deep insults are in `jl_deep` (3 per ordered pair). `jl_pick(a, b, deep)` also feeds the tier-3 jealousy spike in `jealousy.rpy`.
 - Insult rule: character flaws and how each girl comes across only. Never a girl's family, illness or self-harm.

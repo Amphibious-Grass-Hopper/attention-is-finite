@@ -366,8 +366,10 @@ label d4_lunch:
     "The paper is folded small. No name on the outside."
     "It's a list, in small neat writing."
     "S: [attention['sayori']]. N: [attention['natsuki']]. Y: [attention['yuri']]. M: [attention['monika']]."
-    if attention["monika"] >= attention["yuri"]:
+    if attention["monika"] > attention["yuri"]:
         "The last number has been crossed out and made bigger, then crossed out again."
+    elif attention["monika"] == attention["yuri"]:
+        "The last two numbers are the same. Someone has drawn a line between them, and then rubbed it out."
     else:
         "Under the last number, someone has written: that's fine."
     menu:

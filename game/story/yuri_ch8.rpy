@@ -10,6 +10,8 @@ label yuri_ch8:
     "The festival rehearsal is in the main hall, and the main hall is full. Every club in the school is there, with their banners and their drums and their laminated schedules, and all of them seem to be talking at once."
     "The noise is a solid thing. It presses on my ears and rolls along the floor, and every few seconds somebody shrieks, or a door slams, or a chair goes over. I lose Yuri almost at once."
     "I find her by the stage steps, with her back to the wall. She's holding her script with both hands, and she isn't looking at it. Her eyes are fixed on the middle distance, a little too wide."
+    if nb_yuri_neighbour:
+        "I think of the woman next door, who keeps asking her in for tea. I don't say it. Yuri doesn't know she's being watched, and this hall is not the place to tell her."
     show yuri 1u zorder 2 at t11
     "She's standing very straight, and very still. Her lips are moving, I think, counting something. Her knuckles are white."
     mc "Yuri?"
