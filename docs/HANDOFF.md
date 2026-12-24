@@ -187,3 +187,10 @@ The user builds a ZIP with Build Distributions, then the Mac friend extracts it 
 - `afr_alt_clear` now puts the template sprite back, in the same pose and position it had before `afr_alt`.
 - `side_visit(True)` is now also called in Natsuki, Yuri and Monika chapter 6 (only Sayori's did before). `persp_sayori_ch3` and `persp_yuri_monika9` now branch on what the player did.
 - Not yet run in the real game. Random playthroughs (30 runs) cover every new scene.
+
+## Poems that match their reactions (poem_gloss.rpy, girl_poems.rpy, girl_poems_data.rpy)
+- Class exercise and poem game: what a girl says about a line now comes from `afr_gloss` in `poem_gloss.rpy`. It is keyed by the stem (morning, pocket, desk, rooms, and so on) and is true for any of that girl's four words, so it is always about the subject of the line and never about a word the player did not pick. The poem game can also quote a second line when she owns two. The picks carry their stem (`pg_picks` entries have four fields now).
+- Girl poems: `afr_gpoems` in `girl_poems_data.rpy` holds 4 poems per girl (16). Each has the poem, two quoted lines (`q1`, `q2`), a lead-in, an MC thought, her comment, and three replies (the quoted line, "it's good", "what's it about"). `init 5` in `girl_poems.rpy` stops the game from starting if a quoted line is not in its poem or an expression code is invalid.
+- `girl_poem_event(g)` runs in `act2_driver` before a chapter: from chapter 2, 35% chance, at most 4 per game. `afr_gp_girl()` picks the girl (not girls you have left; neglected girls and the route girl are likelier). `afr_gp_pick(g)` never repeats a poem until all four have been shared. State: `gp_events`, `gp_seen`, `gp_last` (reset in `script.rpy`).
+- To add a poem: add a dict to her list. Check `q1` and `q2` are exact lines, and write every reply about that poem.
+- Act 1 also has two girl-poem moments: `call act1_poem_slot` after the Day 4 festival talk and after the Day 7 jealousy spike. They pick the girl by neglect only (no route bonus in Act 1) and are counted in `gp_act1`, so Act 2 still gets up to four of its own.

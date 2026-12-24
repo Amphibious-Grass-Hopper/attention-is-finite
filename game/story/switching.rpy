@@ -75,6 +75,10 @@ label act2_driver:
                 call mini_lesson("act2")
             if act2_ch >= 3 and nb_street_count < 4 and renpy.random.random() < 0.3:
                 call nb_street
+            if act2_ch >= 2 and gp_events - gp_act1 < 4 and renpy.random.random() < 0.35:
+                $ gp_who = afr_gp_girl()
+                if gp_who:
+                    call girl_poem_event(gp_who)
             if act2_ch in (3, 5, 7) and act2_ch not in school_seen:
                 call school_day(act2_ch)
             if act2_ch == 9 and 9 not in school_seen:

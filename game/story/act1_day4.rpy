@@ -9,6 +9,7 @@ label act1_day4:
     "Friday. I checked three times on the way here, and each time the date seemed to be right. That should have been reassuring."
     call d4_lunch
     call d4_festival_talk
+    call act1_poem_slot
 
     scene bg club_day
     with wipeleft_scene

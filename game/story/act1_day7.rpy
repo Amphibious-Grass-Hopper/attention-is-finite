@@ -102,6 +102,7 @@ label act1_day7:
     call club_hub(7, 2, "Festival practice. Who do I help first?")
     $ d7_first = visited[0]
     call jealousy_spike(d7_first, None, "day7")
+    call act1_poem_slot
 
     scene bg club_day
     with wipeleft_scene

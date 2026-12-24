@@ -120,6 +120,7 @@ label afr_class_exercise(day):
     call screen afr_wordpick(1, 1, ce_entry[0], ce_opts, [], "Finish the line")
     $ ce_pick = ce_opts[_return]
     $ ce_quote = ce_entry[0].replace("___", ce_pick[0])
+    $ ce_prompt = ce_entry[0]
     $ ce_girl = ce_pick[1]
     $ afr_cameo("english_teacher", "uniform", "happy", "right")
     english_teacher "Thank you. Hold on to that one."
@@ -136,49 +137,61 @@ label afr_class_exercise(day):
 
 label ce_react_sayori:
     show sayori 4a zorder 2 at t11
+    $ ce_gl = afr_gloss_for("sayori", ce_prompt)
     $ ce_v = renpy.random.randint(1, 3)
     if ce_v == 1:
         s 4a "Hehe. '[ce_quote]' I'd have said that. Almost."
     elif ce_v == 2:
-        s 1k "'[ce_quote]' Oh, that's nice. That's the kind of line you can keep in your pocket."
+        s 1k "'[ce_quote]' Oh, that's nice. That's a line you can keep in your pocket."
     else:
-        s 4r "I like it! Do it again, but sillier."
+        s 4r "'[ce_quote]' I like it! Say it again, a bit slower."
+    if ce_gl:
+        s 1a "[ce_gl]"
     hide sayori
     return
 
 label ce_react_natsuki:
     show natsuki 1c zorder 2 at t11
+    $ ce_gl = afr_gloss_for("natsuki", ce_prompt)
     $ ce_v = renpy.random.randint(1, 3)
     if ce_v == 1:
         n 5s "'[ce_quote]' ...Fine. That's not bad. Don't make a face about it."
     elif ce_v == 2:
-        n 1c "Tch. That's the one I'd have picked. Don't get cocky."
+        n 1c "'[ce_quote]' Tch. Okay. That's the one I'd have picked. Don't get cocky."
     else:
-        n 4b "It's okay! For an off-the-cuff thing. It's okay."
+        n 4b "'[ce_quote]' It's okay! For something off the cuff. It's okay."
+    if ce_gl:
+        n 1c "[ce_gl]"
     hide natsuki
     return
 
 label ce_react_yuri:
     show yuri 1a zorder 2 at t11
+    $ ce_gl = afr_gloss_for("yuri", ce_prompt)
     $ ce_v = renpy.random.randint(1, 3)
     if ce_v == 1:
-        y 1u "'[ce_quote]' Oh. I like that, I think. It stays in the room after you say it."
+        y 1u "'[ce_quote]' Oh. I like that, I think. It stays in the room after you've said it."
     elif ce_v == 2:
-        y 2a "Um, that was... really good, actually. Sorry. I didn't mean to stare."
+        y 2a "'[ce_quote]' Um, that was really good, actually. Sorry. I didn't mean to stare."
     else:
-        y 1a "That's the sort of line I'd write down. If I weren't so shy about it."
+        y 1a "'[ce_quote]' That's the sort of line I'd write down. If I weren't so shy about it."
+    if ce_gl:
+        y 1u "[ce_gl]"
     hide yuri
     return
 
 label ce_react_monika:
     show monika 1a zorder 2 at t11
+    $ ce_gl = afr_gloss_for("monika", ce_prompt)
     $ ce_v = renpy.random.randint(1, 3)
     if ce_v == 1:
         m 2b "'[ce_quote]' Mm. Clean. You've got a good ear."
     elif ce_v == 2:
-        m 1a "Lovely. Say it again slower, so we can all hear the ending."
+        m 1a "'[ce_quote]' Lovely. Say it again slower, so we can all hear the ending."
     else:
-        m 1k "That's exactly the sort of line I was hoping you'd pick."
+        m 1k "'[ce_quote]' That's exactly the sort of line I was hoping you'd pick."
+    if ce_gl:
+        m 1a "[ce_gl]"
     hide monika
     return
 
@@ -204,7 +217,7 @@ label afr_poem_game(day):
         $ pg_pick = pg_opts[_return]
         $ pg_line = pg_entry[0].replace("___", pg_pick[0])
         $ pg_lines.append(pg_line)
-        $ pg_picks.append((pg_line, pg_pick[0], pg_pick[1]))
+        $ pg_picks.append((pg_line, pg_pick[0], pg_pick[1], pg_entry[0]))
         python:
             if pg_pick[1]:
                 pg_tally[pg_pick[1]] += 1
@@ -226,10 +239,17 @@ label afr_poem_game(day):
             attend(pg_second, 1)
         noticed += pg_glitch
         pg_mine = [p for p in pg_picks if p[2] == pg_top]
+        pg_quote2 = ""
         if pg_mine:
-            pg_quote = renpy.random.choice(pg_mine)[0]
+            pg_first = renpy.random.choice(pg_mine)
+            pg_quote = pg_first[0]
+            pg_prompt = pg_first[3]
+            pg_rest = [p for p in pg_mine if p is not pg_first]
+            if pg_rest:
+                pg_quote2 = renpy.random.choice(pg_rest)[0]
         else:
             pg_quote = renpy.random.choice(pg_lines)
+            pg_prompt = ""
     scene bg club_day
     with dissolve_scene_full
     if pg_tally[pg_top] > 0:
@@ -241,85 +261,88 @@ label afr_poem_game(day):
         "Nobody mentions the lines I didn't mean to write. I'm not sure whether that's kindness or whether they just can't see them."
     return
 
-# Reactions only ever quote a line the player actually picked for that girl.
+# Reactions only ever quote a line the player actually picked for that girl, and what she says about it
+# comes from poem_gloss.rpy, so it is about the subject of that line.
 label pg_react_sayori:
     show sayori 1a zorder 2 at t11
+    $ pg_gl = afr_gloss_for("sayori", pg_prompt)
     $ pg_v = renpy.random.randint(1, 3)
     if pg_v == 1:
         "Sayori leans over my shoulder before I've put the pen down, chin nearly on my arm."
-        s 4r "'[pg_quote]' Ooh. I love that one."
-        "She reads it again, more slowly, and her smile goes small and careful."
-        s 1x "It's kind of... quiet, though. Is that okay to say?"
-        mc "I think so."
-        "I'm not sure whether I wrote something sad, or whether she's showing me where she lives."
+        s 4r "'[pg_quote]' Ooh. That's the one I stopped on."
     elif pg_v == 2:
         "Sayori takes the page with both hands, as if it might be warm."
-        s 1k "'[pg_quote]' That's the one I'd have picked, you know. If I'd been picking for you."
-        "She says it lightly. I think she wants me to say something back, and I don't know what, so I say thanks."
+        s 1k "'[pg_quote]' That's the line I'd have picked, if I'd been picking for you."
     else:
         "Sayori reads it standing up, swaying a bit, humming without noticing."
         s 4a "Hehe. '[pg_quote]' I'm going to say that one in my head all day."
-        s 1l "Don't tell anyone. It's mine now. A little bit."
+    if pg_gl:
+        s 1k "[pg_gl]"
+    if pg_quote2:
+        s 1a "And then '[pg_quote2]' underneath it. Those two sit well together."
+    "She reads it once more, quietly. I can't tell whether I wrote something light, or whether she's showing me where she lives."
     hide sayori
     return
 
 label pg_react_natsuki:
     show natsuki 1c zorder 2 at t11
+    $ pg_gl = afr_gloss_for("natsuki", pg_prompt)
     $ pg_v = renpy.random.randint(1, 3)
     if pg_v == 1:
         "Natsuki snatches the page, reads it with her lips pressed together, and then holds it at arm's length as if it might bite."
-        n 4b "It's... not terrible. Don't let it go to your head."
-        "She turns slightly pink and hands it back a bit too quickly."
-        n 5s "'[pg_quote]' Whatever. It's fine. It's a good line."
-        "I can't tell whether she's praising it or warning me not to ask."
+        n 5s "'[pg_quote]' Whatever. It's... not terrible. Don't let it go to your head."
     elif pg_v == 2:
         "Natsuki reads it twice, frowning, then once more with the frown getting smaller."
         n 1c "'[pg_quote]' Hmph. Okay. That one I'll give you."
-        n 1l "Just one. Don't start thinking you're good at this."
     else:
         "Natsuki doesn't take the page. She leans in and reads it where it lies, one finger tracing the lines."
         n 4w "Don't look at me. Look at the paper. ...'[pg_quote]' Yeah. That's good."
-        "She straightens up with her arms folded, looking anywhere but at me."
+    if pg_gl:
+        n 1c "[pg_gl]"
+    if pg_quote2:
+        n 4b "And '[pg_quote2]'. That's the other one I liked. Just so you know it's not a fluke."
+    "She straightens up with her arms folded, looking anywhere but at me. I get the feeling she'd already decided before she read it."
     hide natsuki
     return
 
 label pg_react_yuri:
     show yuri 1a zorder 2 at t11
+    $ pg_gl = afr_gloss_for("yuri", pg_prompt)
     $ pg_v = renpy.random.randint(1, 3)
     if pg_v == 1:
         "Yuri asks if she can read it, so quietly that I almost miss it. When I nod, she holds the page with both hands, the way you'd hold something that might spill."
         y 2a "Oh. Um. '[pg_quote]' That line is... leaning, I think. In a good way."
-        y 1u "Sorry. It's good. I mean, it's really good. It sounds like someone listening for a door."
-        "She reads it a second time without being asked, and I realise she's gone a little pale."
     elif pg_v == 2:
         "Yuri reads it at the edge of the table, a hand half-raised to her mouth."
         y 1u "'[pg_quote]' I... would've underlined that. If it were mine."
-        "She stops, flushes, and tucks her hair behind her ear. I don't think she meant to say it aloud."
     else:
         "Yuri reads it so slowly that I start to worry. Then she looks up, eyes shining."
-        y 2a "Can I tell you which line? It's '[pg_quote]' It's a very honest line."
-        y 1a "I'm sorry. I get like this. It's just rare, to find one that sounds true."
+        y 2a "Can I tell you which line? It's '[pg_quote]' I'm sorry. I get like this."
+    if pg_gl:
+        y 1u "[pg_gl]"
+    if pg_quote2:
+        y 1a "And '[pg_quote2]' next to it. They answer each other. I don't think you meant that, but they do."
+    "She tucks her hair behind her ear. I don't think she meant to say that much aloud."
     hide yuri
     return
 
 label pg_react_monika:
     show monika 1a zorder 2 at t11
+    $ pg_gl = afr_gloss_for("monika", pg_prompt)
     $ pg_v = renpy.random.randint(1, 3)
     if pg_v == 1:
         "Monika takes the page with a smile that looks completely natural. I only notice that it's a half-second too ready."
-        m 2b "Mm. Tidy. You've got a lovely sense of structure."
-        m 1a "'[pg_quote]' That's a nice detail."
-        "She folds the page once, carefully, and slips it into her folder rather than handing it back."
-        m 1k "I'll look after this one, if that's okay."
-        "I say yes. It doesn't occur to me until later that she never asked what the poem meant."
+        m 2b "Mm. Tidy. You've got a lovely sense of structure. '[pg_quote]' That's a nice detail."
     elif pg_v == 2:
         "Monika reads it standing very straight, as though she's marking it."
         m 1a "'[pg_quote]' You know that's the line everyone will remember?"
-        "She says it warmly. Her pen taps the page twice, then stops, as if it caught itself."
     else:
         "Monika reads it right to the end, then back to the start, with a small, private nod."
-        m 2b "'[pg_quote]' I'd keep that. I'd keep all of it, actually."
-        "It's a nice thing to say. I'm still not sure why it sounds a bit like a promise."
+        m 2b "'[pg_quote]' I'd keep that line. I'd keep most of it, actually."
+    if pg_gl:
+        m 1a "[pg_gl]"
+    if pg_quote2:
+        m 1k "And '[pg_quote2]'. It's a good pair. They carry each other."
+    "She folds the page once, carefully, and slips it into her folder rather than handing it back. It doesn't occur to me until later that she never asked what any of it meant."
     hide monika
     return
-

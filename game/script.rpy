@@ -146,6 +146,10 @@ label start:
     $ d8_m_asked = False
     $ s3_reply = ""
     $ morning_done = []
+    $ gp_events = 0
+    $ gp_act1 = 0
+    $ gp_seen = []
+    $ gp_last = None
     $ faded_abrupt = []
     $ sv_seen = []
     $ school_seen = []
