@@ -3,6 +3,7 @@
 default attention = {"sayori": 0, "natsuki": 0, "yuri": 0, "monika": 0}
 default noticed = 0       # how often the player pokes at a glitch
 default ignored = 0       # how often the player lets one slide
+define collapse_threshold = 10   # ignored at or above this ends the game in the shared collapse ending (was 8 before Days 5-8)
 
 init python:
     def attend(girl, amount=1):
@@ -54,25 +55,38 @@ default hub_pick = ""
 default hub_idx = 0
 default int_who = None
 
-label club_hub(day, slots, prompt):
+# mode "club" is a normal afternoon in the clubroom. mode "text" is a day away from school: the
+# choices are messages to answer, nobody can walk in on a conversation, and a girl who is not
+# answered is left with a read receipt instead of a left-out look.
+label club_hub(day, slots, prompt, mode="club"):
     $ visited = []
     $ hub_left = slots
     $ int_today = False
     $ int_walked = []
+    if mode == "text":
+        $ hub_cap_s = "Answer Sayori."
+        $ hub_cap_n = "Answer Natsuki."
+        $ hub_cap_y = "Answer Yuri."
+        $ hub_cap_m = "Answer Monika."
+    else:
+        $ hub_cap_s = "Go over to Sayori."
+        $ hub_cap_n = "Go over to Natsuki."
+        $ hub_cap_y = "Go over to Yuri."
+        $ hub_cap_m = "Go over to Monika."
     while hub_left > 0 and len(visited) < 4:
         "[prompt]"
         menu:
-            "Go over to Sayori." if "sayori" not in visited:
+            "[hub_cap_s]" if "sayori" not in visited:
                 $ hub_pick = "sayori"
-            "Go over to Natsuki." if "natsuki" not in visited:
+            "[hub_cap_n]" if "natsuki" not in visited:
                 $ hub_pick = "natsuki"
-            "Go over to Yuri." if "yuri" not in visited:
+            "[hub_cap_y]" if "yuri" not in visited:
                 $ hub_pick = "yuri"
-            "Go over to Monika." if "monika" not in visited:
+            "[hub_cap_m]" if "monika" not in visited:
                 $ hub_pick = "monika"
         $ visited.append(hub_pick)
         $ hub_left -= 1
-        $ int_who = int_candidate(hub_pick)
+        $ int_who = None if mode == "text" else int_candidate(hub_pick)
         $ int_choice = None
         if int_who:
             call neglect_interrupt(hub_pick, int_who)
@@ -92,8 +106,37 @@ label club_hub(day, slots, prompt):
     while hub_idx < 4:
         if girls[hub_idx] not in visited:
             $ neglect[girls[hub_idx]] += 1
-            call left_out(girls[hub_idx], day)
+            if mode == "text":
+                call left_out_text(girls[hub_idx])
+            else:
+                call left_out(girls[hub_idx], day)
         $ hub_idx += 1
+    return
+
+# The weekend version: the message was read, and nothing came back.
+label left_out_text(g):
+    scene bg bedroom
+    with dissolve_scene_full
+    if g == "sayori":
+        if neglect["sayori"] >= 3:
+            "Sayori's message has a little 'read' under it. Three dots appear, vanish, appear again. In the end she sends a single smiling face and nothing else."
+        else:
+            "By the time I get back to Sayori's message she has already added a second one: 'its ok!' and then, a minute later, 'sorry, that looked clingy'."
+    elif g == "natsuki":
+        if neglect["natsuki"] >= 3:
+            "Natsuki's last message is three words, and the first is 'Fine.' After it there is a long gap and then 'I wasn't waiting.' It has been deleted, and the little grey 'message removed' stays."
+        else:
+            "Natsuki's message ends with 'whatever'. When I look again, 'whatever' has been edited to 'ok' and the edit shows."
+    elif g == "yuri":
+        if neglect["yuri"] >= 3:
+            "Yuri has sent four short messages, one after the other, each apologising for the one before. The last just says 'Sorry. Ignore all of these.'"
+        else:
+            "Yuri's message is still there, polite and unanswered. Under it she has typed 'no rush' and then, after a long time, 'really'."
+    else:
+        if neglect["monika"] >= 3:
+            "Monika's message has been edited twice. I can see the little 'edited' tag, but not what it used to say. Underneath, in perfect punctuation, she has written 'No problem at all.'"
+        else:
+            "Monika has replied to my silence with a thumbs-up. It is a very correct thumbs-up. I don't know why it makes me feel worse."
     return
 
 label left_out(g, day):

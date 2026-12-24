@@ -64,6 +64,7 @@ label natsuki_ch6:
             $ control += 1
             "I let her go. I tell myself it's the fair thing. I tell myself a lot of things. The corridor feels very long after she's gone."
     hide natsuki
+    call side_visit(True)
 
     scene bg class_day
     with wipeleft_scene

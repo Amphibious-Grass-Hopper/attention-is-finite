@@ -6,6 +6,7 @@
 # They sit alongside the template's own sprites and never replace them.
 
 define afr_sprite_zoom = 0.6
+default afr_alt_saved = {}
 
 init 10 python:
     def afr_register_sprites():
@@ -51,10 +52,18 @@ init 11 python:
 
     def afr_alt(girl, outfit, expr, pos="center", z=2):
         # Hand-made <girl>_alt sprites. Censored mode, and missing art, leave the template sprite up.
+        # Remember how the template sprite was showing, so afr_alt_clear can put her back.
+        attrs = renpy.get_attributes(girl)
+        at = renpy.get_at_list(girl)
         shown = afr_cameo(girl + "_alt", outfit, expr, pos, z)
         if shown:
+            if attrs:
+                afr_alt_saved[girl] = (tuple(attrs), list(at))
             renpy.hide(girl)
         return shown
 
     def afr_alt_clear(girl):
         renpy.hide(girl + "_alt")
+        saved = afr_alt_saved.pop(girl, None)
+        if saved:
+            renpy.show((girl,) + saved[0], at_list=saved[1], zorder=2)

@@ -128,6 +128,23 @@ label start:
     $ switch_pending = None
     $ legacy_played = []
     $ act2_ch = 1
+    $ d5_n_help = ""
+    $ d5_s_slept = False
+    $ d5_y_felt_cold = False
+    $ d5_m_asked = ""
+    $ d5_answered = []
+    $ d6_window = ""
+    $ d6_caller = ""
+    $ d6_call = ""
+    $ d6_promised = False
+    $ d7_flash = ""
+    $ d7_n_choice = ""
+    $ d7_rule = ""
+    $ d7_y_note = ""
+    $ d8_final = ""
+    $ d8_promise = ""
+    $ d8_m_asked = False
+    $ s3_reply = ""
     $ morning_done = []
     $ faded_abrupt = []
     $ sv_seen = []
@@ -162,9 +179,18 @@ label start:
     call persp_natsuki_day3
     call act1_day4
     call persp_yuri_day4
+    call act1_day5
+    call persp_monika_day5
+    call act1_day6
+    call persp_sayori_day6
+    call act1_day7
+    call persp_natsuki_day7
+    call act1_day8
+    call persp_yuri_day8
+    call act1_end
     call act2_open
     call act2_driver
-    if ignored >= 8:
+    if ignored >= collapse_threshold:
         call collapse_ending
     elif mixed_ending_ready():
         call ending_mixed

@@ -1,5 +1,7 @@
 # Sayori route, Chapter 3: Rainy Day Rules
 
+default s3_reply = ""
+
 label sayori_ch3:
     scene bg residential_day
     with dissolve_scene_full
@@ -74,6 +76,7 @@ label sayori_ch3:
     "My throat has gone tight. I want to say the right thing. I'm desperately aware that I don't know what it is."
     menu:
         "Sit with her and say nothing.":
+            $ s3_reply = "sit"
             "I move closer on the bed, until our shoulders touch, and I don't say anything at all. The rain does the talking."
             $ attend("sayori", 2)
             "After a while she leans, just slightly, and her head comes to rest against my arm. She's very light. She's trembling a little."
@@ -81,6 +84,7 @@ label sayori_ch3:
             mc "What is?"
             s 1a "This. Not having to say anything. It's the best one."
         "Ask what she needs right now.":
+            $ s3_reply = "ask"
             mc "What do you need, right now? I'll do it."
             $ attend("sayori", 2)
             $ control += 1
@@ -89,6 +93,7 @@ label sayori_ch3:
             mc "I can stay as long as you want."
             s 1k "Okay. That's... okay. That's good. That's very good."
         "Tell her it's going to be okay.":
+            $ s3_reply = "okay"
             mc "It's going to be okay."
             s 1k "Yeah."
             s 1a "I know. That's what everyone says."
@@ -97,6 +102,7 @@ label sayori_ch3:
             $ afr_alt_clear("sayori")
             $ ignored += 1
         "Ask if she's told anyone.":
+            $ s3_reply = "told"
             mc "Does your mum know? Or Monika?"
             $ attend("sayori", 1)
             s 1g "Mum knows some. She watches. She does that thing with her face, you saw."
@@ -136,6 +142,14 @@ label persp_sayori_ch3:
     "I've got the notebook in my lap, with the new rule written at the bottom, rubbed over a bit where I went over the letters twice."
     "Four. Tell him when the keys go missing. I wrote it so I couldn't take it back."
     "It was really easy, saying it. That's what scares me. It was so easy, and I still don't know what comes next."
+    if s3_reply == "sit":
+        "He didn't say anything. He sat there, and the rain did the talking, and I leaned on his arm as if I'd done it before. I haven't. I wanted to see what it would be like."
+    elif s3_reply == "ask":
+        "He asked what I needed, and I said soup, and I didn't know I was going to say soup. Nobody has asked me that in a way that left room for an answer."
+    elif s3_reply == "okay":
+        "He said it would be okay. Everyone does. I smiled at it. He looked as if he knew it was the wrong thing, and I almost made it fine for him, and then I was too tired to. That's a new feeling."
+    elif s3_reply == "told":
+        "He asked if I'd told anyone, and I told him the keys were only his. I don't know why that was easier than the rest. Maybe because it was small."
     "Mum knocks twice, the way she does, and puts her head round the door. She doesn't say anything about the soup, or the crying, or how I was in the hall before they came in."
     "She just says he's a good boy, and then she says, quietly, that she's glad I've got somebody. She says it like she's been worrying about that for a while."
     "I tell her I've got lots of somebodies. I don't tell her I've got room for one."

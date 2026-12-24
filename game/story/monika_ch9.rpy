@@ -107,6 +107,11 @@ label persp_yuri_monika9:
     "It's a strange thing to realise that someone is more frightened than you are. It makes the whole world move a degree to one side."
     "Monika has always seemed to me like a beautifully made clock. I admired the movement. I hadn't thought about the weight."
     "I don't think she'd want me to know. I don't think I'd want to be known, if I were her. And yet I sat in the library with the same page for a quarter of an hour, and all I wanted was to go in and put a hand on her shoulder, and not say anything at all."
+    if m9_took_page:
+        "Then there was a small dry sound, like a page being peeled, and her voice went quiet in a way I recognise. It's the sound of someone deciding not to cry in front of someone."
+        "I know the difference between a door left ajar and a door left ajar on purpose. I don't know which this was. I stood there much too long to be innocent."
+    else:
+        "Then there was the soft sound of a rubber band, and a long, careful quiet, and I realised I was holding my breath along with someone I couldn't see."
     "I think I'd have liked to be a friend to her. I think I still might. I'm not sure whether it's allowed."
     "I turn the page. I read it. I don't take in a single word."
     call persp_back

@@ -52,6 +52,7 @@ label monika_ch6:
     "By Wednesday I've followed the sheet three days in a row. Lunch with Natsuki on the stairs, where she pretends she isn't pleased. A free period with Yuri, who reads aloud in a voice so quiet I lean in. The walk home with Sayori, who talks the whole way and doesn't once mention how tired she looks."
     "Every time I finish with one of them, I look up, and somebody has seen. Monika, at the end of a corridor, ticking a box. Monika, across the courtyard, not quite waving."
     "I wonder if she's watching me, or watching the sheet."
+    call side_visit(True)
     stop music fadeout 1.0
 
     scene bg club_day

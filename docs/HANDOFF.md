@@ -4,7 +4,7 @@
 Read this before the dated notes below. If an older note disagrees with this section, this section is the one to follow.
 
 - The project is private and not for release. Playable work is on `full-draft`. `main` is still a one-line placeholder, on purpose, until the user publishes.
-- Act 1 is Days 0 to 4. Each of the four routes has a first draft of chapters 1 to 12.
+- Act 1 is Days 0 to 8. Each of the four routes has a first draft of chapters 1 to 12.
 - `act2_driver` plays chapters 1 to 9 for the current route. A switch keeps that chapter number: the new girl does not start again at chapter 1, and the chapter does not skip ahead.
 - The morning of a chapter runs once. That is the lesson, the street scene, the school beat (chapters 3, 5 and 7) and the notebook offer (chapters 2, 5 and 8). A switch does not run them again.
 - Leaving someone abruptly costs one attention point, once, on top of the neglect in the leaving scene. Later chapters do not take that point again. A gentle leaving does not take it.
@@ -77,7 +77,7 @@ Later sections override (4): jealousy spikes were added on 22 December.
    75,000 to 90,000). Add chapters, free-time scenes and minigames. Keep Sayori ch8, Natsuki ch7/8 and Yuri ch8
    tones (listening helps, fixing hurts; trusted adult suggested, never graphic).
 3. Then the dark and special endings, as the user directs.
-4. Optional: shared Act 1 Days 5 to 8 (festival prep, rainy day, first real jealousy).
+4. Done: shared Act 1 Days 5 to 8 (see "Act 1 Days 5 to 8" below).
 5. Optional: rework the old `act2_*` fallback labels in the `route_*.rpy` files.
 
 ## Testing
@@ -174,3 +174,14 @@ The user builds a ZIP with Build Distributions, then the Mac friend extracts it 
 - If anyone leaves (crossed line, or a target reaction that walks out), an aftermath choice follows: go after her (`int_chase`, then the visit is skipped), stay with the girl left behind (`int_comfort`), or, if the speaker stayed, tell her she went too far (`int_called_out`). The girl who left is added to `visited` and `int_walked`, so she can't be picked for the rest of that free-time slot.
 - Refuse to choose remains a third option in the normal who's-better scene.
 - Rule kept: no line tells anyone to harm or kill themselves.
+
+## Act 1 Days 5 to 8 (act1_day5..8.rpy)
+- Timeline: Day 5 Saturday, Day 6 Sunday, Day 7 Monday, Day 8 Tuesday, Act 2 opens Wednesday. `act1_end` (end of Act 1) now sits after Day 8, not Day 4.
+- Day 5 is away from school: `club_hub(day, slots, prompt, mode="text")` runs the free-time hub as phone messages. Captions come from `hub_cap_s/n/y/m`, interruptions are skipped, and unanswered girls get `left_out_text(g)` (read-receipt beats) instead of `left_out`.
+- Day 6: the phone call goes to the most neglected of Natsuki, Yuri and Monika. Day 7: mini lesson, then a whiteboard glitch that shows tallies built from real attention. Day 8: one last afternoon, then each girl asks for a festival promise.
+- Each day sets its own flags (`d5_*`, `d6_*`, `d7_*`, `d8_*`), all reset in `script.rpy` start. New perspective scenes: `persp_monika_day5`, `persp_sayori_day6`, `persp_natsuki_day7`, `persp_yuri_day8`.
+- Only two Day 5 to 8 choices add to `ignored` (leaving Natsuki to pay alone, and letting the Sunday call ring). Other cold choices add to that girl's `neglect` instead.
+- Collapse ending: `collapse_threshold` in `attention.rpy` (now 10, was 8 before Days 5 to 8 lengthened Act 1). `tools/playtest_harness.py` mirrors it, keep them in step.
+- `afr_alt_clear` now puts the template sprite back, in the same pose and position it had before `afr_alt`.
+- `side_visit(True)` is now also called in Natsuki, Yuri and Monika chapter 6 (only Sayori's did before). `persp_sayori_ch3` and `persp_yuri_monika9` now branch on what the player did.
+- Not yet run in the real game. Random playthroughs (30 runs) cover every new scene.

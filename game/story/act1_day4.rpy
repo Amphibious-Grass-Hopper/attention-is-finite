@@ -233,6 +233,4 @@ label d4_end:
     stop music fadeout 3.0
     call flicker
     scene black with dissolve_cg
-    "Is it still your attention if you didn't choose where it went?"
-    "End of Act 1."
     return

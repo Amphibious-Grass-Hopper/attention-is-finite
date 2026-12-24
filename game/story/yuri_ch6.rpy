@@ -70,6 +70,9 @@ label yuri_ch6:
             $ control += 1
             "I let her go. I tell myself it's the fair thing. I tell myself a lot of things, and none of them are warm."
 
+    hide yuri
+    call side_visit(True)
+
     # A pull from Natsuki
     scene bg class_day
     with wipeleft_scene

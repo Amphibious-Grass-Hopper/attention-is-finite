@@ -54,7 +54,7 @@ def journal_about(attention, neglect, noticed, ignored, route, left_girls, left_
 
 
 def ending_for(route, ignored, switches, attention, leave_min=10):
-    if ignored >= 8:
+    if ignored >= 10:   # keep in step with collapse_threshold in attention.rpy
         return "collapse"
     high = [g for g in attention if attention[g] >= leave_min]
     if len(switches) >= 2 and len(high) >= 2:
@@ -214,7 +214,7 @@ def main():
 
     # Endings. Ignored wins over a mixed route. Two real bonds and two switches mix. Otherwise the route.
     attn = {"sayori": 12, "natsuki": 11, "yuri": 4, "monika": 1}
-    check(ending_for("sayori", 8, ["a", "b"], attn) == "collapse", "high ignored did not collapse")
+    check(ending_for("sayori", 10, ["a", "b"], attn) == "collapse", "high ignored did not collapse")
     check(ending_for("sayori", 0, ["a", "b"], attn) == "mixed", "two bonds and two switches did not mix")
     check(ending_for("yuri", 0, ["a"], attn) == "act3_yuri", "a single switch left the route")
     check(ending_for("nope", 0, [], {"sayori": 1, "natsuki": 3, "yuri": 0, "monika": 0}) == "act3_natsuki", "missing route did not fall back")

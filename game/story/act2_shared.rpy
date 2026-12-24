@@ -15,7 +15,7 @@ label act2_open:
     scene bg club_day
     with dissolve_scene_full
     play music t6
-    "Monday. At least, the board says Monday, and Monika stands next to it as if on guard."
+    "Wednesday. At least, the board says Wednesday, and Monika stands next to it as if on guard."
     "There are still five of us. There is still tea. There is noticeably less afternoon."
     "The clock starts at half past three and by the time I've sat down it says four."
     show monika 1b zorder 2 at t11
