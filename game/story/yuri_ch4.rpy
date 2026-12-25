@@ -6,6 +6,7 @@ label yuri_ch4:
     scene bg club_day
     with dissolve_scene_full
     play music t6
+    call club_room_look(2, False)
     "Monika has a way of making a rule sound like a favour. Today the favour is partners. 'Poems for two,' she says, writing it on the whiteboard in her neat green marker. 'You write one line each, then swap, then read them out loud.'"
     "There's a little murmur of protest from the Natsuki corner, and a very faint, hopeful silence from the window one. I realise I've been holding my pen very still."
     show yuri 1u zorder 2 at t11

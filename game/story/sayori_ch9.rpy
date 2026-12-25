@@ -7,6 +7,7 @@ label sayori_ch9:
     scene bg club_day
     with dissolve_scene_full
     play music t8
+    call club_room_look(2, False)
     "Two days later she's back, and she's tidying. I notice it from the door, before I've even put my bag down."
     "The club room is cleaner than I've ever seen it. The paint pots are lined up by colour on the windowsill. The brown paper is rolled and tied. Every desk has been pushed into a neat, exact row, so that you could lay a ruler along it and not find a gap."
     show sayori 1a zorder 2 at t11

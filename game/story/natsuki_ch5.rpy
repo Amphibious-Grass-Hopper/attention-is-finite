@@ -7,6 +7,7 @@ label natsuki_ch5:
     scene bg club_day
     with dissolve_scene_full
     play music t7
+    call club_room_look(2, False)
     "It's the shelf I notice first. I've been in this room a hundred times, and I've never seen it looking like that. It's been filled."
     "Natsuki's manga are still there, on the left, in their rows of pinks and blues. But the right half has been taken over. There's a jar of sweets, with a handwritten label. A small tin of tea. A stack of folders, squared up and labelled. A bright plastic hairclip, shaped like a bow."
     "They're not hers. Every one of them belongs to someone else. They've crept in a bit at a time, as people do, and nobody's said anything, and now there's no gap left."

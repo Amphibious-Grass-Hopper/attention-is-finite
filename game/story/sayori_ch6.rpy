@@ -6,6 +6,7 @@ label sayori_ch6:
     scene bg club_day
     with dissolve_scene_full
     play music t8
+    call club_room_look(2, False)
     "Saturday, and the club room has become a workshop. Someone has dragged in a roll of brown paper, and there are paint pots on the windowsill, and the whole place smells of poster paint and warm cardboard."
     "The festival is only a few days away. It's close enough to smell, and to feel in your shoulders, and every time somebody laughs it sounds slightly too loud."
     show sayori 4a zorder 2 at t21

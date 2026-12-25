@@ -6,6 +6,7 @@ label natsuki_ch4:
     scene bg club_day
     with dissolve_scene_full
     play music t7
+    call club_room_look(2, False)
     "Monika's rule for the day is partners, and Natsuki's reaction is exactly what I'd have bet money on. She puts her pencil down, very slowly, and says, to nobody, 'I'm going to be sick.'"
     show natsuki 1c zorder 2 at t11
     "I'm trying to work out whether to cross the room when she gets up first. She storms over with her notebook clutched to her chest, and plants herself in front of my desk, glaring."

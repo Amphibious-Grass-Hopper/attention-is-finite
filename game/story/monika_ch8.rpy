@@ -7,6 +7,7 @@ label monika_ch8:
     scene bg club_day
     with dissolve_scene_full
     play music t8
+    call club_room_look(2, False)
     "It starts as a small thing. A stack of poems has gone out of order, and Natsuki's is on the bottom, and Natsuki says so, in a tone that's only slightly sharper than usual."
     show monika 1a zorder 2 at t21
     show natsuki 1c zorder 2 at t22

@@ -75,10 +75,19 @@ label act2_driver:
                 call mini_lesson("act2")
             if act2_ch >= 3 and nb_street_count < 4 and renpy.random.random() < 0.3:
                 call nb_street
+            $ gp_today = False
             if act2_ch >= 2 and gp_events - gp_act1 < 4 and renpy.random.random() < 0.35:
                 $ gp_who = afr_gp_girl()
                 if gp_who:
                     call girl_poem_event(gp_who)
+                    $ gp_today = True
+            $ promise_due = afr_promise_due() if act2_ch >= 3 else None
+            if promise_due:
+                call promise_resolve(promise_due)
+            elif act2_ch >= 2 and not gp_today and promises_count < 4 and afr_promise_open_count() < 2 and renpy.random.random() < 0.3:
+                $ pr_who = afr_gp_girl()
+                if pr_who:
+                    call promise_ask(pr_who)
             if act2_ch in (3, 5, 7) and act2_ch not in school_seen:
                 call school_day(act2_ch)
             if act2_ch == 9 and 9 not in school_seen:

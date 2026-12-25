@@ -7,6 +7,7 @@ label monika_ch6:
     scene bg club_day
     with dissolve_scene_full
     play music t8
+    call club_room_look(2, False)
     "On Monday she's pinned a new sheet to the corkboard. It's a timetable, in four colours, with every lunch hour and every free period divided into neat boxes. My name is in a lot of them. So are the others', in smaller handwriting."
     "I'm reading it when she comes up beside me. I don't hear her. She does that, sometimes, as if the floor had decided to be quiet for her."
     show monika 1a zorder 2 at t11

@@ -7,6 +7,7 @@ label monika_ch2:
     scene bg club_day
     with dissolve_scene_full
     play music t8
+    call club_room_look(2, False)
     "On Tuesday, she runs the meeting. It's the first time I've watched her do it properly, from a chair near the front, with nothing to do but notice. I have never seen anything like it."
     show monika 1a zorder 2 at t11
     "She stands beside the whiteboard with her clipboard held loosely, as if she doesn't need it. She doesn't raise her voice. She lets a pause do the work, and the room settles around it. Natsuki stops fidgeting. Yuri puts her book down. Sayori sits up so fast she knocks her pencil case off the desk."

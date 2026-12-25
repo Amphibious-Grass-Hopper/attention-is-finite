@@ -7,6 +7,7 @@ label monika_ch10:
     scene bg club_festival
     with dissolve_scene_full
     play music t8
+    call club_room_look(2, True)
     "The night before the festival, the club room looks like a stage set. Paper lanterns on a string. A banner that says WELCOME in four colours. A table of snacks arranged by height. Everything is exactly where the sheet says it should be."
     "There's nobody here but her."
     show monika 1a zorder 2 at t11

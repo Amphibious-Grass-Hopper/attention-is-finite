@@ -7,6 +7,7 @@ label yuri_ch9:
     scene bg club_day
     with dissolve_scene_full
     play music t6
+    call club_room_look(2, False)
     "Small things start going missing from my bag. They're never important. A bus ticket. A pen with the cap chewed. The wrapper from a mint I ate on the way to school."
     "I only notice because I'm a messy person, and it's a little strange to have a tidier bag than I started with."
     "On Thursday I find a folded note tucked into the zip pocket, in tiny, careful writing: 'I took the mint wrapper. I'm sorry. I'll explain if you want. Please don't be cross.'"

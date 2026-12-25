@@ -7,6 +7,7 @@ label monika_ch5:
     scene bg club_day
     with dissolve_scene_full
     play music t8
+    call club_room_look(2, False)
     "She does the register before every meeting. It's a joke, in the club. 'The president's roll call,' Natsuki calls it, with an eye-roll. She reads each name out in turn, and waits for each answer, and makes a small neat tick."
     "Today I'm watching her do it. I can't help it. There's something about the way she looks up after every name, for a half-second too long, before the tick."
     show monika 1a zorder 2 at t11

@@ -148,6 +148,11 @@ label start:
     $ morning_done = []
     $ gp_events = 0
     $ gp_act1 = 0
+    $ promises = []
+    $ promises_count = 0
+    $ keepsakes = {"sayori": [], "natsuki": [], "yuri": [], "monika": []}
+    $ gp_today = False
+    $ room_last = []
     $ gp_seen = []
     $ gp_last = None
     $ faded_abrupt = []

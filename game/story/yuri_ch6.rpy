@@ -7,6 +7,7 @@ label yuri_ch6:
     scene bg club_day
     with dissolve_scene_full
     play music t8
+    call club_room_look(2, False)
     "Friday brings a smell of poster paint and the first real nerves about the festival. Banners lie flat across three desks. Somebody's put the radio on very low, and it keeps drifting off station."
     show natsuki 1c zorder 2 at t21
     "Natsuki is at the far table, sorting coloured card into piles, and glaring at each pile as if it's personally offended her. She catches me looking, and her scowl wobbles, and she says, 'What? I'm busy,' to nobody."

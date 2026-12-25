@@ -7,6 +7,7 @@ label natsuki_ch9:
     scene bg club_day
     with dissolve_scene_full
     play music t7
+    call club_room_look(2, False)
     "The week before the festival, things start leaving the shelf. It's never anything big. A bookmark. A tin. A volume with a taped corner, or a face drawn on a sticky note and left on the wood. They don't fall. They don't get borrowed. They're simply not there, and nobody remembers them being there."
     show natsuki 1c zorder 2 at t11
     "She comes in at lunchtime, and the first thing she does is count. She doesn't even take her coat off. She goes down the row with a finger, whispering the numbers, and I see her shoulders go stiffer at every step."

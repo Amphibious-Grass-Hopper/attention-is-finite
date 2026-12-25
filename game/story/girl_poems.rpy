@@ -4,6 +4,8 @@
 init 5 python:
     for _g, _lst in afr_gpoems.items():
         for _p in _lst:
+            if not _p.get("keep"):
+                raise Exception("girl poem %s has no keepsake" % _p["id"])
             for _k in ("q1", "q2"):
                 if _p[_k] not in _p["text"]:
                     raise Exception("girl poem %s: %s is not a line of the poem" % (_p["id"], _k))
@@ -57,6 +59,9 @@ label girl_poem_event(g):
             $ afr_gp_says(g, gp["line"])
             $ attend(g, 2)
             $ neglect[g] = max(0, neglect[g] - 1)
+            $ gp_keep = gp["keep"]
+            "Before I go she presses [gp_keep] into my hand without a word, and closes my fingers over it."
+            $ afr_give_keep(g, gp["keep"])
         "Tell her it's good.":
             mc "It's really good. I'd read it again."
             $ afr_gp_says(g, gp["light"])

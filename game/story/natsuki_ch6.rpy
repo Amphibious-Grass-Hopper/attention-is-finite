@@ -6,6 +6,7 @@ label natsuki_ch6:
     scene bg club_day
     with dissolve_scene_full
     play music t8
+    call club_room_look(2, False)
     "It's the week before the festival, and the club room smells of poster paint and tape. Banners are drying across three desks. Someone's put a radio on, very low. For once, it's actually playing a song."
     show monika 1a zorder 2 at t11
     "Monika catches me at the window, with her clipboard held against her chest, like a shield. She's smiling, and it's warm, and I feel the small cold tug at the back of my neck that I've started to associate with her warmth."

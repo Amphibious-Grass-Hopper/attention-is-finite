@@ -7,6 +7,7 @@ label monika_ch11:
     scene bg club_festival
     with dissolve_scene_full
     play music t7
+    call club_room_look(2, True)
     "The festival is loud and bright and a bit chaotic, which I think is the best sort. There are paper stars on the windows, and a queue of parents at the door, and a banner that has already come loose at one corner."
     call festival_crowd
     call festival_opening

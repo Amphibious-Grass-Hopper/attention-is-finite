@@ -6,6 +6,7 @@ label monika_ch4:
     scene bg club_day
     with dissolve_scene_full
     play music t8
+    call club_room_look(2, False)
     "Partners day, and she doesn't need to announce it. She's already walked across the room, and put a hand on the back of my chair, and said, quietly, in a voice meant only for me, 'I thought you and I could take the office.'"
     show monika 1a zorder 2 at t11
     "The office is a small side room off the club room, with a cracked window, a filing cabinet, and a battered upright piano under a dust sheet. Nobody uses it. It smells of old paper and cold radiators. She's brought two chairs in. She's put them quite close."

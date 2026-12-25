@@ -13,6 +13,7 @@ define afr_gpoems = {
     "sayori": [
         {
             "id": "s_biscuit",
+            "keep": "the good biscuit, wrapped in a napkin",
             "title": "Biscuit Tin",
             "text": "I keep the good biscuit\nat the bottom of the tin.\n\nNot for later.\nFor whoever looks.\n\nIt turns out you only find the bottom\nif the top is empty.\n\nI'm very good at emptying the top.",
             "q1": "I keep the good biscuit",
@@ -38,6 +39,7 @@ define afr_gpoems = {
         },
         {
             "id": "s_raincheck",
+            "keep": "a hand-drawn rain check, torn from her notebook",
             "title": "Rain Check",
             "text": "It rained on the day we said we'd go out,\nso we stayed in and that was nicer.\n\nI wrote 'rain check' on my hand\nso I'd remember to be sad later.\n\nLater is a very big place.\nI keep putting things in it.",
             "q1": "I wrote 'rain check' on my hand",
@@ -62,6 +64,7 @@ define afr_gpoems = {
         },
         {
             "id": "s_seat",
+            "keep": "a small paper sign that says RESERVED in felt-tip",
             "title": "The Good Seat",
             "text": "I save you the seat by the window,\nthe one where the sun gets in first.\n\nIf you don't come, that's okay.\nThe seat doesn't mind.\n\nI mind a little.\nI'll tell the seat I don't.",
             "q1": "I save you the seat by the window,",
@@ -86,6 +89,7 @@ define afr_gpoems = {
         },
         {
             "id": "s_tiles",
+            "keep": "a drawing of forty-two ceiling tiles, one of them smiling",
             "title": "Quiet Day",
             "text": "On quiet days I count the ceiling tiles.\nThere are forty-one.\nThe forty-second is me, I think,\nstuck up there pretending to be one.\n\nIt isn't sad up here.\nIt's very, very tidy.",
             "q1": "On quiet days I count the ceiling tiles.",
@@ -112,6 +116,7 @@ define afr_gpoems = {
     "natsuki": [
         {
             "id": "n_rules",
+            "keep": "a cupcake in a paper case, the one that was not for me",
             "title": "Cupcake Rules",
             "text": "Rule one: don't peek.\nRule two: don't peek.\nRule three: it's not for you.\n\n(It's a little bit for you.)\n\nThe frosting goes on last\nbecause the part you show\nshould be the part you're sure of.",
             "q1": "Rule three: it's not for you.",
@@ -136,6 +141,7 @@ define afr_gpoems = {
         },
         {
             "id": "n_corners",
+            "keep": "a manga page with one corner folded down",
             "title": "Folded Corners",
             "text": "I never fold the corner of a manga.\nThat's what bookmarks are for.\n\nBut I fold the corner of the page\nwhere the person finally says it.\n\nNobody has ever noticed.\nThat's fine.\nIt's a very small folded corner.",
             "q1": "But I fold the corner of the page",
@@ -160,6 +166,7 @@ define afr_gpoems = {
         },
         {
             "id": "n_hands",
+            "keep": "a cupcake liner, folded very small and still warm",
             "title": "Warm Hands",
             "text": "My hands are always cold\nuntil there's an oven.\n\nThe kitchen at six in the morning\nis the only room I've ever had\nthat didn't need me to be quiet.\n\nSo I make too much.\nIt's the only way to stay.",
             "q1": "is the only room I've ever had",
@@ -184,6 +191,7 @@ define afr_gpoems = {
         },
         {
             "id": "n_pens",
+            "keep": "the good pink pen",
             "title": "Pink Pens",
             "text": "I've got eleven pink pens.\nOne of them works.\n\nI keep the dead ones anyway\nbecause throwing them out\nwould mean admitting\nthey were ever mine.\n\nThe good one is for you.\nDon't lose it.",
             "q1": "I've got eleven pink pens.",
@@ -210,6 +218,7 @@ define afr_gpoems = {
     "yuri": [
         {
             "id": "y_margin",
+            "keep": "a pencil bookmark that says: yes, but why?",
             "title": "Margin",
             "text": "There's a note in the margin\nin pencil, very faint.\nIt says: yes, but why?\n\nI've been answering it for years.\nI don't know whose it is.\n\nI think it might be mine.\nI think I wrote it\nbefore I knew I'd need it.",
             "q1": "It says: yes, but why?",
@@ -234,6 +243,7 @@ define afr_gpoems = {
         },
         {
             "id": "y_tea",
+            "keep": "a single teabag in a tiny paper envelope",
             "title": "Slow Tea",
             "text": "The tea went cold while I was\nlistening to you say my name.\n\nI didn't drink it.\nI didn't want to move\nand have the moment\nturn into a cup.\n\nIt's still on the shelf.\nIt's still cold.\nI'm still listening.",
             "q1": "listening to you say my name.",
@@ -258,6 +268,7 @@ define afr_gpoems = {
         },
         {
             "id": "y_spine",
+            "keep": "a bookmark cut from the cover of a well-loved paperback",
             "title": "Spine",
             "text": "I break the spine of a book\nonly when I love it.\n\nIt looks like damage.\nIt's the opposite.\nIt means I opened it all the way.\n\nPeople are not books.\nI keep forgetting that.\nI keep opening them all the way.",
             "q1": "It means I opened it all the way.",
@@ -282,6 +293,7 @@ define afr_gpoems = {
         },
         {
             "id": "y_candle",
+            "keep": "the stub of a candle, wrapped in a handkerchief",
             "title": "Candle Rule",
             "text": "I light the candle after dark\nso the room knows I'm there.\n\nIt doesn't help me see.\nIt isn't meant to.\n\nIt's so that if someone came in\nthey'd find a lit place\nand not a girl sitting in the dark\nwaiting to be found.",
             "q1": "I light the candle after dark",
@@ -308,6 +320,7 @@ define afr_gpoems = {
     "monika": [
         {
             "id": "m_door",
+            "keep": "a key to the clubroom door, tied with green ribbon",
             "title": "Open Door",
             "text": "I leave the door open\nso no one has to knock.\n\nThat way, if you come in,\nit looks like you decided.\n\nIt's a very good door.\nI have thought about it\nmore than I've thought about anything.",
             "q1": "I leave the door open",
@@ -332,6 +345,7 @@ define afr_gpoems = {
         },
         {
             "id": "m_mirror",
+            "keep": "a folded copy of a speech, with notes in the margin",
             "title": "Rehearsal",
             "text": "I practise the sentence in the mirror\nbefore I say it to you.\n\nIt always comes out better in the mirror.\nThe mirror doesn't look away.\n\nI'm getting very good\nat sounding like I mean it.\nI do mean it.\nI just wish it sounded less rehearsed.",
             "q1": "I practise the sentence in the mirror",
@@ -356,6 +370,7 @@ define afr_gpoems = {
         },
         {
             "id": "m_slate",
+            "keep": "a whiteboard marker, nearly dry",
             "title": "Clean Slate",
             "text": "A whiteboard is a promise\nthat anything can be fixed.\n\nI wipe it every evening.\nI like the sound it makes.\n\nThere are some things\nthat leave a shadow,\neven when you wipe.\nI've learned to read the shadows.",
             "q1": "A whiteboard is a promise",
@@ -380,6 +395,7 @@ define afr_gpoems = {
         },
         {
             "id": "m_keys",
+            "keep": "a small brass key with no label",
             "title": "The Keys",
             "text": "I have a key to every room in this school.\nNobody remembers giving me them.\n\nI'm responsible.\nThat's the word they use.\n\nIt means: if something goes wrong,\nit was me.\nIt means: if something goes right,\nit was always going to.\n\nI would like to hand one back.\nI wouldn't know which.",
             "q1": "I have a key to every room in this school.",

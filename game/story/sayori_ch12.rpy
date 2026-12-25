@@ -2,6 +2,7 @@
 # One short epilogue per ending. Called from the ending labels in route_sayori.rpy.
 
 label sayori_after(kind):
+    call s12_prelude(kind)
     if kind == "good":
         scene bg residential_day
         with dissolve_cg
@@ -69,4 +70,59 @@ label sayori_after(kind):
         "I sit down on the floor beside the bed, and I lean my back against it. I don't say anything. It's the best thing I know how to do."
         s 1a "Thank you. I don't have to be good at this one."
         "After a while the light moves. Neither of us does."
+    return
+
+# ---------------------------------------------------------------
+# A few days after the festival, before the epilogue proper.
+# What the week left behind: Aiko, the neighbour, the promises, the little things kept.
+# ---------------------------------------------------------------
+label s12_prelude(kind):
+    scene bg residential_day
+    with dissolve_scene_full
+    play music t2
+    $ s12_kept, s12_broke = afr_promise_totals()
+    "The street looks different on the first morning after. The paper stars are gone from the fence at number twelve, and in their place there's a small, sun-faded flyer for a lost cat. It's been there so long that the cat has, by now, presumably made other arrangements."
+    $ afr_cameo("neighbour_elderly", "casual", "neutral", "right")
+    "Mrs. Ishida's out in her front garden with a watering can and her slippers on the wrong feet. She straightens up as I pass, one hand on the small of her back, and gives me the kind of look that's spent seventy years reading faces."
+    neighbour_elderly "You're the boy from across the gap. The one with the window."
+    mc "Yes. Hello, Mrs. Ishida."
+    neighbour_elderly "I saw her mother carry a suitcase out of that house on Sunday. Very slowly. Like a woman carrying a thing she's decided not to put down."
+    if kind == "bad":
+        neighbour_elderly "I saw you come home on Saturday night, too. Walking like a boy who's won something and doesn't like what it was."
+        "She says it without any malice, only a sort of mild, observing sorrow. She turns back to the roses."
+        neighbour_elderly "People think the loud ones are the ones who need looking after. It's always the ones who tidy. Remember that. It'll be useful to you."
+    elif kind == "good":
+        neighbour_elderly "And a light on across the way at three in the morning, and a pair of voices, and a good deal of quiet laughing. I don't mind. It's what windows are for."
+        "She pours a thin stream of water over the nasturtiums, and smiles at them, not me."
+    else:
+        neighbour_elderly "There's been a good deal of noise from that house this week. The kind that stops, suddenly, when someone's listening. I don't pry. I only note."
+    $ afr_cameo_hide("neighbour_elderly")
+    "She goes back to her plants. I carry on up the path with the odd, giddy sense of having been read like a book by a stranger who's reached the last chapter."
+    $ afr_cameo("sayori_mum", "home", "neutral", "right")
+    "Aiko's car is still in the drive. She's loading the boot with a bag of laundry and a box of what looks like every biscuit tin Sayori has ever owned. She sees me and straightens, and the effort it takes her to look unconcerned is plain."
+    sayori_mum "I'm only taking the old ones. She said I could. I'm going to fill them with new ones and bring them back before she's noticed."
+    if kind == "good" or kind == "next":
+        sayori_mum "She laughed at breakfast. Properly. With her mouth open. I'd forgotten the noise it makes. It sounds a bit like a gate."
+        "She says it with her hand over her chest. Her eyes shine and she doesn't wipe them. I think she's stopped trying to pretend, around me."
+        if s12_kept > s12_broke:
+            sayori_mum "She told me about the promises. Not all of them. She said you kept most of yours. She said it as though it was the most ordinary thing in the world, which it ought to be, and isn't."
+        elif s12_broke > s12_kept:
+            sayori_mum "She told me you didn't always make it. She wasn't angry. She said you tried, and that trying was a thing she hadn't had very much of, and she'd learned to tell the difference."
+        else:
+            sayori_mum "She says you made a few promises and kept about half. She says that's more than anyone's done in years. She said it very seriously, and then asked if I'd brought the good biscuits."
+    elif kind == "bad":
+        sayori_mum "She's very quiet. She made me tea this morning and she wouldn't let me carry it. She was so polite. She hasn't been this polite since she was fourteen."
+        "Her hand is shaking on the car door. It's a small movement, but it's all through her, like cold coming up through a floor."
+        sayori_mum "I'm not blaming you. I need you to hear that. I'm only telling you what I see, because there's nobody else to tell."
+        "I want to say something. Anything. What comes out is \"I'm sorry,\" and it's much too small, and she nods as though it were enough."
+    else:
+        sayori_mum "She's been out on the step each evening, looking at the sky. She says she's watching for something. She says she'll know it when she sees it."
+        "Aiko puts the last tin into the boot and shuts it, and stands with her palm flat against the lid."
+    $ afr_cameo_hide("sayori_mum")
+    if keepsakes["sayori"]:
+        $ s12_keep = keepsakes["sayori"][0]
+        "Back in my room I empty my pockets onto the desk. There's [s12_keep], the bus ticket, a pen that doesn't work. I line them up, which is a thing I never used to do. I'm not sure when I started."
+    "From the window, the gap between the houses is only a narrow strip of grass and a drainpipe. It has never looked narrower."
+    "Her light is on. It's the middle of the day, and it's on. I stand and watch it for a while, and then I put my shoes back on and go downstairs."
+    stop music fadeout 2.0
     return

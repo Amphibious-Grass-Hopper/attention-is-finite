@@ -7,6 +7,7 @@ label monika_ch3:
     scene bg club_day
     with dissolve_scene_full
     play music t8
+    call club_room_look(2, False)
     "On Wednesday I'm early, and she isn't there. It's the first time I've seen the club room without her in it. It looks like a stage set after a performance, every prop in place, and nobody left to be moved by it."
     "The whiteboard is clean. It's very, very clean. It's the kind of clean you get from rubbing, over and over, at one spot, until the surface has gone dull and pale. There's a faint ghost of grey where the writing used to be."
     "I stand in front of it, and I find I can almost read it. It's like looking at a word you've said too often. I can see the shape. I can see the first letter. I think it was a list."

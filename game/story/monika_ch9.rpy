@@ -7,6 +7,7 @@ label monika_ch9:
     scene bg club_day
     with dissolve_scene_full
     play music t6
+    call club_room_look(2, False)
     "The club is closed on Tuesday. There's a sign on the door, in her handwriting: 'Staff meeting. Back tomorrow.' She asked me to come anyway, and to knock three times."
     "She opens before I finish the third. She's been waiting behind it."
     show monika 1a zorder 2 at t11
