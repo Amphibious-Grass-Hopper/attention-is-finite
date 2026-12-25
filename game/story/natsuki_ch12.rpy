@@ -2,6 +2,7 @@
 # One short epilogue per ending. Called from the ending labels in route_natsuki.rpy.
 
 label natsuki_after(kind):
+    call n12_prelude(kind)
     if kind == "good":
         scene bg residential_day
         with dissolve_cg
@@ -57,4 +58,51 @@ label natsuki_after(kind):
         n 1l "...Fine. But you've got to listen this time."
         "She stands behind me, and puts her hand over mine on the spatula, and shows me. The batter folds in a long slow ribbon. We both watch it settle."
         "There's no panel in the corner. No numbers. Just two of us, and the warm room, and a tray of tiny cat faces, waiting to be made."
+    return
+
+# ---------------------------------------------------------------
+# A few days after the festival, before the epilogue proper.
+# ---------------------------------------------------------------
+label n12_prelude(kind):
+    scene bg city_street_day
+    with dissolve_scene_full
+    play music t2
+    $ n12_kept, n12_broke = afr_promise_totals()
+    "On Monday the bunting's gone from the school gate, and there are still tiny bits of confetti in the cracks of the pavement, like the last stubborn evidence of a party."
+    $ afr_cameo("neighbour_young_m", "casual", "neutral", "right")
+    "Kenji's waiting at the bus stop with his flask and his bicycle, as if it were the most natural place in the world. He raises a hand when he sees me, and then lets it fall, awkwardly, as though he wasn't sure he was allowed."
+    neighbour_young_m "I'm not asking for details. It's not my place. I just wanted to say, the green door was open this morning. Wide open. First time I've seen that."
+    if kind == "bad":
+        neighbour_young_m "And then it was shut again by nine. I don't know what that means. I thought you should know I noticed."
+        "He says it kindly, and it's worse than if he'd shouted. I thank him. It comes out as a croak."
+    elif n11_opened_door:
+        neighbour_young_m "There was a car on Friday. A woman in a grey coat, with a folder. She was there an hour. It's the first time anyone official has come in through that gate and come out again looking like they meant it."
+        "He grins, quick and a bit shy, and looks away at the road."
+    else:
+        neighbour_young_m "It was quiet, mostly. A kind of quiet I don't like. I'll keep listening. I wanted you to know I'm still doing it."
+    $ afr_cameo_hide("neighbour_young_m")
+    "On the bus, nobody speaks. A woman opposite me is carrying a sponge cake in a clear plastic box, on her knees, with both hands. I watch it all the way to the school gate."
+    if n10_staff == "told" or n11_opened_door:
+        "In the corridor, outside the room with the long frosted window, Natsuki's sitting on the bench with a paper cup, being very still. She sees me and her whole face goes through three expressions in a second, and ends up somewhere flat and fierce and shy."
+        show natsuki 1c zorder 2 at t11
+        n 1c "It's Monday. I've got the... I've got the kettle thing. At ten past nine. I'm early. Don't say anything."
+        if n12_kept > n12_broke:
+            n 5s "You did what you said. About the cupcakes, and the walks, and... all of it. I didn't write it on the card. I didn't have to. I just remembered."
+        elif n12_broke > n12_kept:
+            n 1g "You didn't always show up. I know. I counted. But you showed up on the day it mattered, and I stopped counting after that. I think that's allowed."
+        else:
+            n 1g "You didn't do everything. You did enough. I used to think those were different things."
+        "The door opens. A quiet woman with a cardigan and reading glasses says her name, not loudly. Natsuki stands, and puts the paper cup in the bin, and straightens her blazer."
+        n 1l "Wait here. Don't go. Or go, and come back. Just... be around."
+        mc "I'll be around."
+        "She goes in. The door closes without a sound. I sit on the bench and listen to nothing, for fifty minutes, and it's the best listening I've ever done."
+        hide natsuki
+    elif kind == "bad":
+        "The corridor's quiet. Natsuki isn't at her usual place. There's a cupcake on my desk when I get to class, in a napkin, with a very small, perfect face piped on it. There's no note."
+    else:
+        "The corridor's quiet, and Natsuki's already gone in, and I haven't the courage to go after her. I sit on the bench instead, and take out the napkin from my pocket, and unfold it, and put it back."
+    if keepsakes["natsuki"]:
+        $ n12_keep = keepsakes["natsuki"][0]
+        "I turn [n12_keep] over in my pocket. It's a small, stubborn weight, and I find I'm holding it the way you'd hold a hand."
+    stop music fadeout 2.0
     return

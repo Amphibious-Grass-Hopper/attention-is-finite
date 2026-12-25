@@ -205,3 +205,11 @@ The user builds a ZIP with Build Distributions, then the Mac friend extracts it 
   - `sayori_ch12`: `s12_prelude(kind)` runs before every epilogue (Mrs. Ishida, Aiko, promise totals, keepsake).
 - New variables: `s10_mum_talk`, `s10_window`, `s10_argued`, `s11_stalls_seen`, `s11_crisis`, `s11_hold`, `s11_aiko_seen`.
 - Tested: quickcheck 0 problems; lint clean apart from the missing sound file; 30 random playthroughs; chapters 10 to 12 run directly with forced menu choices in six state variants and every epilogue kind. Not run in the real game.
+
+## Natsuki Act 3 (Dec 25)
+- `natsuki_ch10`: `n10_dawn` (6am cooking room, Kenji at the bus stop, her phone ringing out), `n10_school` (Ms. Hayashi; telling her sets `n10_staff = "told"` and `nb_natsuki_adult`), `n10_clubroom` (cupcake trials, may trigger `neglect_interrupt`), `n10_poem` ("Twenty Minutes", reply in `n10_poem_reply`), `n10_rehearsal` (sets `n10_read_poem`), `n10_eve` (the original Festival Eve, unchanged so `n10_stance` still works), `n10_night` (messages at 2am; her mother's promise).
+- `natsuki_ch11`: `n11_morning` (original morning), `s11_stalls` (shared with Sayori's route, two of four stalls), `n11_stage` (stall and readings, unchanged), `n11_gate` (her father at the gate; non-graphic; three choices set `n11_gate` to stood/fetched/froze; staff stepping in sets `n11_opened_door`), `n11_dusk`, `n11_last` (the question and endings, unchanged).
+- `natsuki_ch12`: `n12_prelude(kind)` runs before every epilogue (Kenji, the counsellor, promise totals, keepsake).
+- Her father is only ever shown calm and quiet; no violence is shown or described. Adult help is shown as slow and real, not a clean fix.
+- New variables are reset in `script.rpy` start (this also fixes the Sayori Act 3 variables, which were missing).
+- Tested: quickcheck 0 problems; lint clean apart from the sound file; chapters 10 to 12 run directly with forced choices in six variants (all three gate branches, every epilogue kind); 30 random playthroughs. Not run in the real game.
