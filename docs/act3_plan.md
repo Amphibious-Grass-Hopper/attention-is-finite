@@ -17,7 +17,7 @@ Goal: each route's Act 3 (chapters 10 to 12) reaches 15,000 to 25,000 words and 
 
 ## Order and status
 1. Sayori: written (about 11,500 prose words in ch10 to 12; room to grow toward 15,000).
-2. Natsuki: written (about 9,000 prose words in ch10 to 12, plus the shared stall scenes). Yuri, then Monika: not started. Each keeps its existing chapter labels and ending logic.
+2. Natsuki: written (about 9,000 prose words in ch10 to 12, plus the shared stall scenes). Yuri: written (about 10,000 prose words in ch10 to 12, plus the shared stall scenes). Monika: not started. Each keeps its existing chapter labels and ending logic.
 3. Endings and special endings are written after all four routes (user's order).
 
 ## Rules

@@ -85,6 +85,8 @@ label afr_stolen(voice):
         s 1l "You said '[afr_said_back].' To [afr_said_name]. I heard it from the queue."
     elif voice == "natsuki":
         n 1g "'[afr_said_back].' That's what you said to [afr_said_name]. I was right there."
+    elif voice == "yuri":
+        y 1u "You said '[afr_said_back].' To [afr_said_name]. I wasn't trying to hear it."
     $ afr_said = ""
     return
 

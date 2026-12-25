@@ -213,3 +213,11 @@ The user builds a ZIP with Build Distributions, then the Mac friend extracts it 
 - Her father is only ever shown calm and quiet; no violence is shown or described. Adult help is shown as slow and real, not a clean fix.
 - New variables are reset in `script.rpy` start (this also fixes the Sayori Act 3 variables, which were missing).
 - Tested: quickcheck 0 problems; lint clean apart from the sound file; chapters 10 to 12 run directly with forced choices in six variants (all three gate branches, every epilogue kind); 30 random playthroughs. Not run in the real game.
+
+## Yuri Act 3 (Dec 25)
+- `yuri_ch10`: `y10_station` (Wednesday evening, her mum's six-oh-four train; mum is Haruka; uses `y6_mum_trust`), `y10_school` (Daichi on the ladder; Ms. Hayashi asks if he is unkind to Yuri; telling her sets `y10_told_staff`), `y10_clubroom` (tea, may trigger `neglect_interrupt`), `y10_poem` ("Ticket Stubs", reply in `y10_poem_reply`), `y10_rehearsal` (Daichi films from the back unless `y10_told_staff`; sets `y10_daichi`), `y10_eve` (the original library scene with the key, unchanged so `y10_stance` still works), `y10_night` (messages: her father's book, nineteen days).
+- `yuri_ch11`: `y11_morning` (original), `s11_stalls` (shared), `y11_stage` (the readings, unchanged apart from "Seam" now written "all week"), `y11_stairs` (Daichi tips out her shoebox of tickets; three choices set `y11_stairs_choice` to stood/ran/froze; her mum and the principal step in), `y11_dusk` (platform at dusk; the missing Tuesday ticket; she asks her mum to stay), `y11_last` (the library scene, moved to the evening, then the ending choice; unchanged logic).
+- `yuri_ch12`: `y12_prelude(kind)` runs before every epilogue (Emi, the school after Daichi, promise totals, keepsake). Kinds: together, dark, bad, held, cups, turned.
+- Self-harm appears only as words (nineteen days without); it is supported, not shown. Bullying is shown without graphic detail; adults act.
+- New variables are reset in `script.rpy` start.
+- Tested: quickcheck 0 problems; lint clean apart from the sound file; chapters 10 to 12 run directly with forced choices in six variants (all three stairs branches, every epilogue kind); 30 random playthroughs. Not run in the real game.

@@ -107,6 +107,15 @@ label start:
     $ n10_poem_line = ""
     $ n10_night_safe = ""
     $ n11_gate = ""
+    $ y10_mum_talk = ""
+    $ y10_told_staff = False
+    $ y10_daichi = ""
+    $ y10_poem_reply = ""
+    $ y10_night_reply = ""
+    $ y10_argued = False
+    $ y11_stairs_choice = ""
+    $ y11_ticket = False
+    $ y11_daichi_end = ""
     $ s10_mum_talk = ""
     $ s10_window = ""
     $ s10_poem_title = ""
