@@ -9,14 +9,29 @@ label sayori_after(kind):
         play music t2
         "It's the Tuesday after the festival. Or it's another Tuesday. We've stopped checking."
         "The club's fuller than it was. The missing desks are back, a bit crooked. Somebody's put a plant on the windowsill, and nobody will admit to it."
-        show natsuki 1c zorder 2 at t21
-        show yuri 1a zorder 2 at t22
-        "Natsuki has a new manga on the shelf. It's blue. She's pretending it's the old one. Yuri has a cup of tea in each hand, and she holds one out to me without a word."
-        y 2a "I made too much. I mean, it's yours if you want it."
-        n 4b "She always makes too much. It's a whole thing."
-        "They're arguing about the right amount of sugar, and their sentences have their ends. It's the loveliest noise I've ever heard."
-        hide natsuki
-        hide yuri
+        $ afr_absent = afr_pick_absent("sayori")
+        $ afr_absent_name = afr_gname[afr_absent]
+        if afr_absent == "natsuki":
+            show yuri 1a zorder 2 at t11
+            "Yuri has a cup of tea in each hand, and she holds one out to me without a word."
+            y 2a "I made too much. I mean, it's yours if you want it."
+            "Natsuki's chair is by the window. Her manga is on the shelf, the old one. She doesn't come in. Nobody moves the chair, and nobody says her name."
+            hide yuri
+        elif afr_absent == "yuri":
+            show natsuki 1c zorder 2 at t11
+            "Natsuki has a new manga on the shelf. It's blue. She's pretending it's the old one. She sits, and she doesn't look at the other chair."
+            "Yuri's chair is by the window. Her cup is on the desk, empty. She doesn't come in. Nobody moves the chair, and nobody says her name."
+            hide natsuki
+        else:
+            show natsuki 1c zorder 2 at t21
+            show yuri 1a zorder 2 at t22
+            "Natsuki has a new manga on the shelf. It's blue. She's pretending it's the old one. Yuri has a cup of tea in each hand, and she holds one out to me without a word."
+            y 2a "I made too much. I mean, it's yours if you want it."
+            n 4b "She always makes too much. It's a whole thing."
+            "They're arguing about the right amount of sugar, and their sentences have their ends. It's the loveliest noise I've ever heard."
+            hide natsuki
+            hide yuri
+            "Monika's chair is at the head of the table, pushed in. She doesn't come in. Nobody moves it, and nobody says her name."
         show sayori 1a zorder 2 at t11
         "Sayori comes in last. She's late, with her shoelaces undone and a bag of biscuits clutched to her chest. Her smile arrives a little behind her, the way a person's shadow does on a bright day."
         s 1a "Sorry! I woke up and it was all grey. I wasn't going to come. And then I thought, no, they'll have biscuits."

@@ -16,6 +16,9 @@ label natsuki_after(kind):
         n 5s "She didn't say it was nothing. She said it wasn't, and that I'd done the right thing to say. I don't know what happens next. But she said we'd work it out."
         "It isn't a happy ending. It's something better, or at least something truer. She sits down. She takes out a tin. She puts a cupcake on my desk, with a tiny face, and says, 'It's not an apology. It's just... it's for being here.'"
         "I eat it. It's strawberry in the middle."
+        $ afr_absent = afr_pick_absent("natsuki")
+        $ afr_absent_name = afr_gname[afr_absent]
+        "On the way out I pass the club room. [afr_absent_name]'s chair is still out from Friday. She isn't in it. Nobody has moved it."
     elif kind == "bad":
         scene bg club_day
         with dissolve_cg

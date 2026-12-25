@@ -8,14 +8,30 @@ label yuri_after(kind):
         play music t2
         "On Monday, the library smells of dust and cut grass, because someone's left a window open. Yuri's in her usual seat, with a book she isn't reading."
         "The corner's still there. It's a faint pale line, easy to miss, like the seam of a well-made coat. Neither of us mentions it. But when I sit beside her, she moves her chair half an inch, so our shoulders are nearly touching, and I understand that's the answer."
-        show natsuki 1c zorder 2 at t21
-        show sayori 1a zorder 2 at t22
-        "The door opens, and Natsuki barges in with a plate of cupcakes, followed by Sayori, who's carrying a thermos and trying to look as if she's not carrying it for Yuri."
-        n 4b "Don't make it weird. I just made too many."
-        s 4a "We brought tea! The smoky one. We think. Natsuki said it smells like a bonfire."
-        "Yuri looks at them, and then at me, and her whole face changes. I've seen her smile in a hundred ways. This is the first I'd call easy."
-        hide natsuki
-        hide sayori
+        $ afr_absent = afr_pick_absent("yuri")
+        $ afr_absent_name = afr_gname[afr_absent]
+        if afr_absent == "natsuki":
+            show sayori 1a zorder 2 at t11
+            s 4a "I brought tea. I think it's the smoky one."
+            "Natsuki's chair is by the door. She doesn't come in. Nobody moves it, and nobody says her name."
+            "Yuri looks at Sayori, and then at me, and her whole face changes. I've seen her smile in a hundred ways. This is the first I'd call easy."
+            hide sayori
+        elif afr_absent == "sayori":
+            show natsuki 1c zorder 2 at t11
+            n 4b "Don't make it weird. I just made too many."
+            "Sayori's chair is by the window. She doesn't come in. Nobody moves it, and nobody says her name."
+            "Yuri looks at Natsuki, and then at me, and her whole face changes. I've seen her smile in a hundred ways. This is the first I'd call easy."
+            hide natsuki
+        else:
+            show natsuki 1c zorder 2 at t21
+            show sayori 1a zorder 2 at t22
+            "The door opens, and Natsuki barges in with a plate of cupcakes, followed by Sayori, who's carrying a thermos and trying to look as if she's not carrying it for Yuri."
+            n 4b "Don't make it weird. I just made too many."
+            s 4a "We brought tea! The smoky one. We think. Natsuki said it smells like a bonfire."
+            "Yuri looks at them, and then at me, and her whole face changes. I've seen her smile in a hundred ways. This is the first I'd call easy."
+            hide natsuki
+            hide sayori
+            "Monika's chair is by the lamp. She doesn't come in. Nobody moves it, and nobody says her name."
         "That night, in the margin of the book, I find a line in her tiny hand: 'I left the last page blank. I'm going to start filling it in tomorrow. Would you like to help?'"
         "I write 'yes'. The pencil doesn't go through the page this time. It just rests there, and the word looks right."
     elif kind == "dark":

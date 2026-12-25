@@ -41,12 +41,32 @@ init python:
         tied = [g for g in ["sayori", "natsuki", "yuri", "monika"] if attention[g] == top]
         return renpy.random.choice(tied)
 
+    def afr_pick_absent(who):
+        # The kind ending still loses someone. Ties keep list order, so the same save doesn't shuffle her.
+        others = [g for g in ["sayori", "natsuki", "yuri", "monika"] if g != who]
+        top = max(neglect[g] for g in others)
+        for g in others:
+            if neglect[g] == top:
+                return g
+        return others[0]
+
+    def afr_overhear(who, said, back):
+        # Remember the first thing said to someone who is not the route. One line, not a log.
+        if afr_said or who == route:
+            return
+        store.afr_said_to = who
+        store.afr_said = said
+        store.afr_said_back = back
+
 # ---------------------------------------------------------------
 # Free-time hub: the player chooses who to spend each slot with.
 # Girls who are not chosen are left watching, which feeds jealousy.
 # ---------------------------------------------------------------
 default girls = ["sayori", "natsuki", "yuri", "monika"]
 default neglect = {"sayori": 0, "natsuki": 0, "yuri": 0, "monika": 0}
+default afr_said_to = ""
+default afr_said = ""
+default afr_said_back = ""
 default visited = []
 default d4_chosen = ""
 default walked_home = True
@@ -54,6 +74,19 @@ default hub_left = 0
 default hub_pick = ""
 default hub_idx = 0
 default int_who = None
+
+# One stolen sentence. The route girl repeats a line you said to someone else, with one word wrong.
+# Only if that someone has been left out, and only the first line you actually said.
+label afr_stolen(voice):
+    if afr_said == "" or afr_said_to == route or neglect[afr_said_to] < 3:
+        return
+    $ afr_said_name = afr_gname[afr_said_to]
+    if voice == "sayori":
+        s 1l "You said '[afr_said_back].' To [afr_said_name]. I heard it from the queue."
+    elif voice == "natsuki":
+        n 1g "'[afr_said_back].' That's what you said to [afr_said_name]. I was right there."
+    $ afr_said = ""
+    return
 
 # mode "club" is a normal afternoon in the clubroom. mode "text" is a day away from school: the
 # choices are messages to answer, nobody can walk in on a conversation, and a girl who is not

@@ -208,6 +208,7 @@ label n11_dusk:
     "Natsuki finds me by the tea urn. She's holding two paper cups and her face has been washed, quite recently, and her eyes are red at the corners in the way that means she's been very brave in a toilet cubicle."
     n 1c "Here. It's hot. I put in too much sugar. That's your problem, not mine."
     "I take it. It's very sweet, and I drink it all."
+    call afr_stolen("natsuki")
     if n10_read_poem:
         n 5s "I read the whole thing. 'Twenty Minutes'. The proper one. I told you I would, and I didn't think I would, and I did. Everyone clapped. Even the sarcastic one."
         mc "I know. I was in the front row."

@@ -221,6 +221,7 @@ label s11_stall_sayori:
     menu:
         "\"As long as you want.\"":
             mc "As long as you want. I'm here."
+            $ afr_overhear("sayori", "I'm here.", "I'm hers.")
             if route == "sayori":
                 $ control += 1
             else:
@@ -228,6 +229,7 @@ label s11_stall_sayori:
             s 4r "Don't say it like that! I'll only believe you!"
         "\"I'll come back before the readings.\"":
             mc "I'll come back before the readings. Save me a biscuit."
+            $ afr_overhear("sayori", "I'll come back before the readings.", "I'll come back after the readings.")
             $ attend("sayori", 1)
             s 4a "I'll save you the one with the most sugar. For emergencies."
         "\"Give me one for Natsuki, too.\"":
@@ -260,6 +262,7 @@ label s11_stall_natsuki:
     menu:
         "\"They're brilliant. I mean it.\"":
             mc "They're brilliant. The angry ones especially."
+            $ afr_overhear("natsuki", "They're brilliant.", "They're finished.")
             $ attend("natsuki", 1)
             n 4b "Obviously they are. I made them."
             "It comes out half-hearted, because the smile in it is real, and she doesn't know where to put it."
@@ -305,6 +308,7 @@ label s11_stall_yuri:
             "We stand there for ten minutes, and in that time we sell four books and a great deal of tea. She laughs once, a startled, rusty sound."
         "\"Can I borrow the book under the cloth?\"" if afr_promise_state("yuri") == "kept":
             mc "Can I borrow the book? The one you won't quite let go of."
+            $ afr_overhear("yuri", "Can I borrow the book?", "Can I keep the book?")
             $ attend("yuri", 2)
             y 2a "It's the one I read when I was eleven. My father's handwriting is in the margin. I don't lend it."
             y 1u "But I kept the promise in my head as you, so... please bring it back. Not because of the book."
@@ -318,6 +322,7 @@ label s11_stall_yuri:
             "I drink the tea. It's bitter and floral and it takes the edge off the afternoon. She watches me finish it with a kind of anxious tenderness."
             y 1a "...Was it all right?"
             mc "It was lovely."
+            $ afr_overhear("yuri", "It was lovely.", "It was lonely.")
             "She looks as though I've handed her a medal."
     hide yuri
     return
@@ -345,10 +350,12 @@ label s11_stall_monika:
     menu:
         "\"You've done an incredible job.\"":
             mc "You've done an incredible job. All of it. I mean that."
+            $ afr_overhear("monika", "I mean that.", "I mean you.")
             $ attend("monika", 1)
             m 1b "Thank you. Truly. Do you know, it's the first time anyone's said it without wanting something afterwards?"
         "\"Come and sit down. Five minutes.\"":
             mc "Come and sit down with me. Five minutes. The queue can wait."
+            $ afr_overhear("monika", "The queue can wait.", "The queue can leave.")
             $ attend("monika", 1)
             m 1a "I can't. I really shouldn't. There's the... all right. Five minutes."
             "She comes round the desk. We sit on the low wall together and watch the lanterns sway, and she doesn't say anything clever for the whole five minutes. It's the nicest thing I've ever heard her do."
@@ -489,6 +496,7 @@ label s11_dusk:
         s 1a "Oh. That's a nice way to say it."
     else:
         s 1b "The fountain's the first quiet bit of the day. I almost didn't come over, in case I used it up."
+    call afr_stolen("sayori")
     s 1l "My mum's here. I saw her by the gate. She's pretending she isn't, with a camera. It's very sweet and I'd like to hide in a bin."
     if s11_aiko_seen:
         mc "She asked me which end to look through."

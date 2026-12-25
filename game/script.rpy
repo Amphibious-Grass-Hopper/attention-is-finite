@@ -24,6 +24,9 @@ label start:
     $ ignored = 0
     $ control = 0
     $ neglect = {"sayori": 0, "natsuki": 0, "yuri": 0, "monika": 0}
+    $ afr_said_to = ""
+    $ afr_said = ""
+    $ afr_said_back = ""
     $ aware = 0
     $ yw = []
     $ nw = []

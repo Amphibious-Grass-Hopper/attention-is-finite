@@ -12,11 +12,25 @@ label monika_after(kind):
         m 1b "I'm trying a thing. It's called not knowing what happens next."
         mc "How is it?"
         m 1a "Awful. I'd like to do it again tomorrow."
-        show sayori 1a zorder 2 at t21
-        show natsuki 1c zorder 2 at t22
-        "The door opens, and the others come in, one by one, arguing about the biscuits. Nobody looks at the clock. Monika doesn't, either. I notice, because I've been watching her hands, and they've stopped counting."
-        hide sayori
-        hide natsuki
+        $ afr_absent = afr_pick_absent("monika")
+        $ afr_absent_name = afr_gname[afr_absent]
+        if afr_absent == "sayori":
+            show natsuki 1c zorder 2 at t21
+            "Natsuki comes in with the biscuits. She sits. She doesn't look at the other chair."
+            "Sayori's chair is by the door. She doesn't come in. Nobody moves it, and nobody says her name."
+            hide natsuki
+        elif afr_absent == "natsuki":
+            show sayori 1a zorder 2 at t21
+            "Sayori comes in with the biscuits. She puts them down and takes a seat, and she doesn't call into the corridor."
+            "Natsuki's chair is by the cupboard. She doesn't come in. Nobody moves it, and nobody says her name."
+            hide sayori
+        else:
+            show sayori 1a zorder 2 at t21
+            show natsuki 1c zorder 2 at t22
+            "The door opens, and Sayori and Natsuki come in, arguing about the biscuits. Nobody looks at the clock. Monika doesn't, either. I notice, because I've been watching her hands, and they've stopped counting."
+            hide sayori
+            hide natsuki
+            "Yuri's chair is under the clock. She doesn't come in. Nobody moves it, and nobody says her name."
         "After, in the music corridor, she plays me the tune that turns aside. This time, she lets it turn. It goes somewhere I didn't expect, and she laughs, and says, 'Oh. So that's where it goes.'"
     elif kind == "bad":
         scene bg club_day
