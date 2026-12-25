@@ -227,9 +227,9 @@ label n11_dusk:
         "She nods at my pocket. \"You've still got [n11_keep], haven't you? You keep patting it.\" I hadn't realised. I pat it again, and she almost smiles."
     "A bell rings somewhere in the school, thin and silvery, and the courtyard hushes. The festival is ending. It's the longest day of my life, and it's gone in a breath."
     n 1c "Come on. We're doing the last thing. Don't dawdle."
-    call afr_crack("One hour. One hour. One hour. One hour.")
+    call afr_crack("A place. A place. A place. A place.")
     "The words flicker at the edge of the lanterns and fade, and nobody else looks up. Natsuki stops. She looks at the place where they were, and her hand tightens on her cup."
-    n 1g "That one. It's for you. Isn't it. I always thought it was for me."
+    n 1g "A place. That's the shelf. I always thought that voice was talking about me."
     hide natsuki
     stop music fadeout 2.0
     return

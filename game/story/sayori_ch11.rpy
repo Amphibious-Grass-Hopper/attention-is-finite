@@ -89,10 +89,10 @@ label s11_last:
     scene bg club_festival
     with wipeleft_scene
     play music t9
-    "Later, when the room's emptied, the paper lanterns are still lit and the floor's covered in confetti. Everyone else has drifted off to the field. I find Sayori sitting on a desk by the window, swinging her feet, with her ribbon in her lap."
+    "The courtyard has gone amber. The lanterns are lit. I find Sayori back in the club room, on a desk by the window, ribbon in her lap, the icing still on her cheek from the stall."
     show sayori 1l zorder 2 at t11
-    "She doesn't turn round. She's looking out at the field, where a hundred small figures are moving in the sun. The light through the window is so bright that it makes her look as though she's printed on it."
-    s 1l "I counted the whole room. Just now, during Yuri's poem. Do you know what it came out as?"
+    "She doesn't turn round. Outside, the field is a line of small lights. The sun has already gone."
+    s 1l "I counted the room during the poems. Do you know what it came out as?"
     mc "What?"
     s 1d "Everyone. Every single person was getting exactly the right amount. And it didn't feel good. It felt like nobody was actually there."
     "She laughs, once, small and cracked."
@@ -221,7 +221,10 @@ label s11_stall_sayori:
     menu:
         "\"As long as you want.\"":
             mc "As long as you want. I'm here."
-            $ control += 1
+            if route == "sayori":
+                $ control += 1
+            else:
+                $ attend("sayori", 1)
             s 4r "Don't say it like that! I'll only believe you!"
         "\"I'll come back before the readings.\"":
             mc "I'll come back before the readings. Save me a biscuit."
@@ -284,7 +287,7 @@ label s11_stall_yuri:
         "She straightens a book that's already straight."
     elif afr_promise_state("yuri") == "kept":
         y 2a "You kept it. The promise. I thought... I didn't mind if you couldn't. I made peace with that. But I'm very glad."
-        "She takes a small, worn paperback from under the cloth and holds it out like it's a very precious egg. \"I saved this one. For you. It's the one I read when I was eleven. It's got my father's handwriting in the margin.\""
+        "Her hand stays on a small, worn paperback under the cloth. She doesn't lift it."
     elif afr_promise_state("yuri") == "broken":
         y 1u "It's all right. It really is. I'd already planned what to say if you didn't come. It was a good speech. I'll never get to use it, so thank you for that."
         "It's meant to be a joke. She laughs at it in the wrong place, a beat too late."
@@ -295,16 +298,22 @@ label s11_stall_yuri:
         y 1u "There's a thing I do. When I'm waiting. I count how many people look at the stall and keep walking. It's forty-one so far. It was thirty-nine when you arrived. I'm sorry. That's not a thing to say to a person who's come to see you."
         "Her sleeve has ridden up a quarter inch, and I look away before I mean to. She sees me look. She pulls the cuff down, and neither of us says a word about it."
     menu:
-        "\"Forty-one is a bad count. Let's fix it.\"":
+        "\"Forty-one is a bad count. Let's fix it.\"" if neglect["yuri"] >= 3:
             mc "Forty-one's a bad count. Let's fix it. I'll stand here with you for a bit."
             $ attend("yuri", 1)
             y 1u "You don't have to. But... if you did, it might not be so bad. It could be forty-one and one."
             "We stand there for ten minutes, and in that time we sell four books and a great deal of tea. She laughs once, a startled, rusty sound."
-        "\"Can I borrow the book with your dad's writing?\"":
-            mc "Can I borrow the book? The one with the margin notes? I'll take care of it."
+        "\"Can I borrow the book under the cloth?\"" if afr_promise_state("yuri") == "kept":
+            mc "Can I borrow the book? The one you won't quite let go of."
             $ attend("yuri", 2)
-            y 2a "Oh. I... I don't lend that one. It's the only thing of his that isn't in a box."
-            y 1u "But... I think I'd like to lend it to you. Please bring it back. Please. Not because of the book. Because of what it means if you do."
+            y 2a "It's the one I read when I was eleven. My father's handwriting is in the margin. I don't lend it."
+            y 1u "But I kept the promise in my head as you, so... please bring it back. Not because of the book."
+            "She puts it in my hands and then folds hers, as if she needs them to be empty."
+        "Stay a minute." if neglect["yuri"] < 3:
+            mc "I'll stay a minute. The tea's still hot."
+            $ attend("yuri", 1)
+            y 1a "Oh. Then I'll... I'll pour it properly."
+            "We don't sell anything. She stops counting the people who walk past, which I think was the point."
         "Drink the tea and say nothing.":
             "I drink the tea. It's bitter and floral and it takes the edge off the afternoon. She watches me finish it with a kind of anxious tenderness."
             y 1a "...Was it all right?"
@@ -360,7 +369,11 @@ label s11_crisis:
     play music t8
     "The readings are over, and the crowd's thinned to the people who don't want to go home. I slip out into the corridor for air, and the corridor has changed in some way I can't name."
     "The lanterns have stopped swaying. Every one of them hangs perfectly still, as if somebody's pressed pause on a very large toy. Out in the courtyard a hundred voices are still talking, and none of them is louder than the next."
-    "I count them. I don't mean to. Four lanterns, then eight, then sixteen. They're all blinking in the same order. The sarcastic boy was right. I wish I hadn't looked."
+    "I count them. I don't mean to. Four lanterns, then eight, then sixteen. They're all blinking in the same order."
+    if "sarcastic" in fc_picks:
+        "The sarcastic boy was right. I wish I hadn't looked."
+    else:
+        "Nobody told me to count them. I wish I hadn't started."
     call afr_meter_flash(1.0)
     show monika 2b zorder 2 at t11
     "Monika's standing at the end of the corridor, beside the door to the storage room. She isn't holding the clipboard. I realise that I've never seen her without something in her hands, and without it she looks suddenly younger, and not at all in control."
@@ -370,34 +383,24 @@ label s11_crisis:
     with dissolve
     show monika 2a zorder 2 at t11
     "It isn't storage at all, on the other side. It's the club room, empty, the way it was before the stars went up, and I understand that I'm not meant to ask how the door works."
-    m 2a "I'm going to say the thing now, and I'd be grateful if you'd let me finish. I remember. All of it. Every morning. Every Monday that's been Monday more than once."
-    m 2b "I've known since the first time. I didn't tell you, because telling you would have been the first way to lose you, and I'd decided not to lose you. I decided that very firmly. I can see now it was the wrong way round."
-    if aware >= 3:
-        "I don't say that I've guessed it. I don't need to. She watches me not say it and gives a small, tired nod, like a doctor reading a chart she'd hoped to be wrong."
-    else:
-        "I don't understand, and I say so, and she nods as if this were the answer she'd expected, and the saddest one."
-    m 1d "Each time, I've tried something new. I've been kinder. I've been colder. I've given everyone exactly equal time. I've given nobody any. And it always comes back to the same place. A room. A choice. And someone left outside it."
-    m 2b "It's not unfairness. It's arithmetic. You have a certain amount of yourself, and there are four of us, and every hour you give to one is an hour that somebody else sits through alone. I've watched it happen thirty-one times."
-    "Thirty-one. She says the number very gently, as though it had a face."
+    m 2a "I was going to explain the mornings. I had it ready. It was going to sound fair."
+    m 1d "It isn't fair. So I'm not going to say it in a cupboard, while the day is still going on outside."
     menu:
-        "\"Why didn't you ask me for help?\"":
-            mc "Thirty-one times. Why didn't you ask me for help?"
-            $ attend("monika", 2)
-            $ aware += 1
+        "\"You can tell me later.\"":
+            mc "You can tell me later. Not in here."
+            $ attend("monika", 1)
             $ s11_crisis = "help"
-            m 1d "Because the help I wanted was for you to choose me. And I knew I couldn't ask for that without making it worse for everyone else."
-            m 2b "That's the part that I can't stand about myself. I'm fair, in every way that can be measured. I'd just very much like, once, not to be."
-        "\"Is this why you keep watching the door?\"":
-            mc "Is that why you keep looking at the dark above the door?"
+            m 1d "Later. Yes. If there is a later that isn't this same room."
+        "\"Is this about the door?\"":
+            mc "Is this about the dark above the door?"
             $ aware += 1
             $ s11_crisis = "door"
-            m 1a "You noticed. Yes. There's something there. Something that watches how long you spend on each of us. It doesn't want anything, exactly. It simply counts."
-            m 2b "I used to think that if I were good enough, it would stop. I've tried being good for thirty-one rounds. It hasn't blinked."
-        "\"I don't want to choose.\"":
-            mc "I don't want to choose. I don't want any of this."
+            m 1a "You noticed that. Don't ask me what it is. Not yet."
+        "\"I don't want to hear it.\"":
+            mc "I don't want to hear it. Not today."
             $ control += 1
             $ s11_crisis = "refuse"
-            m 2b "I know. I don't think anyone wants to. That's what makes it so cruel. It only works on people who care."
+            m 2b "All right. Then we won't."
     "The door behind us opens, and the sound of the festival comes in, small and bright, a radio left on in another house."
     hide monika
     show sayori 1l zorder 2 at t11
@@ -420,9 +423,8 @@ label s11_crisis:
         m 1a "Thank you, Sayori. That was kind."
         s 4a "It's only juice!"
     "For a moment it's three people in a room and a very large silence, and then all the lanterns in the corridor outside blink, together, and the whole building seems to take a breath."
-    call afr_crack("One hour. One hour. One hour. One hour.")
-    s 1h "Did you hear that? Did you... it said... it was in my head. It said one hour."
-    "She's gone very pale, and the cup tips in her hand, and a single orange stripe runs down her wrist and drips on the floor. She doesn't look at it."
+    "Sayori's cup tips. A single orange stripe runs down her wrist. She doesn't look at it."
+    s 1h "Did the lights do that on purpose?"
     menu:
         "Take her hand and hold it. Steady.":
             "I cross the room in three steps and take her hand, the wet one, and I hold it between both of mine until the trembling slows."
@@ -430,12 +432,12 @@ label s11_crisis:
             $ s11_hold = True
             s 1l "It's okay. I'm okay. I just got a bit scared. I'm not scared now."
             "It's a lie, and a kind one. She squeezes my hand back, hard."
-        "Tell her what Monika told you.":
-            mc "Sayori, listen. There's something going on. Monika's been telling me. It's about the days, about the loop, and about us."
+        "Ask if she felt it too.":
+            mc "Did you feel that? The lights. I'm not going to pretend I know what it was."
             $ aware += 1
             $ s11_hold = False
-            s 1h "I know. I think I've always known. It's like there's a room behind the room, and I can feel the draught."
-            "She says it matter-of-factly, and Monika shuts her eyes, because it's the most painful thing she's heard all day."
+            s 1h "I did. It's like there's a room behind the room, and I can feel the draught."
+            "She says it matter-of-factly, and Monika shuts her eyes."
         "Tell her it's only the lights.":
             mc "It's only the lights. It's the festival. Everything's flickering because of all the extensions."
             $ control += 1
@@ -486,7 +488,7 @@ label s11_dusk:
         mc "You didn't interrupt anything. You gave her somewhere to put her hands."
         s 1a "Oh. That's a nice way to say it."
     else:
-        s 1b "I know you've been busy. It's fine. You've been busy with everybody. I think that's... I think that might be the thing I like about you the most, and the thing I find hardest."
+        s 1b "The fountain's the first quiet bit of the day. I almost didn't come over, in case I used it up."
     s 1l "My mum's here. I saw her by the gate. She's pretending she isn't, with a camera. It's very sweet and I'd like to hide in a bin."
     if s11_aiko_seen:
         mc "She asked me which end to look through."
@@ -495,7 +497,7 @@ label s11_dusk:
     s 1a "Make a wish. You're supposed to. I'm not supposed to tell you what I've wished for. It's a rule."
     menu:
         "Make a wish out loud.":
-            mc "I wish you'd let people stay without keeping score."
+            mc "I wish the lantern gets further than the gate."
             $ attend("sayori", 1)
             s 1l "That's not fair. That's the one I was going to wish."
             "She looks at the lantern, and then at me, and her mouth moves, and no sound comes out."
