@@ -105,8 +105,8 @@ label promise_ask(g):
     menu:
         "Promise.":
             mc "I promise."
-            $ promises.append({"girl": g, "key": pr[0], "what": pr[2], "ch": act2_ch, "att0": attention[g], "need": 2, "state": "open"})
             $ attend(g, 1)
+            $ promises.append({"girl": g, "key": pr[0], "what": pr[2], "ch": act2_ch, "att0": attention[g], "need": 2, "state": "open"})
             if g == "sayori":
                 s 4a "Really? Oh. Okay. I'll remember it. I'll remember it twice."
             elif g == "natsuki":

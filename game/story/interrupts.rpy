@@ -17,6 +17,7 @@ default int_choice = None
 default int_wounds = 0
 default int_used_open = []
 default int_walked = []
+default int_gone = None
 
 # Deep insults: how each girl comes across. Six per ordered pair.
 define jl_deep = {

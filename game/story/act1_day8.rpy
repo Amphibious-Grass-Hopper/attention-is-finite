@@ -38,8 +38,14 @@ label act1_day8:
     "I open it, and it isn't a message."
     call afr_meter_flash(1.8)
     "Four names. Four numbers. A small jagged word beneath them that I don't have time to read before it's gone."
-    $ d8_fav = afr_gname[favourite()]
-    "One of the numbers was bigger than the rest. [d8_fav]'s. I'd like to say I was surprised."
+    python:
+        d8_top = max(attention.values())
+        d8_leaders = [g for g in girls if attention[g] == d8_top]
+    if len(d8_leaders) == 1:
+        $ d8_fav = afr_gname[d8_leaders[0]]
+        "One of the numbers was bigger than the rest. [d8_fav]'s. I'd like to say I was surprised."
+    else:
+        "None of the numbers stood above the rest. They sat level. I'd like to say I was surprised."
     "I don't know what the numbers measure. I'm afraid I do."
     "The screen goes dark, and for a second there's a face in it, mine, and behind me, very faintly, someone standing exactly where I'd been looking."
     "When I turn round, there's only the gate."
