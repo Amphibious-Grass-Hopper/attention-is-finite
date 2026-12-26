@@ -21,7 +21,7 @@ label monika_ch3:
             $ m3_looked_at_notes = True
             $ aware += 1
             $ noticed += 1
-            "There's a stack of index cards, held with a green rubber band. They're covered in her tidy handwriting, and each one's dated. Not with a date, exactly. With a number: '1.' '2.' '3.' They go up to thirty-nine."
+            "There's a stack of index cards, held with a green rubber band. They're covered in her tidy handwriting, and each one's dated. Not with a date, exactly. With a number: '1.' '2.' '3.' They go up to forty-one."
             "I read the top one. It says: 'Don't tell him. He'll leave. Wait for the second week.' The one underneath says: 'He sat in the wrong chair. Start again.' And the one under that says, simply: 'Please.'"
             "My hands have gone cold. I put them back exactly as they were, in the exact order, and close the drawer. I'm very careful. I'm very aware of how careful I'm being."
         "Take one card.":
@@ -44,7 +44,7 @@ label monika_ch3:
             $ aware += 1
             $ noticed += 1
             m 1d "Numbers?"
-            mc "Up to thirty-nine."
+            mc "Up to forty-one."
             "She doesn't answer for a long time. She looks at the whiteboard, the pale grey patch on it, as though it's an old friend. Then she gives a small shrug, and a smaller smile."
             m 2b "They're notes. For myself. You must think I'm very odd."
             m 1c "...It helps, sometimes. Keeping a record. In case I forget what I was trying to do."
@@ -79,7 +79,7 @@ label persp_monika_ch3:
         "He looked. I knew he would. I left the drawer open on purpose, and I'm still furious with myself for how much I wanted him to."
     else:
         "He didn't look. I left the drawer open on purpose, and he closed it, softly, like a gentleman. I'm still furious with myself for how much I wanted him to look."
-    "It's thirty-nine this time. It was thirty-eight before the last reset. It will be forty by the end of the month, and I'll have learned nothing that fits on a card."
+    "It's forty-one this time. It was forty before the last reset. I keep thinking the next card will be the one that stays written, and I'll have learned nothing that fits on it."
     "The thing nobody tells you is that you stop being able to lie to the people you love, and you stop being able to tell them the truth. You find a third thing. You find a way to smile that means both, and neither."
     if m3_told_her:
         "He asked, and I told him they were notes. It's even true. They're notes about him. They're notes about the exact words that didn't work."

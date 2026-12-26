@@ -227,7 +227,7 @@ The user builds a ZIP with Build Distributions, then the Mac friend extracts it 
 - `monika_ch11`: `m11_morning` (original opening), `m11_parents` (original parents scene), `s11_stalls` (shared), `m11_stage` (the readings; if `m10_poem_reply == "stage"` she also reads "Marble", `m11_marble`), `m11_crisis` (a ten-second rewind only she and the MC notice; `m11_crisis`), `m11_dusk` (her mother comes back alone; `m11_mum`), `m11_last` (the original corridor scene and ending choices, moved to dusk wording).
 - `monika_ch12`: `m12_prelude(kind)` runs before every epilogue (Mr. Watanabe or the piano heard from the road, the principal, promise totals, keepsake).
 - Her parents are cold and absent, never cruel. The mother's return is small and real, not a fix.
-- Reset count: Monika's own route says forty-one (ch3 says thirty-nine, ch9 says forty), but Sayori's route has her say thirty-one. This is an open inconsistency to settle later.
+- The reset count is forty-one all the way through her route. Chapter 3's cards, chapter 9's open page, the night before the festival, and the rewind all say forty-one. Forty is the attempt that already ended.
 - New variables are reset in `script.rpy` start.
 
 ## Monika Act 3, longer (Dec 26)
