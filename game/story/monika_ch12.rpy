@@ -2,6 +2,7 @@
 # One short epilogue per ending. Called from the ending labels in route_monika.rpy.
 
 label monika_after(kind):
+    call m12_prelude(kind)
     if kind == "partner":
         scene bg club_day
         with dissolve_cg
@@ -72,4 +73,56 @@ label monika_after(kind):
         "Behind me, the club room is quiet. Then there's a single, soft sound. It might be a chair. It might be a pen being put down, a bit crooked, on a table."
         "I stand there a long time, in a corridor with no more corridor in it. And then, because I can't not, I turn and look."
         "The door is open. The light is on. She's at the whiteboard, facing the room, and she's writing, very slowly, something I can't read. She doesn't look back. I think it's the kindest thing she's ever done."
+    return
+
+# ---------------------------------------------------------------
+# The Monday after: her road, the principal, and the cups.
+# ---------------------------------------------------------------
+label m12_prelude(kind):
+    scene bg residential_day
+    with dissolve_scene_full
+    play music t2
+    $ m12_kept, m12_broke = afr_promise_totals()
+    "On Monday I walk to school by her road, which isn't on my way. The houses are white, and gated, and asleep. A single magpie is doing a long, pleased inventory of a lawn."
+    if nb_monika_resident:
+        $ afr_cameo("resident", "casual", "smile", "right")
+        resident "Morning. Number thirty-one. You're the one from the bus shelter."
+        if m11_mum in ("stayed", "said", "away"):
+            resident "I heard it on Saturday night. The piano. With the window open. It went on past where it always stops, and I stood in my own garden in my slippers and listened to the end of a tune I've been hearing the first sixty bars of for nineteen years."
+            $ afr_cameo("resident", "casual", "sad", "right")
+            resident "I nearly went round to tell her. I didn't. It didn't seem like mine to say. But somebody ought to."
+        else:
+            resident "I didn't hear the piano this weekend. First time in a year. I hope that's good news. I'm choosing to think it's good news."
+        $ afr_cameo_hide("resident")
+    else:
+        "From somewhere behind a very high hedge, a piano is playing. It's the same tune, but it goes on, now, past a place where I'd have said it ought to stop."
+    if kind == "bad":
+        "I walk past her gate, and it doesn't open for me. I wait a moment. I think I'd have liked it to."
+    else:
+        "As I pass her gate, it opens before I get there. For a moment I think it's for me. Then I see it's a delivery van, and I laugh, and she'd have laughed too."
+    scene bg corridor_festival
+    with dissolve_scene_full
+    if m10_staff == "told":
+        $ afr_cameo("principal", "uniform", "neutral", "right")
+        principal "A word, if you've got a moment. I took your advice. I had Monika in on Friday and didn't mention the festival once. I asked her how she was, and she said she was fine, and then she cried for twenty minutes in my office."
+        principal "I'm a little embarrassed to say that I've been writing 'excellent' on her reports for three years, and I couldn't tell you what colour her eyes are. I'm learning. Slowly. But I'm learning."
+        $ afr_cameo_hide("principal")
+    elif m10_staff == "praised":
+        $ afr_cameo("principal", "uniform", "neutral", "right")
+        principal "The festival was a triumph. A triumph! Monika is a credit to the school."
+        $ afr_cameo_hide("principal")
+        "He says it to the notice board, where a pinned flyer says 'Hartley Prize: Applications Open.' I read it twice. I think about a hand on a shoulder, placed, like a hand on a trophy."
+    else:
+        "The principal's door is open as I pass. He's on the phone, saying something about 'the girl who runs the literature club', and 'frankly, a remarkable asset.' I keep walking."
+    if m12_kept > m12_broke:
+        "On the club room table, there's a mug with my name on it, in her neat, firm writing, and tucked under it a folded index card: 'You kept most of what you said. It matters more than you'd think. M.'"
+    elif m12_broke > m12_kept:
+        "On the club room table, there's a mug with my name on it, in her neat, firm writing, and tucked under it a folded index card: 'You didn't always manage it. I know. I'm not keeping score any more. (I am. I'm trying not to.) M.'"
+    else:
+        "On the club room table, there's a mug with my name on it, in her neat, firm writing, and tucked under it a folded index card: 'Half and half. I'll take it. M.'"
+    if keepsakes["monika"]:
+        $ m12_keep = keepsakes["monika"][0]
+        "In my pocket, [m12_keep] sits where I left it. I take it out. It's the size of a small, ordinary thing, and it feels like a house key. I put it back."
+    "The club room door is open. There's a plate of Natsuki's cupcakes, and a vase with a single lily in it, and on the whiteboard, in all four colours, in a hand I've never seen on that board before, somebody's written: 'Meeting at three. No agenda.'"
+    stop music fadeout 2.0
     return

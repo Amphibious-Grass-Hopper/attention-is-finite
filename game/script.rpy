@@ -144,6 +144,14 @@ label start:
     $ m10_door = ""
     $ m10_stayed_late = False
     $ m11_took_stage = False
+    $ m10_piano = ""
+    $ m10_staff = ""
+    $ m10_poem_reply = ""
+    $ m10_poem_line = ""
+    $ m10_argued = False
+    $ m11_marble = False
+    $ m11_crisis = ""
+    $ m11_mum = ""
     $ monika_pull_ch = 5
     $ monika_pull_style = "schedule"
     $ monika_pull_done = False

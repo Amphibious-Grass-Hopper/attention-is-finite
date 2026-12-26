@@ -221,3 +221,11 @@ The user builds a ZIP with Build Distributions, then the Mac friend extracts it 
 - Self-harm appears only as words (nineteen days without); it is supported, not shown. Bullying is shown without graphic detail; adults act.
 - New variables are reset in `script.rpy` start.
 - Tested: quickcheck 0 problems; lint clean apart from the sound file; chapters 10 to 12 run directly with forced choices in six variants (all three stairs branches, every epilogue kind); 30 random playthroughs. Not run in the real game.
+
+## Monika Act 3 (Dec 26)
+- `monika_ch10`: `m10_house` (early morning at her empty house: gift cards from her parents, breakfast laid for one, the piano piece she has never finished; `m10_piano`), `m10_school` (Mr. Aoki the principal sees a model pupil; telling him she is tired sets `m10_staff = "told"`), `m10_clubroom` (the planning grid, chance of `neglect_interrupt`), `m10_poem` ("Marble", first draft; `m10_poem_reply`), `m10_rehearsal` (flawless, with a stuck clock), `m10_eve` (the original Festival Eve scene, unchanged, sets `m10_door` and `m10_stayed_late`), `m10_night` (her side, perspective card).
+- `monika_ch11`: `m11_morning` (original opening), `m11_parents` (original parents scene), `s11_stalls` (shared), `m11_stage` (the readings; if `m10_poem_reply == "stage"` she also reads "Marble", `m11_marble`), `m11_crisis` (a ten-second rewind only she and the MC notice; `m11_crisis`), `m11_dusk` (her mother comes back alone; `m11_mum`), `m11_last` (the original corridor scene and ending choices, moved to dusk wording).
+- `monika_ch12`: `m12_prelude(kind)` runs before every epilogue (Mr. Watanabe or the piano heard from the road, the principal, promise totals, keepsake).
+- Her parents are cold and absent, never cruel. The mother's return is small and real, not a fix.
+- Reset count: Monika's own route says forty-one (ch3 says thirty-nine, ch9 says forty), but Sayori's route has her say thirty-one. This is an open inconsistency to settle later.
+- New variables are reset in `script.rpy` start.
