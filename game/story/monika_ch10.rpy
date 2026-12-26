@@ -13,8 +13,13 @@ default m10_poem_line = ""
 label monika_ch10:
     $ afr_close_promises()
     call m10_house
+    call m10_voicemail
     call m10_school
+    call m10_left_passing
+    call m10_lunch
+    call m10_hayashi
     call m10_clubroom
+    call m10_persp_other
     call m10_poem
     call m10_rehearsal
     call m10_eve

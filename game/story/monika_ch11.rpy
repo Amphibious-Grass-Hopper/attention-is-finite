@@ -7,12 +7,18 @@ default m11_crisis = ""
 default m11_mum = ""
 
 label monika_ch11:
+    call m11_gate
     call m11_morning
     call m11_parents
     call s11_stalls
+    call m11_backstage
     call m11_stage
+    call m11_toast
     call m11_crisis
+    call m11_persp_other
     call m11_dusk
+    call m11_lantern
+    call m11_rival
     call m11_last
     return
 

@@ -3,6 +3,7 @@
 
 label monika_after(kind):
     call m12_prelude(kind)
+    call m12_note(kind)
     if kind == "partner":
         scene bg club_day
         with dissolve_cg
@@ -73,6 +74,8 @@ label monika_after(kind):
         "Behind me, the club room is quiet. Then there's a single, soft sound. It might be a chair. It might be a pen being put down, a bit crooked, on a table."
         "I stand there a long time, in a corridor with no more corridor in it. And then, because I can't not, I turn and look."
         "The door is open. The light is on. She's at the whiteboard, facing the room, and she's writing, very slowly, something I can't read. She doesn't look back. I think it's the kindest thing she's ever done."
+    if kind in ("partner", "partnership", "honest"):
+        call m12_week(kind)
     return
 
 # ---------------------------------------------------------------

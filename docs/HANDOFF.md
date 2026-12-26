@@ -229,3 +229,11 @@ The user builds a ZIP with Build Distributions, then the Mac friend extracts it 
 - Her parents are cold and absent, never cruel. The mother's return is small and real, not a fix.
 - Reset count: Monika's own route says forty-one (ch3 says thirty-nine, ch9 says forty), but Sayori's route has her say thirty-one. This is an open inconsistency to settle later.
 - New variables are reset in `script.rpy` start.
+
+## Monika Act 3, longer (Dec 26)
+All of this lives in `game/story/monika_act3_extra.rpy` and is called from `monika_ch10`, `monika_ch11` and `monika_ch12`. It reads real state: who is present or left, who is neglected, which girl poems were heard (`gp_seen`, via `afr_heard(g)`), and earlier Monika choices.
+- Chapter 10: `m10_voicemail` (her father's message, a parcel at the gate), `m10_lunch` (the bench under the tree, one beat per present girl, a gap for a girl who left), `m10_hayashi` (the English teacher on whoever has been staring), `m10_left_passing` (a girl you left, in the corridor), `m10_persp_other` (a perspective scene from the girl you've paid least attention to).
+- Chapter 11: `m11_gate` (the gate at ten past seven), `m11_backstage`, `m11_toast` (a cold girl can make you choose who to raise your cup to first), `m11_persp_other` (what a girl saw when the hall stopped), `m11_lantern` (`m11_lantern`), `m11_rival` (the most neglected girl stops you before the last question; `m11_rival_pick`).
+- Chapter 12: `m12_note` (a note on the harder endings), `m12_week` (the Wednesday after, on the kinder endings).
+- Bug found and fixed in testing: `afr_meter_flash` is a label and must be called with `call`, not `$`.
+- Length: Monika's Act 3 is now about 14,200 prose words counting every branch.

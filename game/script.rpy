@@ -152,6 +152,11 @@ label start:
     $ m11_marble = False
     $ m11_crisis = ""
     $ m11_mum = ""
+    $ m11_toast_cold = ""
+    $ m11_rival_g = ""
+    $ m11_rival_pick = ""
+    $ m11_lantern = ""
+    $ m10_lunch_dull = False
     $ monika_pull_ch = 5
     $ monika_pull_style = "schedule"
     $ monika_pull_done = False
