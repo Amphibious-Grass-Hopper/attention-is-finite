@@ -1,12 +1,30 @@
-# Extra sprites. Drop 832x1216 transparent PNGs into game/mod_assets/sprites/.
+# Extra sprites. Drop transparent PNGs into game/mod_assets/sprites/.
 # File name = <character>_<outfit>_<expression>.png, all lower case. Cast tags (see cast.rpy) may contain underscores.
 #   shopkeeper_apron_smile.png  ->  show shopkeeper apron smile
 #   sayori_casual_happy.png     ->  show sayori casual happy
 # The outfit part is optional: baker_smile.png -> show baker smile.
 # They sit alongside the template's own sprites and never replace them.
+# Every file is scaled to the same height and stood on the same line, so a taller
+# canvas does not lose its head or its feet.
 
 define afr_sprite_zoom = 0.6
+define afr_sprite_fit = 730
 default afr_alt_saved = {}
+
+transform afr_left:
+    xcenter 400
+    yanchor 1.0
+    ypos 1.03
+
+transform afr_right:
+    xcenter 880
+    yanchor 1.0
+    ypos 1.03
+
+transform afr_center:
+    xcenter 640
+    yanchor 1.0
+    ypos 1.03
 
 init 10 python:
     def afr_register_sprites():
@@ -26,7 +44,12 @@ init 10 python:
             attrs = tuple(p for p in stem[len(tag):].split("_") if p)
             if not attrs:
                 continue
-            renpy.image((tag,) + attrs, Transform(f, zoom=afr_sprite_zoom))
+            try:
+                _w, h = renpy.image_size(f)
+            except Exception:
+                h = 0
+            zoom = (float(afr_sprite_fit) / float(h)) if h else afr_sprite_zoom
+            renpy.image((tag,) + attrs, Transform(f, zoom=zoom))
 
     afr_register_sprites()
 
@@ -35,6 +58,9 @@ init 10 python:
 #   $ afr_cameo("conductor", "uniform", "serious", "right")
 #   $ afr_cameo_hide("conductor")
 init 11 python:
+    def afr_place(pos):
+        return getattr(renpy.store, {"left": "afr_left", "right": "afr_right", "center": "afr_center"}.get(pos, pos))
+
     def afr_cameo(tag, outfit, expr, pos="right", z=1):
         # Censored mode (a setting) hides the hand-made injury sprites, the "_alt" ones.
         if tag.endswith("_alt") and persistent.afr_censored:
@@ -43,7 +69,7 @@ init 11 python:
         for e in (expr, "neutral"):
             nm = "%s %s %s" % (tag, outfit, e)
             if renpy.has_image(nm):
-                renpy.show(nm, at_list=[getattr(renpy.store, pos)], zorder=z, tag=tag)
+                renpy.show(nm, at_list=[afr_place(pos)], zorder=z, tag=tag)
                 return True
         return False
 

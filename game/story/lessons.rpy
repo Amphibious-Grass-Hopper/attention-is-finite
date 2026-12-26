@@ -217,6 +217,7 @@ label lesson_corridor_sayori:
 label lesson_corridor_natsuki:
     scene bg corridor
     with wipeleft_scene
+    show natsuki 1g zorder 2 at t11
     $ afr_alt("natsuki", "uniform", "sleeves")
     "In the corridor, Natsuki's pushing her sleeve down over her wrist so hard that the cuff's gone grey."
     $ afr_alt_clear("natsuki")

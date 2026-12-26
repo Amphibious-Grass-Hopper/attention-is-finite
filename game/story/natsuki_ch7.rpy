@@ -90,9 +90,11 @@ label natsuki_ch7:
 
     "She crosses the road. She walks very upright, with her bag against her chest, and I see her glance back once, quickly, as if checking I haven't followed."
     "She goes down the street, past three houses, four, five. She stops at one with a green door, and puts her hand in her pocket for her key. She stands there for a long moment with her back to me, not turning it."
+    show natsuki 1g zorder 2 at t11
     $ afr_alt("natsuki", "uniform", "flinch")
     "Then she looks up, at the upstairs window, which is dark. She squares her shoulders. She unlocks the door, and goes in, and it closes behind her without a sound."
     $ afr_alt_clear("natsuki")
+    hide natsuki
     "I wait. A light comes on downstairs. After a minute, another, upstairs. I stay a while longer, to be sure. I don't know what I'm waiting for. The street is perfectly quiet."
     call flicker
     "For half a second, the green door isn't there. There's only a rectangle of flat grey, as if the house had been painted on a board and then left out in the rain. Then it's a door again, with a number, and a brass letterbox."

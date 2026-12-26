@@ -43,6 +43,7 @@ label m11_parents:
     $ afr_cameo("monika_mum", "formal", "neutral", "left")
     $ afr_cameo("monika_dad", "formal", "neutral", "right")
     "By the door, two people in very good coats are standing exactly where the queue starts, as if the queue had been arranged round them. I'd know them anywhere. She has her mother's height, and her father's way of being looked at."
+    show monika 1a zorder 2 at t11
     $ afr_alt("monika", "formal", "smile")
     "Monika crosses the room to them, and her smile is the one I've learned to watch. It's perfect, and it's the first one she's had to hold up since she walked in."
     $ afr_alt_clear("monika")
@@ -56,7 +57,7 @@ label m11_parents:
         "Introduce yourself, and say what Monika has done for the club.":
             mc "Hello. I'm [player]. I'm in the club. Monika's the reason it exists. I think you should look at the poetry wall. She wrote half of it."
             $ attend("monika", 1)
-            $ afr_cameo("monika_mum", "formal", "surprised", "left")
+            $ afr_cameo("monika_mum", "formal", "happy", "left")
             monika_mum "...Did she?"
             "For a moment, they both look at the wall, and the wall looks back. It's the longest anyone has looked at it all day."
         "Stay out of it. Let her handle it.":
@@ -176,7 +177,7 @@ label m11_dusk:
     show monika 1c zorder 2 at t11
     m 1c "...Mother?"
     monika_mum "I came back. Your father's in the car. He thinks I'm in the ladies'. I've got about four minutes."
-    $ afr_cameo("monika_mum", "formal", "surprised", "left")
+    $ afr_cameo("monika_mum", "formal", "sad", "left")
     monika_mum "I heard the second one. The poem. I was in the corridor, I didn't come in. I stood just outside the doors, and I listened to all of it, and I didn't take the call."
     monika_mum "I'd like to say I'm no good at this. I'm not. I never learned. But I stayed to the end of that one."
     "Monika doesn't move. I can see her counting. I can see her think, and discard, a hundred perfect replies."

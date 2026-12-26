@@ -103,6 +103,7 @@ label yuri_father_scene:
             mc "Would you read me the first page? If you want to."
             $ attend("yuri", 2)
             "She opens it very carefully. She reads, and her voice isn't the shy one. It's slower, warmer, almost like she's borrowing his. 'Once upon a time, there was a girl who was never lost, because she always knew where the books were.'"
+            show yuri 4a zorder 2 at t11
             $ afr_alt("yuri", "casual", "tears")
             "When she stops, she's crying without any fuss, tears just running down, and she doesn't wipe them."
             $ afr_alt_clear("yuri")
@@ -156,6 +157,7 @@ label yuri_father_scene:
 # ---------------------------------------------------------------
 # Natsuki route chapter 2: a small tell while baking (kept short; the full account is in chapter 7).
 label natsuki_sleeve_beat:
+    show natsuki 1g zorder 2 at t11
     $ afr_alt("natsuki", "uniform", "sleeves")
     "She pushes her sleeve up to read the timer on the oven, and then yanks it back down so fast that she knocks a spoon off the counter. It's a warm room. The window's open. She's wearing a long-sleeved shirt under her blazer."
     $ afr_alt_clear("natsuki")

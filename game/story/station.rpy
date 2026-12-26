@@ -90,7 +90,7 @@ label yuri_station:
         "Say you understand why she'd be careful.":
             mc "That's fair. I'd be careful too."
             $ y6_mum_trust += 2
-            $ afr_cameo("yuri_mum", "casual", "surprised", "left")
+            $ afr_cameo("yuri_mum", "casual", "happy", "left")
             yuri_mum "...Well. That's not what people usually say."
         "Tell her you're not going anywhere.":
             mc "I'm not going anywhere. I just wanted her to have someone waiting."
