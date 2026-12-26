@@ -3,6 +3,7 @@
 
 label natsuki_after(kind):
     call n12_prelude(kind)
+    call n12_note(kind)
     if kind == "good":
         scene bg residential_day
         with dissolve_cg
@@ -61,6 +62,7 @@ label natsuki_after(kind):
         n 1l "...Fine. But you've got to listen this time."
         "She stands behind me, and puts her hand over mine on the spatula, and shows me. The batter folds in a long slow ribbon. We both watch it settle."
         "There's no panel in the corner. No numbers. Just two of us, and the warm room, and a tray of tiny cat faces, waiting to be made."
+    call n12_week(kind)
     return
 
 # ---------------------------------------------------------------

@@ -16,7 +16,11 @@ label natsuki_ch10:
     $ afr_close_promises()
     call n10_dawn
     call n10_school
+    call afr_left_passing("natsuki")
+    call n10_lunch
+    call n10_manga
     call n10_clubroom
+    call afr_persp_other("natsuki", "eve")
     call n10_poem
     call n10_rehearsal
     call n10_eve

@@ -654,7 +654,11 @@ label m11_backstage:
             mc "I'll be in the front row. Dead centre. You'll see me."
             $ attend("monika", 1)
             m 1a "That's what I'm afraid of, and what I'm hoping for. I'll look at you at the beginning, and at the end. In between I'll look at the back wall. It's what the teachers say to do."
-    "A hand knocks twice on the other side of the curtain. It's Sayori, I think, from the cheerful rhythm of it, whispering 'five minutes!'. Monika straightens, and her hand lets go of mine. She doesn't go quickly. She goes in a straight line, with her page held against her chest, towards the little gap in the velvet."
+    if "sayori" not in left_girls:
+        "A hand knocks twice on the other side of the curtain. It's Sayori, I think, from the cheerful rhythm of it, whispering 'five minutes!'."
+    else:
+        "A hand knocks twice on the other side of the curtain, and a stagehand's voice says 'five minutes.'"
+    "Monika straightens, and her hand lets go of mine. She doesn't go quickly. She goes in a straight line, with her page held against her chest, towards the little gap in the velvet."
     hide monika
     stop music fadeout 2.0
     return

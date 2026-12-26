@@ -18,7 +18,8 @@ Goal: each route's Act 3 (chapters 10 to 12) reaches 15,000 to 25,000 words and 
 ## Order and status
 1. Sayori: written (about 11,500 prose words in ch10 to 12; room to grow toward 15,000).
 2. Natsuki: written (about 9,000 prose words in ch10 to 12, plus the shared stall scenes). Yuri: written (about 10,000 prose words in ch10 to 12, plus the shared stall scenes). Monika: written and lengthened (about 14,200 prose words in ch10 to 12, plus the shared stall scenes). Each keeps its existing chapter labels and ending logic.
-3. Endings and special endings are written after all four routes (user's order).
+3. Dec 26: Sayori, Natsuki and Yuri lengthened with their own extras files and the shared `act3_shared_extra.rpy` (see HANDOFF.md). Static counts including the shared stall hour: all four routes are past 15,000 words, but a single playthrough sees less than the static count.
+4. Endings and special endings are written after all four routes (user's order).
 
 ## Rules
 - Self-harm stays non-graphic and is never a shock beat; no line tells anyone to harm themselves.

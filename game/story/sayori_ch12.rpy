@@ -3,6 +3,7 @@
 
 label sayori_after(kind):
     call s12_prelude(kind)
+    call s12_note(kind)
     if kind == "good":
         scene bg residential_day
         with dissolve_cg
@@ -85,6 +86,7 @@ label sayori_after(kind):
         "I sit down on the floor beside the bed, and I lean my back against it. I don't say anything. It's the best thing I know how to do."
         s 1a "Thank you. I don't have to be good at this one."
         "After a while the light moves. Neither of us does."
+    call s12_week(kind)
     return
 
 # ---------------------------------------------------------------

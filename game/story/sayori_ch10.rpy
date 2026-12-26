@@ -13,7 +13,11 @@ label sayori_ch10:
     $ afr_close_promises()
     call s10_door
     call s10_school
+    call afr_left_passing("sayori")
+    call s10_lunch
+    call s10_bakery
     call s10_clubroom
+    call afr_persp_other("sayori", "eve")
     call s10_poem
     call s10_rehearsal
     call s10_eve

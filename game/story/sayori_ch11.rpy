@@ -8,11 +8,17 @@ default s11_aiko_seen = False
 default s11_hold = False
 
 label sayori_ch11:
+    call s11_gate_morning
     call s11_morning
     call s11_stalls
+    call s11_backstage
     call s11_stage
+    call s11_toast
+    call afr_persp_other("sayori", "festival")
     call s11_crisis
+    call afr_rival("sayori")
     call s11_dusk
+    call s11_photo
     call s11_last
     return
 

@@ -3,6 +3,7 @@
 
 label yuri_after(kind):
     call y12_prelude(kind)
+    call y12_note(kind)
     if kind == "together":
         scene bg residential_day
         with dissolve_cg
@@ -84,6 +85,7 @@ label yuri_after(kind):
         n 1c "You never pay attention. It's about weather."
         y 3a "Oh. I like weather. It's the one thing that's different every time."
         "She smiles at the room, and the room, for a moment, smiles back."
+    call y12_week(kind)
     return
 
 # ---------------------------------------------------------------

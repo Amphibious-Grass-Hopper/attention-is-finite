@@ -6,11 +6,17 @@ default n11_opened_door = False
 default n11_gate = ""
 
 label natsuki_ch11:
+    call n11_gate_morning
     call n11_morning
     call s11_stalls
+    call n11_backstage
     call n11_stage
     call n11_gate
+    call n11_toast
+    call afr_persp_other("natsuki", "festival")
     call n11_dusk
+    call n11_roof
+    call afr_rival("natsuki")
     call n11_last
     return
 

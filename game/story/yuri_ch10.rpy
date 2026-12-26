@@ -15,7 +15,11 @@ label yuri_ch10:
     $ afr_close_promises()
     call y10_station
     call y10_school
+    call afr_left_passing("yuri")
+    call y10_lunch
+    call y10_bookstall
     call y10_clubroom
+    call afr_persp_other("yuri", "eve")
     call y10_poem
     call y10_rehearsal
     call y10_eve

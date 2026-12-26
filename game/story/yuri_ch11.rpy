@@ -8,10 +8,16 @@ default y11_ticket = False
 default y11_daichi_end = ""
 
 label yuri_ch11:
+    call y11_gate_morning
     call y11_morning
     call s11_stalls
+    call y11_backstage
     call y11_stage
     call y11_stairs
+    call y11_toast
+    call afr_persp_other("yuri", "festival")
+    call y11_poemwall
+    call afr_rival("yuri")
     call y11_dusk
     call y11_last
     return
