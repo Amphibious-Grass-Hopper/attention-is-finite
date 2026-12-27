@@ -99,7 +99,7 @@ label club_hub(day, slots, prompt, mode="club"):
     $ visited = []
     $ hub_left = slots
     $ int_today = False
-    $ int_walked = []
+    $ int_gone = None
     if mode == "text":
         $ hub_cap_s = "Answer Sayori."
         $ hub_cap_n = "Answer Natsuki."
@@ -131,11 +131,10 @@ label club_hub(day, slots, prompt, mode="club"):
                 $ visited.remove(hub_pick)
                 $ visited.append(int_who)
                 $ hub_pick = int_who
-            $ int_hi = 0
-            while int_hi < len(int_walked):
-                if int_walked[int_hi] not in visited:
-                    $ visited.append(int_walked[int_hi])
-                $ int_hi += 1
+            # Block only this afternoon's walk-out. int_walked keeps the whole
+            # playthrough, so the journal can still name who left on an earlier day.
+            if int_gone and int_gone not in visited:
+                $ visited.append(int_gone)
         if int_choice != "skip":
             call expression ("d%d_%s" % (day, hub_pick))
         $ prompt = "Who next?"

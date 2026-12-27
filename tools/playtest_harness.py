@@ -110,6 +110,30 @@ def journal_about(attention, neglect, noticed, ignored, route, left_girls, left_
     return lines
 
 
+def promise_state(promises, girl):
+    kept = len([p for p in promises if p["girl"] == girl and p["state"] == "kept"])
+    broken = len([p for p in promises if p["girl"] == girl and p["state"] == "broken"])
+    if kept and broken:
+        return "mixed"
+    if kept:
+        return "kept"
+    if broken:
+        return "broken"
+    return "none"
+
+
+def promise_kept(attention, promise):
+    return attention[promise["girl"]] - promise["att0"] >= promise["need"]
+
+
+def day8_meter_line(attention):
+    top = max(attention.values())
+    leaders = [g for g in GIRLS if attention[g] == top]
+    if len(leaders) == 1:
+        return leaders[0]
+    return "tied"
+
+
 def ending_for(route, ignored, switches, attention, leave_min=10):
     if ignored >= 10:   # keep in step with collapse_threshold in attention.rpy
         return "collapse"
@@ -355,6 +379,37 @@ def main():
     school_src = (root / "game" / "story" / "students.rpy").read_text()
     check("afr_most_neglected_except(route)" in school_src, "the school alert still picks before it filters")
     check('if attention[fv] > attention[lo]' in school_src, "the festival drawing still treats a tie as a favourite")
+
+    hub_src = (root / "game" / "story" / "attention.rpy").read_text()
+    hub_body = hub_src.split("label club_hub", 1)[1].split("\nlabel ", 1)[0]
+    check("$ int_walked = []" not in hub_body, "club_hub still wipes walk-out history")
+    check("int_gone not in visited" in hub_body, "club_hub no longer blocks this afternoon's walk-out")
+    check("int_walked[int_hi]" not in hub_body, "club_hub still blocks every girl who ever walked out")
+
+    promise_src = (root / "game" / "story" / "promises.rpy").read_text()
+    promise_branch = promise_src.split('"Promise.":', 1)[1].split('"Say you\'ll try.":', 1)[0]
+    check(promise_branch.find("$ attend(g, 1)") < promise_branch.find("$ promises.append"), "Promise. still snapshots attention before the immediate +1")
+    attn = {"sayori": 4, "natsuki": 0, "yuri": 0, "monika": 0}
+    attn["sayori"] += 1
+    promised = {"girl": "sayori", "att0": attn["sayori"], "need": 2}
+    check(not promise_kept(attn, promised), "Promise. counted the immediate +1 toward need 2")
+    attn["sayori"] += 1
+    check(not promise_kept(attn, promised), "Promise. kept after only +1 follow-through")
+    attn["sayori"] += 1
+    check(promise_kept(attn, promised), "Promise. did not keep after +2 follow-through")
+    check(promise_state([
+        {"girl": "sayori", "state": "kept"},
+        {"girl": "sayori", "state": "broken"},
+    ], "sayori") == "mixed", "mixed promises were not reported as mixed")
+
+    day8_src = (root / "game" / "story" / "act1_day8.rpy").read_text()
+    check("d8_leaders" in day8_src and "len(d8_leaders) == 1" in day8_src, "Day 8 still names a favourite on a tie")
+    check(day8_meter_line({"sayori": 5, "natsuki": 5, "yuri": 1, "monika": 0}) == "tied", "Day 8 treated a tied max as a unique favourite")
+    check(day8_meter_line({"sayori": 6, "natsuki": 5, "yuri": 1, "monika": 0}) == "sayori", "Day 8 missed a unique max")
+
+    stall_src = (root / "game" / "story" / "sayori_ch11.rpy").read_text()
+    for girl in GIRLS:
+        check('afr_promise_state("%s") == "mixed"' % girl in stall_src, "%s stall still falls through on mixed promises" % girl)
 
     if problems:
         print("%d problem(s):" % len(problems))

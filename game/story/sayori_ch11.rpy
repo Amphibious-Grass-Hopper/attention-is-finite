@@ -216,6 +216,9 @@ label s11_stall_sayori:
     elif afr_promise_state("sayori") == "broken":
         s 1l "Oh. Hi. It's okay. About the thing. I'm not upset, honestly. I've got loads of biscuits."
         "She hands me one with both hands and doesn't look up. It's warm. She must have kept it under her cardigan."
+    elif afr_promise_state("sayori") == "mixed":
+        s 1k "You came. Some of the things you said you'd do, you did. Some of them you didn't. I kept both lists. I didn't know which one to put on my face."
+        "She smiles anyway, a little late, and holds out a biscuit as if the biscuit could pick a list for her."
     else:
         s 1b "It's the end of the festival in about an hour, and I've never told you what I like about this one. It's that nobody's counting who comes. They just come."
         "She hears herself and gives a small, startled laugh. \"Okay. That was a lie. I'm counting. I'm counting the whole queue.\""
@@ -257,6 +260,9 @@ label s11_stall_natsuki:
     elif afr_promise_state("natsuki") == "broken":
         n 1l "Oh. It's you. You're... I thought you were coming earlier. It's fine. I wasn't waiting. I was just standing here, in the exact same place, for the same reason."
         "It's meant to be sarcastic. It lands somewhere closer to the bone, and she hears it land, and busies herself with the boxes."
+    elif afr_promise_state("natsuki") == "mixed":
+        n 5s "You showed up. Don't look so pleased. I remember the ones you kept, and I remember the ones you didn't. I'm not doing the maths out loud."
+        "She slides a cupcake across anyway, then pulls the tray back an inch, as if she hasn't decided."
     else:
         n 5s "Everyone says the same thing about the ones that look bad. 'Oh, it's the thought that counts.' I hate that. I want it to count because it's good."
         "She holds out a cupcake so I can look at it properly, and it is, in fact, good. I tell her, and she goes a very fine pink."
@@ -298,6 +304,9 @@ label s11_stall_yuri:
     elif afr_promise_state("yuri") == "broken":
         y 1u "It's all right. It really is. I'd already planned what to say if you didn't come. It was a good speech. I'll never get to use it, so thank you for that."
         "It's meant to be a joke. She laughs at it in the wrong place, a beat too late."
+    elif afr_promise_state("yuri") == "mixed":
+        y 2a "You kept some of it. And some of it... I practised not minding. I'm still practising. I'm glad you came to the stall."
+        "She turns a paperback over, then back, as if the cover might tell her which half of the promise to mention."
     else:
         y 2v "It's strange, isn't it? A stall full of books. People walk past, and they read the spines, and they decide in a second which ones are for them. It's the quickest kind of being chosen."
         "She turns a book over in her hands, spine up, and puts it down very carefully."
@@ -345,6 +354,9 @@ label s11_stall_monika:
     elif afr_promise_state("monika") == "broken":
         m 2b "No, don't. Don't apologise. It would only force me to say that it doesn't matter, and I'd rather not lie in front of the programmes."
         "She writes a name on the clipboard in her immaculate hand. She presses a little too hard, and the pen goes through the paper."
+    elif afr_promise_state("monika") == "mixed":
+        m 1c "You kept some of what you promised, and not the rest. I wrote both down. I prefer a complete record, even when it isn't a comfortable one."
+        "She taps the clipboard once, then smiles, and the smile is warmer than the sentence."
     else:
         m 1a "I've been thinking about what happens afterwards. After the festival. After today. I've been thinking about it a lot, actually."
         "She taps the clipboard against her knee, once. It's a nervous gesture, and the most human thing I've seen her do all week."

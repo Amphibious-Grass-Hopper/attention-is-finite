@@ -74,6 +74,7 @@ label start:
     $ int_wounds = 0
     $ int_used_open = []
     $ int_walked = []
+    $ int_gone = None
     $ lesson_nudged = 0
     $ daichi_seen = False
     $ daichi_confronted = False
