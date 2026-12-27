@@ -250,3 +250,11 @@ Each route has its own extras file, plus one shared file used by all four routes
 - Bugs found and fixed while testing: `afr_meter_flash` is a label (use `call`, not `$`); Yuri's backstage read a poem-reply value that does not exist (real values are kept, read, beetles); Sayori's backstage read a value that does not exist (real: `s10_mum_talk == "promise"`); `sayori_bedroom` does not exist (use `sayori_room`); `sayori_mum` has no "casual" outfit (use "home").
 - Test note: `rg` is a game variable (set in `students.rpy`). Test scripts must not reuse that name.
 - Length by static count (every branch, so one playthrough sees less): route chapters plus route extras are about 9,800 (Sayori, without the shared stall hour that lives in her chapter 11), 11,700 (Natsuki), 12,500 (Yuri) and 14,300 (Monika). On top of that every route has the shared stall hour (about 5,000) and the shared extras (about 3,500, mostly alternatives, of which a playthrough sees a part).
+
+## Endings gallery (Dec 27)
+- Main menu, directly under Load: Endings. `game/story/endings_gallery.rpy` replaces the template's `screen navigation` (init offset 10) and adds that one button. The rest of the menu is the template's.
+- 42 entries, grouped Sayori, Natsuki, Yuri, Monika, then Game-wide. Counter is "x of 42".
+- The 8 hidden endings and You Left show as ??? with no hint until seen. Every other unseen ending shows its title and the plan's hint. A seen ending shows its real title and the word Seen.
+- `afr_end(title)` records the title in `persistent.afr_endings`. Natsuki's bad ending now records "Exactly Enough Room" and Monika's records "Tick The Box". The labels `ending_natsuki_bad` and `ending_monika_bad` are unchanged.
+- Final Day appears only after Ledger Closed has been seen, and starts `ending_ledger_closed`. That label is a one-line placeholder. The real scene replaces it.
+

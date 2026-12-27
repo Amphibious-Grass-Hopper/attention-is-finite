@@ -132,7 +132,7 @@ label ending_natsuki_bad:
     "I don't know how to say she won the wrong thing. She is waiting with her chin up, and the chin is trembling, and if I tell her the room is too small she will hear it as me leaving."
     "So I sit in the left-hand chair, the one she pointed at, and the label with my name on it stays where she stuck it, and neither of us peels it off."
     call natsuki_after("bad")
-    call afr_end("Control")
+    call afr_end("Exactly Enough Room")
     return
 
 label ending_natsuki_true:

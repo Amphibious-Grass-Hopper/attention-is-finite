@@ -20,7 +20,7 @@ Each AI job has a self-contained file in `docs/jobs/`. Start with `docs/jobs/00-
   The driver in `switching.rpy` plays chapters 1 to 9. Festival chapters are 10 and 11.
 - `game/story/route_*.rpy`: Act 3 for each girl. It calls her chapters 10 and 11, then an ending. The old `act2_*` labels in those files are only a fallback when a chapter file is missing.
 - `game/story/minigame_poem.rpy`: poem draft minigame. `perspective.rpy`: perspective scenes.
-- `game/story/startup.rpy`: content warning, AI disclosure and unofficial-mod screens shown before the template disclaimer and main menu. `choice_style.rpy`: choice-button position. The main menu is the template's own.
+- `game/story/startup.rpy`: content warning, AI disclosure and unofficial-mod screens shown before the template disclaimer and main menu. `choice_style.rpy`: choice-button position. The main menu is the template's, plus an Endings button from `endings_gallery.rpy`.
 - `game/mod_assets/`: user-supplied artwork (backgrounds, blank scene CGs, extra sprites, perspective cards). Never add pictures of the four girls: they use DDLC's own sprites.
 
 ## Rules

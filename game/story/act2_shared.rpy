@@ -249,6 +249,7 @@ label residual:
     return
 
 label afr_end(title):
+    $ afr_mark_ending(title)
     stop music fadeout 3.0
     scene black
     with dissolve_cg

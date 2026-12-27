@@ -124,7 +124,7 @@ label ending_monika_bad:
     m 1k "How was your day?"
     "It's the same question as yesterday. We both hear it. Neither of us laughs. She ticks the box beside it anyway, because an unticked box would mean the day had gone somewhere she didn't plan, and unplanned is where she loses me."
     call monika_after("bad")
-    call afr_end("Control")
+    call afr_end("Tick The Box")
     return
 
 label ending_monika_true:
