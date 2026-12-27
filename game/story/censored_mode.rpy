@@ -1,6 +1,17 @@
-# Censored mode: a setting that hides the hand-made injury sprites (the "<girl>_alt_..." files).
-# It shows as a button on the Settings screen, bottom left of the settings panel.
-# Scenes show those sprites with afr_cameo("yuri_alt", ...), which checks the setting.
+# The hand-made injury sprites (<girl>_alt_...) are packed into censored.rpa,
+# not into mod_assets.rpa. This file still ships in the normal scripts archive,
+# so the button exists even if that rpa is left out. With the rpa present,
+# Censored mode stops afr_cameo from showing those sprites.
+
+init 999 python:
+    build.archive("censored", "mod")
+    # First matching pattern wins, and options.rpy already sends every
+    # game/mod_assets file to mod_assets. Put the alt sprites ahead of that.
+    build.base_patterns.insert(0, (
+        "game/mod_assets/sprites/*_alt_*.png",
+        build.make_file_lists("censored"),
+    ))
+
 
 default persistent.afr_censored = False
 
