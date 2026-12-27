@@ -135,32 +135,4 @@ label ending_natsuki_bad:
     call afr_end("Exactly Enough Room")
     return
 
-label ending_natsuki_true:
-    "I talk past him, to her."
-    show natsuki 4w zorder 2 at t11
-    n "Who's that? That's not his voice."
-    n 1g "Oh. You're the big one. The one with all the other shelves."
-    n 2c "I could lock them. Your other games. I'd be careful."
-    menu:
-        "No. They're not yours.":
-            mc "No. They're not yours."
-            n 4b "Nobody's ever just said no to me and stayed."
-            mc "I'm still here."
-            n 1c "...Yeah. Okay. I'll keep this one shelf and I'll keep it nice."
-            call natsuki_after("shelf")
-            call afr_end("Meta: One Shelf")
-        "Do it, then.":
-            mc "Do it, then."
-            n 1l "You'll miss them."
-            "The quit button greys out, one letter at a time."
-            call afr_crack("I labelled you.")
-            call natsuki_after("labelled")
-            call afr_end("Meta: Labelled")
-        "Share it with me. We decide together.":
-            mc "Share it with me. We decide together."
-            n 5s "Together means you get to move things."
-            mc "And you get to complain."
-            n 1a "...I'm going to complain so much."
-            call natsuki_after("keys")
-            call afr_end("Meta: Both Keys")
-    return
+# The three meta endings, and the new ones, are in natsuki_endings.rpy. The selector is in endings.rpy.

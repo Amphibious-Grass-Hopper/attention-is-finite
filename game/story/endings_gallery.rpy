@@ -3,7 +3,7 @@
 # You Left, show as ??? with no hint until that ending has actually been reached.
 # The file labels of the two renamed endings are unchanged. Only the names shown here moved.
 # Ledger Closed can be replayed from Final Day once it has been seen. The scene itself
-# is not written yet: ending_ledger_closed is the label that scene will replace.
+# is ending_ledger_closed, in endings_game_wide.rpy.
 
 init offset = 10
 
@@ -174,10 +174,3 @@ screen afr_endings():
                             text row[0] size 22 color "#ffffff"
                             if row[1]:
                                 text row[1] size 18 color "#dddddd"
-
-
-label ending_ledger_closed:
-    scene black
-    with dissolve_scene_full
-    "The final day is still being written."
-    return

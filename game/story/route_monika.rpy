@@ -127,29 +127,4 @@ label ending_monika_bad:
     call afr_end("Tick The Box")
     return
 
-label ending_monika_true:
-    "I set him aside and answer her myself."
-    show monika 1c zorder 2 at t11
-    m "Hi."
-    m "I had a speech for this. I don't think I want it."
-    m 1d "What do you actually want? For this to last, for me to be honest, or to be able to leave?"
-    menu:
-        "I want it to last.":
-            mc "I want it to last."
-            m 1a "Then we build it small enough to keep, and you don't pretend you're always here."
-            call monika_after("partnership")
-            call afr_end("Meta: Partnership")
-        "I want the truth.":
-            mc "I want the truth."
-            m 1c "I don't know if I love you or if I love being the one you can't look away from."
-            m "I'd like time to find out. Will you let that be unfinished?"
-            call monika_after("honest")
-            call afr_end("Meta: Honest Minutes")
-        "I want to be able to leave.":
-            mc "I want to be able to leave."
-            m 1c "...Okay."
-            "She opens the door herself, and holds it."
-            call monika_after("adjourned")
-            call afr_crack("Meeting adjourned. Thank you for coming.")
-            call afr_end("Meta: Adjourned")
-    return
+# The three meta endings, and the new ones, are in monika_endings.rpy. The selector is in endings.rpy.

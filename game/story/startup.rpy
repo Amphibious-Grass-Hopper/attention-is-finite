@@ -26,6 +26,8 @@ label afr_splash:
     # Put the real splashscreen back, then run it. It ends with a return, which comes back here.
     $ config.label_overrides.pop("splashscreen", None)
     call splashscreen
+    # If the player closed the game with You Left, one short scene plays now, once.
+    call afr_welcome_back
     return
 
 screen afr_notice_frame(heading):

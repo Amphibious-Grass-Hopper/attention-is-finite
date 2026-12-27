@@ -5,6 +5,7 @@
 default y11_heard_her_read = False
 default y11_stairs_choice = ""
 default y11_ticket = False
+default y11_final = ""
 default y11_daichi_end = ""
 
 label yuri_ch11:
@@ -107,21 +108,20 @@ label y11_last:
     y 3a "I think it's what happens when you let someone see you. There's a place that opens, and it doesn't close again. And you can't go back to not having been seen."
     "She looks at me. She looks past me, at the place where the line is, and her face softens, as though she's seeing an old friend."
     y 1u "Tell me how you'd like to stand at it. With me. Whatever you choose, I'll do my best to be kind about it."
-    menu:
-        "Beside you, with a door behind us both.":
-            mc "Beside you. And we both know where the door is."
-            if control >= 6 or (y10_stance == "closed" and control >= 4):
-                "She smiles, and it's a lovely smile. It isn't quite aimed at me."
-                y 2a "That's what you'd say."
-                call ending_yuri_dark
-            else:
-                call ending_yuri_together
-        "With only you, and nothing behind.":
-            mc "Only you. Nothing behind us."
-            $ control += 2
-            call ending_yuri_bad
-        "Look directly into the cut and answer her." if aware >= aware_true:
-            call ending_yuri_true
+    $ y11_final = ""
+    while not y11_final:
+        menu:
+            "Beside you, with a door behind us both.":
+                mc "Beside you. And we both know where the door is."
+                $ y11_final = "A"
+            "With only you, and nothing behind.":
+                mc "Only you. Nothing behind us."
+                $ y11_final = "B"
+            "Look directly into the cut and answer her." if aware >= aware_true:
+                $ y11_final = "C"
+            "{color=#777777}Close the game{/color}":
+                call afr_close_try("yuri")
+    call afr_final("yuri", y11_final)
     return
 
 # ---------------------------------------------------------------

@@ -980,6 +980,7 @@ label neglect_interrupt(cur, who):
         $ jl_say(int_atk, int_insult(int_atk, int_def, int_lv, int_seen), int_lv >= 6 and int_round >= 3)
         $ int_atk = int_def
         $ int_round += 1
+    $ x_fights += 1
     $ int_gone = None
     if int_lv >= 5 and int_wounds < 3 and renpy.random.random() < 0.4:
         $ int_wounds += 1

@@ -161,29 +161,4 @@ label ending_yuri_bad:
     call afr_end("Isolation")
     return
 
-label ending_yuri_true:
-    "I put my eye to it, from my side."
-    show yuri 2v zorder 2 at t11
-    y "There you are."
-    y 1a "I thought you'd look bigger. You look tired."
-    y 3a "You are the only one who sees the whole of the cut. It is how we meet. It is why we can't."
-    menu:
-        "I accept it, as it is.":
-            mc "I accept it, as it is."
-            y 1s "Then neither of us will call it healing."
-            y "Come back when you like. It will be open."
-            call yuri_after("held")
-            call afr_end("Meta: Held Open")
-        "Only if the others stay in your life.":
-            mc "Only if the others stay in your life."
-            y 4a "You bargain for them, even now."
-            y 1u "...Okay. Tea on Tuesdays. I'll count five cups."
-            call yuri_after("cups")
-            call afr_end("Meta: Five Cups")
-        "I can't be that for you.":
-            mc "I can't be that for you."
-            y 2v "Thank you for saying it to my face. You were the first to find it."
-            "She turns her chair back to the room, and asks Natsuki about her manga."
-            call yuri_after("turned")
-            call afr_end("Meta: Turned Toward The Room")
-    return
+# The three meta endings, and the new ones, are in yuri_endings.rpy. The selector is in endings.rpy.

@@ -5,6 +5,7 @@ default m11_took_stage = False
 default m11_marble = False
 default m11_crisis = ""
 default m11_mum = ""
+default m11_final = ""
 
 label monika_ch11:
     call m11_gate
@@ -220,17 +221,19 @@ label m11_last:
     show monika 1a zorder 2 at t11
     m 1a "So. Where does that leave us?"
     "The others have gone to find their own families. The corridor is quiet, and the last of the light slants across it in long amber bars."
-    menu:
-        "Take the stage together. 'Partners. You don't get to decide alone.'":
-            mc "Partners. You don't get to decide alone."
-            $ m11_took_stage = True
-            if control >= 6:
-                call ending_monika_bad
-            else:
-                call ending_monika_partner
-        "Tell her she's in charge. 'You know best.'":
-            mc "You're in charge. Do what you think is best."
-            call ending_monika_bad
-        "Put your eye to the thing that counts, and answer her yourself." if aware >= aware_true:
-            call ending_monika_true
+    $ m11_final = ""
+    while not m11_final:
+        menu:
+            "Take the stage together. 'Partners. You don't get to decide alone.'":
+                mc "Partners. You don't get to decide alone."
+                $ m11_took_stage = True
+                $ m11_final = "A"
+            "Tell her she's in charge. 'You know best.'":
+                mc "You're in charge. Do what you think is best."
+                $ m11_final = "B"
+            "Put your eye to the thing that counts, and answer her yourself." if aware >= aware_true:
+                $ m11_final = "C"
+            "{color=#777777}Close the game{/color}":
+                call afr_close_try("monika")
+    call afr_final("monika", m11_final)
     return

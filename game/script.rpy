@@ -28,6 +28,12 @@ label start:
     $ afr_said = ""
     $ afr_said_back = ""
     $ aware = 0
+    $ x_fights = 0
+    $ n11_counsellor = False
+    $ n11_final = ""
+    $ y11_final = ""
+    $ m11_final = ""
+    $ afr_run_logged = False
     $ yw = []
     $ nw = []
     $ sw = []
@@ -256,6 +262,8 @@ label start:
     call act2_driver
     if ignored >= collapse_threshold:
         call collapse_ending
+    elif afr_no_club_ready():
+        call ending_no_club
     elif mixed_ending_ready():
         call ending_mixed
     else:

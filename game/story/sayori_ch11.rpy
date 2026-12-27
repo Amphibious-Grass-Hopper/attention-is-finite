@@ -107,22 +107,20 @@ label s11_last:
     s 1g "I think I've worked it out. I think I know what I'm supposed to ask you. It's the only question left."
     s 1x "If you only had one more hour, who would you spend it on?"
     "It's the end of the loop. I can feel that, the way you feel a step in the dark. The whole room's holding itself still, waiting for what I'll say, and above it, behind it, there's something else listening."
-    menu:
-        "Stay with her. But keep room for the others.":
-            mc "I'd spend it with you. And I'd spend the one after with Natsuki, and the one after that with Yuri, and Monika after that. I want to learn how to share."
-            if control >= 6:
-                "She smiles, and it's the right smile. Somehow, I know it's not for what I said."
-                s 4a "That's what he'd say."
-                "She's talking about someone else. She isn't talking to me."
-                call ending_sayori_bad
-            else:
-                call ending_sayori_good
-        "Give her the whole club. Just the two of you.":
-            mc "You. Just you. For the whole hour. I don't want anyone else."
-            $ control += 2
-            call ending_sayori_bad
-        "Answer her as yourself, not as [player]." if aware >= aware_true:
-            call ending_sayori_true
+    $ s11_final = ""
+    while not s11_final:
+        menu:
+            "Stay with her. But keep room for the others.":
+                mc "I'd spend it with you. And I'd spend the one after with Natsuki, and the one after that with Yuri, and Monika after that. I want to learn how to share."
+                $ s11_final = "A"
+            "Give her the whole club. Just the two of you.":
+                mc "You. Just you. For the whole hour. I don't want anyone else."
+                $ s11_final = "B"
+            "Answer her as yourself, not as [player]." if aware >= aware_true:
+                $ s11_final = "C"
+            "{color=#777777}Close the game{/color}":
+                call afr_close_try("sayori")
+    call afr_final("sayori", s11_final)
     return
 
 

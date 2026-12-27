@@ -4,6 +4,7 @@
 
 default n11_opened_door = False
 default n11_gate = ""
+default n11_final = ""
 
 label natsuki_ch11:
     call n11_gate_morning
@@ -91,21 +92,20 @@ label n11_last:
     "She turns round. She's got the cards in her hand, the four little index cards with their jars, and she holds them very carefully, as if they're hot."
     n 1l "Last thing. I'm going to ask you, and you've got to say it straight. No jokes. Are you on the shelf, or aren't you?"
     n 4w "And don't say 'it's complicated'. Everything's complicated. I want to know which way you'd put yourself."
-    menu:
-        "I'm with you, but I'm not an object.":
-            mc "I'm with you. But I'm not an object, and I'm not a jar. I walked here."
-            if control >= 6 or (n10_stance == "keep" and control >= 4):
-                "She smiles, and it's the most beautiful smile I've ever seen on her. And it's not quite for me. It's for the card in her hand."
-                n 1l "That's what you'd say. I wrote it. I wrote that one down."
-                call ending_natsuki_bad
-            else:
-                call ending_natsuki_good
-        "Put me wherever you want.":
-            mc "Put me wherever you want, Natsuki."
-            $ control += 2
-            call ending_natsuki_bad
-        "Speak to her from outside the screen." if aware >= aware_true:
-            call ending_natsuki_true
+    $ n11_final = ""
+    while not n11_final:
+        menu:
+            "I'm with you, but I'm not an object.":
+                mc "I'm with you. But I'm not an object, and I'm not a jar. I walked here."
+                $ n11_final = "A"
+            "Put me wherever you want.":
+                mc "Put me wherever you want, Natsuki."
+                $ n11_final = "B"
+            "Speak to her from outside the screen." if aware >= aware_true:
+                $ n11_final = "C"
+            "{color=#777777}Close the game{/color}":
+                call afr_close_try("natsuki")
+    call afr_final("natsuki", n11_final)
     return
 
 # ---------------------------------------------------------------
@@ -226,9 +226,16 @@ label n11_dusk:
     if n11_opened_door:
         mc "It's something."
         n 5s "Yeah. It's something."
+        $ n11_counsellor = True
     else:
-        mc "Would you want me to come with you to the counsellor? On Friday?"
-        n 1l "...Maybe. Ask me again on Friday. I might say yes. I might say yes before I know I've said it."
+        menu:
+            "Offer to go with her on Friday.":
+                mc "Would you want me to come with you to the counsellor? On Friday?"
+                n 1l "...Maybe. Ask me again on Friday. I might say yes. I might say yes before I know I've said it."
+                $ n11_counsellor = True
+            "Leave it for her to bring up.":
+                mc "Only if you want to talk about it. I'm not going to push."
+                n 1g "...Okay. Thanks. I mean it. Don't make me say it twice."
     if keepsakes["natsuki"]:
         $ n11_keep = keepsakes["natsuki"][0]
         "She nods at my pocket. \"You've still got [n11_keep], haven't you? You keep patting it.\" I hadn't realised. I pat it again, and she almost smiles."

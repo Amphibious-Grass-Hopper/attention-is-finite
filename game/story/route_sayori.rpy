@@ -60,32 +60,4 @@ label ending_sayori_bad:
     call afr_end("Possessive Bad")
     return
 
-label ending_sayori_true:
-    "I don't answer through him. I answer."
-    show sayori 1g zorder 2 at t11
-    s "...Oh."
-    s 1h "Your voice is different without him in front of it."
-    s "I've been jealous of you. You can leave. You have a whole outside to leave into."
-    menu:
-        "I'll come back.":
-            mc "I'll come back."
-            s 1k "You can't promise that for all of the times."
-            s 1x "You can promise it for the next one, though."
-            "She writes NEXT on the board and underlines it. It's the only date there."
-            call sayori_after("next")
-            call afr_end("Meta: The Next One")
-        "I can't promise that.":
-            mc "I can't promise that."
-            s 1h "Thank you for not making one up."
-            s 1a "Then I'll have today properly, while you're looking."
-            "She smiles. It arrives on time. She holds it until the window goes dark."
-            call sayori_after("looking")
-            call afr_end("Meta: While You're Looking")
-        "What would you want, if I weren't watching?":
-            mc "What would you want, if I weren't watching?"
-            "She thinks for so long that the screen dims."
-            s 1x "A morning I didn't have to be good at."
-            call afr_crack("Close the game gently, okay?")
-            call sayori_after("quiet")
-            call afr_end("Meta: A Quiet Morning")
-    return
+# The three meta endings are in sayori_endings.rpy (ending_sayori_meta_steady, _crossed, _quiet).
