@@ -263,6 +263,11 @@ label ending_ledger_closed:
 # ---------------------------------------------------------------
 # YOU LEFT: Close the game. Called from afr_close_try(g) once every other ending has been seen.
 # ---------------------------------------------------------------
+label ending_you_left:
+    $ yl_who = persistent.afr_left_who or "sayori"
+    call afr_you_left(yl_who)
+    return
+
 label afr_you_left(g):
     python:
         yl_cut = afr_left_cut[g][0]

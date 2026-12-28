@@ -1,6 +1,14 @@
 # Shared collapse: too many signs ignored
 
 label collapse_ending:
+    call collapse_setup
+    menu:
+        "Say their names, one by one.":
+            jump ending_collapse_named_line
+        "Keep not noticing.":
+            jump ending_collapse_one_line
+
+label collapse_setup:
     scene black
     with dissolve_scene_full
     "Act 3: Overlap"
@@ -29,13 +37,24 @@ label collapse_ending:
     "Then all four are looking through me."
     "All four" "We tried one at a time."
     "All four" "You didn't look closely at any of us, so we stopped keeping separate."
-    menu:
-        "Say their names, one by one.":
-            "Sayori. A bow settles. Natsuki. A voice sharpens. Yuri. A cup is set down. Monika."
-            "Monika takes a long while to come apart from the others. She is crying when she does."
-            call afr_end("Collapse: Named Again")
-        "Keep not noticing.":
-            "I ask what's for snacks. Something with all their voices tells me it's lovely that I asked."
-            call afr_crack("We are all your favourite now.")
-            call afr_end("Collapse: One Girl")
+    return
+
+label ending_collapse_named:
+    call collapse_setup
+    jump ending_collapse_named_line
+
+label ending_collapse_one:
+    call collapse_setup
+    jump ending_collapse_one_line
+
+label ending_collapse_named_line:
+    "Sayori. A bow settles. Natsuki. A voice sharpens. Yuri. A cup is set down. Monika."
+    "Monika takes a long while to come apart from the others. She is crying when she does."
+    call afr_end("Collapse: Named Again")
+    return
+
+label ending_collapse_one_line:
+    "I ask what's for snacks. Something with all their voices tells me it's lovely that I asked."
+    call afr_crack("We are all your favourite now.")
+    call afr_end("Collapse: One Girl")
     return
