@@ -141,7 +141,7 @@ label ending_natsuki_dark2:
     n 1a "See? That's why. That's why you can't go. He knows you're here now. You'd be out there, on the street, and he'd..."
     n 1l "It's safer in here. It's the safest place there is. I made it that way. I made it so it's the one place where nothing happens that I didn't choose."
     "She means it. That's the heart of it. She isn't doing something to me. She's doing the only thing she was ever shown, the one time anyone tried to keep her safe: she's locking the door and calling it love."
-    "I look at the back door, the one with the handle that sticks. There's a new bolt on it, bright steel, with sawdust still in the screw-holes. When did she do that? When I was asleep?"
+    "I look at the back door, the one with the handle that sticks. The key isn't in it. I don't ask where it's gone."
     n 1g "Don't look at it like that. It's not for you. It's for everybody else. You're not locked in. You're locked with."
     "I can hear the hum of the fridge. There's a cupcake on the table with a face on it, and the face is smiling, and the face is the only thing in the room that doesn't know."
     "The days don't have names after that. The soup is always warm. The notes arrive at the school, in my handwriting, and nobody questions them, because it's a very good copy."
