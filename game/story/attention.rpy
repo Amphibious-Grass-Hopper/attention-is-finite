@@ -63,6 +63,7 @@ init python:
 # Girls who are not chosen are left watching, which feeds jealousy.
 # ---------------------------------------------------------------
 default girls = ["sayori", "natsuki", "yuri", "monika"]
+default skip_streak = {}
 default neglect = {"sayori": 0, "natsuki": 0, "yuri": 0, "monika": 0}
 default afr_said_to = ""
 default afr_said = ""
@@ -141,11 +142,15 @@ label club_hub(day, slots, prompt, mode="club"):
     $ hub_idx = 0
     while hub_idx < 4:
         if girls[hub_idx] not in visited:
-            $ neglect[girls[hub_idx]] += 1
+            $ skip_streak[girls[hub_idx]] = skip_streak.get(girls[hub_idx], 0) + 1
+            if skip_streak[girls[hub_idx]] >= 2:
+                $ neglect[girls[hub_idx]] += 1
             if mode == "text":
                 call left_out_text(girls[hub_idx])
             else:
                 call left_out(girls[hub_idx], day)
+        else:
+            $ skip_streak[girls[hub_idx]] = 0
         $ hub_idx += 1
     return
 
