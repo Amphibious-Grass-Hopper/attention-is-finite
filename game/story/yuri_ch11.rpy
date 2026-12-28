@@ -108,16 +108,20 @@ label y11_last:
     y 3a "I think it's what happens when you let someone see you. There's a place that opens, and it doesn't close again. And you can't go back to not having been seen."
     "She looks at me. She looks past me, at the place where the line is, and her face softens, as though she's seeing an old friend."
     y 1u "Tell me how you'd like to stand at it. With me. Whatever you choose, I'll do my best to be kind about it."
+    $ y11_peel = afr_peel("yuri")
+    if y11_peel:
+        call afr_play("yuri", y11_peel, "")
+        return
     $ y11_final = ""
     while not y11_final:
         menu:
-            "Beside you, with a door behind us both.":
-                mc "Beside you. And we both know where the door is."
+            "Stand where we can both still see the door.":
+                mc "Here. Where the door is still in the room."
                 $ y11_final = "A"
-            "With only you, and nothing behind.":
-                mc "Only you. Nothing behind us."
+            "Stay, and let the door close.":
+                mc "I'll stay. Let it close."
                 $ y11_final = "B"
-            "Look directly into the cut and answer her." if aware >= aware_true:
+            "Look at the place, not at the girl in it." if aware >= aware_true:
                 $ y11_final = "C"
             "{color=#777777}Close the game{/color}":
                 call afr_close_try("yuri")

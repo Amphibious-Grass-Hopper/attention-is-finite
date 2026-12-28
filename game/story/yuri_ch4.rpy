@@ -85,7 +85,7 @@ label yuri_ch4:
     s 1x "I'm not jealous. I just do the sums sometimes. It's a habit."
     hide sayori
     call switch_offer("sayori")
-    if switch_pending:
+    if switch_pending or afr_ended:
         return
 
     scene bg residential_day

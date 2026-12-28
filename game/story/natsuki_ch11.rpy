@@ -92,16 +92,20 @@ label n11_last:
     "She turns round. She's got the cards in her hand, the four little index cards with their jars, and she holds them very carefully, as if they're hot."
     n 1l "Last thing. I'm going to ask you, and you've got to say it straight. No jokes. Are you on the shelf, or aren't you?"
     n 4w "And don't say 'it's complicated'. Everything's complicated. I want to know which way you'd put yourself."
+    $ n11_peel = afr_peel("natsuki")
+    if n11_peel:
+        call afr_play("natsuki", n11_peel, "")
+        return
     $ n11_final = ""
     while not n11_final:
         menu:
-            "I'm with you, but I'm not an object.":
-                mc "I'm with you. But I'm not an object, and I'm not a jar. I walked here."
+            "Step off the shelf. I'll still come back.":
+                mc "I'm not a jar. I'll come back to the shelf. I won't live on it."
                 $ n11_final = "A"
-            "Put me wherever you want.":
-                mc "Put me wherever you want, Natsuki."
+            "Leave me where you already put me.":
+                mc "Leave me where you already decided. I walked into that."
                 $ n11_final = "B"
-            "Speak to her from outside the screen." if aware >= aware_true:
+            "Speak from this side of the glass." if aware >= aware_true:
                 $ n11_final = "C"
             "{color=#777777}Close the game{/color}":
                 call afr_close_try("natsuki")

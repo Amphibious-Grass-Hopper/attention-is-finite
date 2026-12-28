@@ -221,17 +221,21 @@ label m11_last:
     show monika 1a zorder 2 at t11
     m 1a "So. Where does that leave us?"
     "The others have gone to find their own families. The corridor is quiet, and the last of the light slants across it in long amber bars."
+    $ m11_peel = afr_peel("monika")
+    if m11_peel:
+        call afr_play("monika", m11_peel, "")
+        return
     $ m11_final = ""
     while not m11_final:
         menu:
-            "Take the stage together. 'Partners. You don't get to decide alone.'":
-                mc "Partners. You don't get to decide alone."
+            "Partners. Nobody ticks this one alone.":
+                mc "Partners. The count stops being only yours."
                 $ m11_took_stage = True
                 $ m11_final = "A"
-            "Tell her she's in charge. 'You know best.'":
-                mc "You're in charge. Do what you think is best."
+            "You can have the box. Tick it.":
+                mc "Tick it. You've earned the right to be wrong about me."
                 $ m11_final = "B"
-            "Put your eye to the thing that counts, and answer her yourself." if aware >= aware_true:
+            "I'm not the name in the minutes." if aware >= aware_true:
                 $ m11_final = "C"
             "{color=#777777}Close the game{/color}":
                 call afr_close_try("monika")

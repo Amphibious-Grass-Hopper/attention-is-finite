@@ -79,7 +79,7 @@ label natsuki_ch6:
     "She doesn't say it sadly. She says it the way you say a thing you've learned by heart."
     hide sayori
     call switch_offer("sayori")
-    if switch_pending:
+    if switch_pending or afr_ended:
         return
 
     scene bg residential_day

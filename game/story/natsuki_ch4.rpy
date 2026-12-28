@@ -87,7 +87,7 @@ label natsuki_ch4:
     "She says it so honestly, and so apologetically, that I can't be anything but moved. She looks at the floor. I think she's afraid she's said too much."
     hide yuri
     call switch_offer("yuri")
-    if switch_pending:
+    if switch_pending or afr_ended:
         return
 
     scene bg residential_day

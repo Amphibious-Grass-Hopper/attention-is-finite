@@ -119,7 +119,7 @@ label monika_ch6:
     "She says all of it to the pavement, then shoves the box at me and goes pink to her ears."
     hide natsuki
     call switch_offer("natsuki")
-    if switch_pending:
+    if switch_pending or afr_ended:
         return
 
     "I carry the box home with two hands. It's still warm. It smells like vanilla and the faintest, sweetest trace of something burnt."

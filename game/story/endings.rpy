@@ -1,9 +1,12 @@
-# Endings: the selector and the rules for which ending a run gets. The plan is docs/endings_plan.md.
-# Section 3 there is the check order this file follows.
-# The list of all 42 endings, the record in persistent.afr_endings and the main-menu screen are in
-# endings_gallery.rpy. A title given to afr_end(...) has to match a title in that list.
+# Endings: the selector. The festival still ends on one choice, but the tests are not
+# the same four times, and some endings fall off before that choice, from the route.
+# Three shared endings can end a run at a switch. Those scenes are in endings_shared.rpy.
+# The gallery list is in endings_gallery.rpy. A title given to afr_end(...) has to match it.
 
 default x_fights = 0
+default afr_ended = False
+default afr_shared_with = None
+default afr_share_kind = None
 
 init python:
     afr_meta_titles = {
@@ -13,7 +16,13 @@ init python:
         "monika": ["Meta: Partnership", "Meta: Honest Minutes", "Meta: Adjourned"],
     }
 
-    # The main dark ending of each girl. A hidden dark ending needs this one seen first.
+    # The meta ending that stays locked until every other ending of that girl has been seen.
+    afr_true_title = {
+        "sayori": "Meta: A Quiet Morning",
+        "natsuki": "Meta: Both Keys",
+        "yuri": "Meta: Turned Toward The Room",
+        "monika": "Meta: Adjourned",
+    }
     afr_dark1_title = {
         "sayori": "Possessive Bad",
         "natsuki": "Exactly Enough Room",
@@ -111,49 +120,164 @@ init python:
             return True
         return False
 
-    def afr_ending_key(g, answer):
-        """Which ending this answer leads to. answer is "A" (share), "B" (only her) or "C" (as yourself)."""
-        if answer == "C":
+    def afr_girl_done(g):
+        """Every ending of hers except the locked true one."""
+        group = g.capitalize()
+        locked = afr_true_title[g]
+        return all(afr_ending_seen(e[0]) for e in afr_ending_catalog if e[1] == group and e[0] != locked)
+
+    def afr_path_girls(extra=None):
+        order = []
+        for old, new, ch in switches:
+            for person in (old, new):
+                if person not in order:
+                    order.append(person)
+        if route not in order:
+            order.append(route)
+        if extra and extra not in order:
+            order.append(extra)
+        return order
+
+    def afr_names(people):
+        names = [afr_gname[g] for g in people]
+        if len(names) <= 1:
+            return names[0] if names else ""
+        if len(names) == 2:
+            return "%s and %s" % (names[0], names[1])
+        return "%s and %s" % (", ".join(names[:-1]), names[-1])
+
+    def afr_shared_ready(offered):
+        """Which shared ending this switch may offer. None means an ordinary stay-or-go."""
+        n = len(switches)
+        if n == 0:
+            if attention[route] >= leave_min and attention[offered] >= leave_min:
+                return "same"
+        elif n == 1:
+            if any(state == "abrupt" for state in left_state.values()):
+                return "chair"
+        elif n >= 2:
+            cast = afr_path_girls(offered)
+            if len(cast) >= 3 and all(neglect.get(g, 0) < 4 and attention.get(g, 0) > 0 for g in cast):
+                return "room"
+        return None
+
+    def afr_meta_key(g):
+        """The meta arm. The quiet one is the true ending, and it does not exist until the rest of hers are done."""
+        if afr_girl_done(g):
+            return "meta_quiet"
+        if g == "sayori":
             if len(switches) >= 1:
-                key = "meta_crossed"
-            elif aware >= 12 or noticed >= 25:
-                key = "meta_quiet"
-            else:
-                key = "meta_steady"
-            return key if afr_avail(g, key) else "meta_old"
-        if answer == "A":
+                return "meta_crossed"
+            return "meta_steady"
+        if g == "natsuki":
+            if n11_gate == "froze" or n10_stance == "keep":
+                return "meta_crossed"
+            return "meta_steady"
+        if g == "yuri":
+            if y10_stance == "closed" or len(switches) >= 1:
+                return "meta_crossed"
+            return "meta_steady"
+        if m10_door == "locked" or neglect.get("monika", 0) >= 4:
+            return "meta_crossed"
+        return "meta_steady"
+
+    def afr_peel(g):
+        """An ending the route already earned, so the festival does not ask. Different test per girl."""
+        if g == "sayori":
             if afr_avail(g, "hid_a") and afr_cond_hid_a(g):
                 return "hid_a"
-            if afr_dark_a(g):
-                return "dark1"
-            if g != "yuri" and afr_avail(g, "dark2") and afr_hollow(g) and afr_extra(g, "dark2"):
+            if afr_avail(g, "good2") and afr_cond_good2(g) and not left_girls:
+                return "good2"
+            if afr_avail(g, "dark2") and afr_hollow(g) and control < 6 and afr_extra(g, "dark2"):
                 return "dark2"
+            return None
+        if g == "natsuki":
+            if afr_avail(g, "hid_a") and afr_cond_hid_a(g) and n10_stance == "share":
+                return "hid_a"
+            if afr_avail(g, "good2") and afr_cond_good2(g) and n11_gate in ("stood", "fetched") and n10_stance != "keep":
+                return "good2"
+            if afr_avail(g, "dark2") and n11_gate == "froze" and n10_stance == "keep":
+                return "dark2"
+            return None
+        if g == "yuri":
+            if afr_avail(g, "hid_a") and afr_cond_hid_a(g) and y10_stance != "closed":
+                return "hid_a"
+            if afr_avail(g, "good2") and afr_cond_good2(g) and y10_mum_talk:
+                return "good2"
+            return None
+        if afr_avail(g, "dark2") and afr_extra(g, "dark2") and m10_door == "locked":
+            return "dark2"
+        if afr_avail(g, "hid_a") and afr_cond_hid_a(g) and m10_door == "open":
+            return "hid_a"
+        if afr_avail(g, "good2") and afr_cond_good2(g) and m10_door == "open":
+            return "good2"
+        return None
+
+    def afr_good_arm(g):
+        if g == "sayori":
+            if left_girls and afr_kept_to(g) and afr_avail(g, "good2") and afr_extra(g, "good2"):
+                return "good2"
             return "good1"
-        # answer B
+        if g == "natsuki":
+            if n10_stance != "share" and afr_avail(g, "good2") and n11_gate in ("stood", "fetched"):
+                return "good2"
+            return "good1"
+        if g == "yuri":
+            if y10_mum_talk and afr_avail(g, "good2") and afr_extra(g, "good2"):
+                return "good2"
+            return "good1"
+        if m10_door != "open" and afr_avail(g, "good2") and afr_extra(g, "good2"):
+            return "good2"
+        return "good1"
+
+    def afr_bad_arm(g):
         if afr_avail(g, "hid_b") and afr_cond_hid_b(g):
             return "hid_b"
-        if afr_avail(g, "good2") and afr_cond_good2(g):
-            return "good2"
+        if g == "sayori":
+            if noticed >= 22 and afr_avail(g, "dark2"):
+                return "dark2"
+            return "dark1"
+        if g == "natsuki":
+            if n11_gate == "froze" and afr_avail(g, "dark2"):
+                return "dark2"
+            return "dark1"
         if g == "yuri":
+            if control >= 6 or (y10_stance == "closed" and control >= 4):
+                return "dark1"
             return "dark2"
-        if afr_avail(g, "dark2") and noticed >= 25 and afr_extra(g, "dark2"):
+        if m10_door == "locked":
+            return "dark1"
+        if neglect.get("monika", 0) >= 4 and afr_avail(g, "dark2") and afr_extra(g, "dark2"):
             return "dark2"
         return "dark1"
+
+    def afr_ending_key(g, answer):
+        """A is the good arm, B is the bad arm, C is the meta arm. The tests are not shared."""
+        if answer == "C":
+            key = afr_meta_key(g)
+            return key if afr_avail(g, key) else "meta_old"
+        if answer == "A":
+            return afr_good_arm(g)
+        return afr_bad_arm(g)
 
 # ---------------------------------------------------------------
 # One call from the end of chapter 11: the answer has been spoken, now play the ending it leads to.
 # The +2 to control is added only when the result is a dark ending, so "only her" can be healthy.
 # ---------------------------------------------------------------
-label afr_final(g, answer):
-    $ afr_k = afr_ending_key(g, answer)
-    if afr_k == "meta_old":
+label afr_play(g, key, answer):
+    if key == "meta_old":
         call expression ("ending_%s_true" % g)
         return
-    if answer == "B" and afr_k in ("dark1", "dark2", "hid_b"):
+    if answer == "B" and key in ("dark1", "dark2", "hid_b"):
         $ control += 2
-    if answer == "A" and afr_k == "dark1" and renpy.has_label("%s_dark_bridge" % g):
+    if answer == "A" and key == "dark1" and renpy.has_label("%s_dark_bridge" % g):
         call expression ("%s_dark_bridge" % g)
-    call expression afr_end_labels[g][afr_k]
+    call expression afr_end_labels[g][key]
+    return
+
+label afr_final(g, answer):
+    $ afr_k = afr_ending_key(g, answer)
+    call afr_play(g, afr_k, answer)
     return
 
 # The greyed "Close the game" line in the last question. It does nothing until every other ending has been seen.

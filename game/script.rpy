@@ -261,6 +261,8 @@ label start:
     call act1_end
     call act2_open
     call act2_driver
+    if afr_ended:
+        return
     if ignored >= collapse_threshold:
         call collapse_ending
     elif afr_no_club_ready():

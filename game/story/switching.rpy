@@ -63,6 +63,7 @@ init python:
 label act2_driver:
     $ ensure_route_state()
     $ act2_ch = 1
+    $ afr_ended = False
     # Monika never steals anyone loudly. She steers. When and how is random each playthrough.
     $ monika_pull_ch = renpy.random.randint(3, 8)
     $ monika_pull_style = renpy.random.choice(["schedule", "note", "errand"])
@@ -100,8 +101,12 @@ label act2_driver:
                 call route_recap(route, act2_ch)
             $ recap_seen.append(route)
         call route_chapter(route, act2_ch)
+        if afr_ended:
+            return
         if not switch_pending:
             call monika_pull_check
+        if afr_ended:
+            return
         if switch_pending:
             call switch_execute(switch_pending)
             $ switch_pending = None
@@ -192,7 +197,14 @@ label switch_offer(girl):
         return
     $ new_name = girl.capitalize()
     $ old_name = route.capitalize()
+    $ afr_share_kind = afr_shared_ready(girl)
     "It would be easy to go to [new_name] now. It would also be easy to stay. I'm not sure there's a way to do both."
+    if afr_share_kind == "same":
+        "Both of them are still close enough that picking one would be a lie I could hear myself tell."
+    elif afr_share_kind == "chair":
+        "The girl I left is still in the day. Switching will not put the chair back."
+    elif afr_share_kind == "room":
+        "This would be another time I changed the story. The room has not got smaller to make it easier."
     menu:
         "Stay with [old_name].":
             "I stay where I am. I tell myself it's a choice and not a habit."
@@ -200,6 +212,18 @@ label switch_offer(girl):
         "Go to [new_name].":
             "I take a step toward her, and I feel something behind me notice."
             $ switch_pending = girl
+        "Don't choose. End this week with both of them." if afr_share_kind == "same":
+            $ afr_shared_with = girl
+            call ending_shared_same
+            $ afr_ended = True
+        "Stop. She is still part of this." if afr_share_kind == "chair":
+            $ afr_shared_with = girl
+            call ending_shared_chair
+            $ afr_ended = True
+        "Don't switch. Let the room stay full." if afr_share_kind == "room":
+            $ afr_shared_with = girl
+            call ending_shared_room
+            $ afr_ended = True
     return
 
 label switch_execute(new):

@@ -75,7 +75,7 @@ label monika_ch4:
     "She says it brightly, and the straw trembles in her fingers. I'm not sure she knows she's looking at the door of the office, with the particular, fixed attention of someone trying not to."
     hide sayori
     call switch_offer("sayori")
-    if switch_pending:
+    if switch_pending or afr_ended:
         return
 
     scene bg residential_day

@@ -107,16 +107,20 @@ label s11_last:
     s 1g "I think I've worked it out. I think I know what I'm supposed to ask you. It's the only question left."
     s 1x "If you only had one more hour, who would you spend it on?"
     "It's the end of the loop. I can feel that, the way you feel a step in the dark. The whole room's holding itself still, waiting for what I'll say, and above it, behind it, there's something else listening."
+    $ s11_peel = afr_peel("sayori")
+    if s11_peel:
+        call afr_play("sayori", s11_peel, "")
+        return
     $ s11_final = ""
     while not s11_final:
         menu:
-            "Stay with her. But keep room for the others.":
-                mc "I'd spend it with you. And I'd spend the one after with Natsuki, and the one after that with Yuri, and Monika after that. I want to learn how to share."
+            "Keep the hour, and leave room in it.":
+                mc "I'd spend it with you. Not instead of them. There's still room."
                 $ s11_final = "A"
-            "Give her the whole club. Just the two of you.":
-                mc "You. Just you. For the whole hour. I don't want anyone else."
+            "Let the hour be only her.":
+                mc "You. The whole hour. I won't split it."
                 $ s11_final = "B"
-            "Answer her as yourself, not as [player]." if aware >= aware_true:
+            "Answer her without using his voice." if aware >= aware_true:
                 $ s11_final = "C"
             "{color=#777777}Close the game{/color}":
                 call afr_close_try("sayori")

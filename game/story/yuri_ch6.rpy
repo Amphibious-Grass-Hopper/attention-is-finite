@@ -88,7 +88,7 @@ label yuri_ch6:
     "She's gone before I can say anything. The door swings once, and settles."
     hide natsuki
     call switch_offer("natsuki")
-    if switch_pending:
+    if switch_pending or afr_ended:
         return
 
     call yuri_station

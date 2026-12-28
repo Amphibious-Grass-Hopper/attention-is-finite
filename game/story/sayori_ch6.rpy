@@ -166,7 +166,7 @@ label sayori_ch6:
     "She isn't asking for anything. That's what makes it so hard to refuse. She's already half-turned, to make it easy to say no."
     hide yuri
     call switch_offer("yuri")
-    if switch_pending:
+    if switch_pending or afr_ended:
         return
 
     scene bg residential_day

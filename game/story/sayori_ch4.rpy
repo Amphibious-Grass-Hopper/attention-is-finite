@@ -179,7 +179,7 @@ label sayori_ch4:
     "She walks away before anyone can answer. At the door she stops, with her hand on the frame, like she'll turn around, and then she doesn't."
     hide natsuki
     call switch_offer("natsuki")
-    if switch_pending:
+    if switch_pending or afr_ended:
         return
 
     # Night

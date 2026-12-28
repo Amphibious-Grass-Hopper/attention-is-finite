@@ -54,11 +54,15 @@ init python:
         ("No Club Left", "Game-wide", "No Club Left", "Everything they said, said at once.", False),
         ("Ledger Closed", "Game-wide", "Ledger Closed", "Four mornings, one table.", False),
         ("You Left", "Game-wide", "You Left", "", True),
+        ("The Same Afternoon", "Game-wide", "The Same Afternoon", "Neither of you gets the rest of the week.", False),
+        ("The Chair You Left", "Game-wide", "The Chair You Left", "Leaving badly does not finish the leaving.", False),
+        ("Still In The Room", "Game-wide", "Still In The Room", "The meeting was supposed to choose.", False),
     ]
     afr_ending_groups = ["Sayori", "Natsuki", "Yuri", "Monika", "Game-wide"]
     afr_ending_ids = set(e[0] for e in afr_ending_catalog)
-    if len(afr_ending_catalog) != 42 or len(afr_ending_ids) != 42:
-        raise Exception("The endings gallery must list 42 different endings.")
+    afr_ending_total = len(afr_ending_catalog)
+    if afr_ending_total != 45 or len(afr_ending_ids) != 45:
+        raise Exception("The endings gallery must list 45 different endings.")
     if len([e for e in afr_ending_catalog if e[4]]) != 9:
         raise Exception("The endings gallery must hide exactly 9 endings.")
     if [e for e in afr_ending_catalog if not e[4] and not e[3]]:
@@ -161,7 +165,7 @@ screen afr_endings():
             vbox:
                 spacing 14
                 xsize 760
-                text "[afr_endings_found()] of 42" size 28 color "#ffffff"
+                text "[afr_endings_found()] of [afr_ending_total]" size 28 color "#ffffff"
                 if afr_ending_seen("Ledger Closed"):
                     textbutton _("Final Day"):
                         action Start("ending_ledger_closed")
