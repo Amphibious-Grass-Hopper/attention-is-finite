@@ -18,7 +18,7 @@ init 5 python:
     def say(who, what, *a, **k):
         words[0] += len(what.split())
     policy = {"focus": None, "aware": False, "pair": None}
-    stat = {"focus_hits": 0, "focus_miss": 0, "run": 0, "labels": 0, "saves_ok": 0, "saves_bad": 0, "save_max": 0, "ending": "", "cold": 0, "runaway": False}
+    stat = {"ints": 0, "focus_hits": 0, "focus_miss": 0, "run": 0, "labels": 0, "saves_ok": 0, "saves_bad": 0, "save_max": 0, "ending": "", "cold": 0, "runaway": False}
     def sub(t):
         try:
             return renpy.substitute(t)
@@ -104,6 +104,8 @@ init 5 python:
             last_neg.clear(); last_neg.update(cur)
     def log_label(name, abnormal):
         stat["labels"] += 1
+        if name == "neglect_interrupt":
+            stat["ints"] += 1
         trace_neglect(name)
         if stat["labels"] > LABEL_CAP and not stat["runaway"]:
             stat["runaway"] = True
@@ -193,7 +195,7 @@ label splashscreen:
     $ run = 0
     $ gc.collect()
     $ base_rss = rss_kb()
-    $ L("metrics.txt", "run focus aware route ending words labels secs rss_mb gc_objs log_len saves_ok saves_bad save_kb cold")
+    $ L("metrics.txt", "run focus aware route ending words labels secs rss_mb gc_objs log_len saves_ok saves_bad save_kb cold ints")
     while run < RUNS:
         python:
             random.seed(run)
@@ -209,7 +211,7 @@ label splashscreen:
                 policy["pair"] = tuple(os.environ["STRESS_ONLY_PAIR"].split(","))
             words[0] = 0
             stat["run"] = run
-            for k in ("labels", "saves_ok", "saves_bad", "save_max", "cold", "focus_hits", "focus_miss"):
+            for k in ("labels", "saves_ok", "saves_bad", "save_max", "cold", "focus_hits", "focus_miss", "ints"):
                 stat[k] = 0
             stat["ending"] = ""
             stat["runaway"] = False
@@ -217,10 +219,10 @@ label splashscreen:
         call start
         python:
             gc.collect()
-            L("metrics.txt", "%d %s %d %s %s %d %d %.1f %.1f %d %d %d %d %d %d" % (
+            L("metrics.txt", "%d %s %d %s %s %d %d %.1f %.1f %d %d %d %d %d %d %d" % (
                 run, policy["focus"] or ("+".join(policy["pair"]) if policy["pair"] else "random"), int(policy["aware"]), getattr(renpy.store, "route", "?"), stat["ending"],
                 words[0], stat["labels"], time.time() - t0, rss_kb() / 1024.0, len(gc.get_objects()),
-                len(renpy.game.log.log), stat["saves_ok"], stat["saves_bad"], stat["save_max"] // 1024, stat["cold"]))
+                len(renpy.game.log.log), stat["saves_ok"], stat["saves_bad"], stat["save_max"] // 1024, stat["cold"], stat["ints"]))
             run += 1
     python:
         L("done.txt", "completed %d runs" % run)
