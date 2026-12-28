@@ -138,18 +138,22 @@ init python:
         if title not in afr_ending_ids:
             return
         found = persistent.afr_endings
-        if found is None:
-            persistent.afr_endings = []
+        if not isinstance(found, list):
+            # None, or something an older build or a damaged file left behind: start a clean list, keeping any titles it held
+            persistent.afr_endings = list(found) if isinstance(found, (set, tuple)) else []
             found = persistent.afr_endings
         if title not in found:
             found.append(title)
 
+    def afr_found_list():
+        found = persistent.afr_endings
+        return found if isinstance(found, (list, set, tuple)) else []
+
     def afr_ending_seen(title):
-        found = persistent.afr_endings or []
-        return title in found
+        return title in afr_found_list()
 
     def afr_endings_found():
-        found = persistent.afr_endings or []
+        found = afr_found_list()
         return len([e for e in afr_ending_catalog if e[0] in found])
 
     def afr_title_visible(title):

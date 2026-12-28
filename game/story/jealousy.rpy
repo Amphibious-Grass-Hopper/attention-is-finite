@@ -98,7 +98,6 @@ label jealousy_spike(chosen, skip=None, key=""):
         $ jl_narrate("The room doesn't quite settle. %s is watching me, and when I look back, she doesn't look away." % jl_an)
         $ jl_say(jl_a, jl_mild[jl_a])
         $ jl_narrate("She smiles, a bit too late, and goes back to what she was doing. I can't tell if I imagined it.")
-        $ neglect[jl_a] = max(0, neglect[jl_a] - 1)
         hide sayori
         hide natsuki
         hide yuri
@@ -140,9 +139,6 @@ label jealousy_spike(chosen, skip=None, key=""):
     else:
         $ jl_say(jl_a, "...Sorry. That was a lot. I didn't mean it.")
         $ jl_narrate("She says it in a flat, very polite voice, as if someone else had been using her mouth and had just given it back.")
-    $ neglect[jl_a] = max(0, neglect[jl_a] - 2)
-    if jl_b:
-        $ neglect[jl_b] = max(0, neglect[jl_b] - 2)
     $ noticed += 1
     hide sayori
     hide natsuki

@@ -19,18 +19,24 @@ init python:
         cold = [g for g in girls if neglect.get(g, 0) >= 4]
         return x_fights >= 3 and len(cold) >= 2
 
+    def afr_saved_totals():
+        totals = persistent.afr_attn_totals
+        return totals if isinstance(totals, dict) else {}
+
+    def afr_saved_runs():
+        runs = persistent.afr_runs
+        return runs if isinstance(runs, int) and not isinstance(runs, bool) else 0
+
     def afr_log_run():
         """Adds this playthrough's attention to the totals kept across playthroughs. Once per playthrough."""
         if renpy.store.afr_run_logged:
             return
         renpy.store.afr_run_logged = True
-        totals = persistent.afr_attn_totals
-        if not totals:
-            totals = {}
+        totals = afr_saved_totals()
         for g in girls:
             totals[g] = totals.get(g, 0) + attention.get(g, 0)
         persistent.afr_attn_totals = totals
-        persistent.afr_runs = (persistent.afr_runs or 0) + 1
+        persistent.afr_runs = afr_saved_runs() + 1
 
     def afr_quit_game():
         """Closes the program for You Left. A test can replace this."""
@@ -235,8 +241,8 @@ label ending_ledger_closed:
     m 1a "That's a lot of mornings. And we all remember them, a little, in our own way."
     m 1c "I'd like to show you something. I'm not proud of it. It's the thing I've been looking at from the other side, all this time."
     python:
-        afr_t = persistent.afr_attn_totals or {}
-        afr_n = persistent.afr_runs or 0
+        afr_t = afr_saved_totals()
+        afr_n = afr_saved_runs()
     call screen afr_ledger_screen(afr_t, afr_n)
     m 1d "That's what you gave us. Every time. A number for each of us, in a box. We couldn't see it, and we could always feel it."
     s 1a "It's okay. It's not your fault. You were only doing what the game let you do."
