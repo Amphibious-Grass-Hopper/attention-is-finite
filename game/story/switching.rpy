@@ -235,6 +235,7 @@ label switch_execute(new):
     $ left_girls.append(old)
     $ switches.append((old, new, act2_ch))
     $ route = new
+    $ afr_route_box = new
     $ attend(new, 2)
     call expression "bridge_" + new
     call jealousy_spike(new, old, "switch%d" % len(switches))

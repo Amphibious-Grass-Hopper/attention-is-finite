@@ -43,6 +43,7 @@ label act2_open:
             $ route = "yuri"
         "Monika's.":
             $ route = "monika"
+    $ afr_route_box = route
     $ attend(route, 3)
     "I sit down. Three other chairs are pushed in, all at once."
     call jealousy_spike(route, None, "chair")
