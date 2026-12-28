@@ -1,5 +1,7 @@
 # Mod artwork
 
+image ending_blank = "mod_assets/cg/ending_blank.png"
+image ending_tick = "mod_assets/cg/ending_tick.png"
 image cg_bookmark = "mod_assets/cg/bookmark.png"
 image cg_drawing = "mod_assets/cg/drawing.png"
 image cg_cupcakes = "mod_assets/cg/cupcakes.png"

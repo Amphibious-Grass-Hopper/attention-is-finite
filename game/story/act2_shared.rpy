@@ -250,13 +250,13 @@ label residual:
 
 label afr_end(title):
     $ afr_mark_ending(title)
-    if title not in ("Ledger Closed", "You Left"):
+    # A gallery replay should not add a playthrough, and it should not start the final day by itself.
+    if not afr_replaying and title not in ("Ledger Closed", "You Left"):
         $ afr_log_run()
     stop music fadeout 3.0
     scene black
     with dissolve_cg
     "Ending: [title]"
-    # The true ending plays by itself the first time a meta ending has been seen for each girl.
-    if afr_true_ready() and not afr_ending_seen("Ledger Closed"):
+    if not afr_replaying and afr_true_ready() and not afr_ending_seen("Ledger Closed"):
         call ending_ledger_closed
     return
