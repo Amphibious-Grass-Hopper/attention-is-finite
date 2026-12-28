@@ -12,7 +12,7 @@ rm -rf "$P/game" "$P/out"; mkdir -p "$P/game/mod_assets" "$P/out"
 cp -r "$REPO/game/story" "$P/game/story"; cp "$REPO/game/script.rpy" "$P/game/script.rpy"
 [ -d "$REPO/game/mod_assets" ] && cp -r "$REPO/game/mod_assets/." "$P/game/mod_assets/"
 rm -f "$P/game/story/startup.rpy"
-cp "$REPO/tools/stress/zz_stubs.rpy" "$REPO/tools/stress/zz_stress.rpy" "$P/game/"
+cp "$REPO/tools/stress/zz_stubs.rpy" "$REPO/tools/stress/zz_stress.rpy" "$REPO/tools/stress/zz_loadtest.rpy" "$P/game/"
 # the ledger screen waits for a click in the real game; the bot cannot click
 python3 - "$P" <<'PY'
 import sys

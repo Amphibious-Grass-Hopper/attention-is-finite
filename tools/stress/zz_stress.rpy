@@ -12,11 +12,13 @@ init 5 python:
     words = [0]
     def quiet(what, *a, **k):
         words[0] += len(what.split())
+        renpy.checkpoint()
     narrator = s = n = y = m = mc = quiet
     for _tg in afr_cast_tags:
         setattr(renpy.store, _tg, quiet)
     def say(who, what, *a, **k):
         words[0] += len(what.split())
+        renpy.checkpoint()
     policy = {"focus": None, "aware": False, "pair": None}
     stat = {"ints": 0, "focus_hits": 0, "focus_miss": 0, "run": 0, "labels": 0, "saves_ok": 0, "saves_bad": 0, "save_max": 0, "ending": "", "cold": 0, "runaway": False}
     def sub(t):
@@ -25,6 +27,7 @@ init 5 python:
         except Exception:
             return t
     def auto_menu(items, *a, **k):
+        renpy.checkpoint()
         S = renpy.store
         if policy["aware"] and getattr(S, "route", "") in ("sayori", "natsuki", "yuri", "monika"):
             S.aware = max(S.aware, 14)
