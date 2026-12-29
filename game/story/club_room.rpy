@@ -8,14 +8,14 @@ init python:
     afr_room_props = {
         "sayori": {
             "left": ["Sayori's chair is pushed in square to the desk, which she never does. The biscuit tin on the shelf has its lid on tight.",
-                "The window seat has nothing on it. No cardigan, no crumbs. It looks like a seat in a photograph of a room."],
+                "The window seat has nothing on it. No cardigan, no crumbs. It looks like a seat in a photograph of a room, and I find I keep glancing at it, as if she might have just stepped out."],
             "neglect": ["Sayori's desk is covered in tiny drawn stars, rows of them, filling the corners of her notebook margin.",
                         "There is a sweet wrapper on Sayori's desk, flattened and folded into a square, then a second one beside it, then a third."],
         },
         "natsuki": {
             "left": ["The manga shelf has its spines turned neatly outward. Natsuki's pink pen pot is gone from the end of the table.",
                 "Natsuki's corner is clean. Not tidy-clean. Wiped-down clean, like a place that has been cleared for someone to come back to, or not."],
-            "neglect": ["Natsuki has stacked her manga into a low wall on her side of the table. I can't see over it from where I sit.",
+            "neglect": ["Natsuki has stacked her manga into a low wall on her side of the table. I can't see over it from where I sit, and I can't tell if that's on purpose.",
                         "There's a cupcake liner on Natsuki's desk, folded in half, then half again, then half again, as small as it will go."],
         },
         "yuri": {
@@ -66,7 +66,7 @@ init python:
         held = [(g, k) for g in girls for k in keepsakes[g]]
         if held:
             g, k = renpy.random.choice(held)
-            pool.append((1, "I realise I'm still carrying " + k + " in my pocket. I don't remember deciding to keep it close."))
+            pool.append((1, "I realise I'm still carrying " + k + " in my pocket. I don't think I ever decided to keep it close, but maybe I did."))
         if aware + ignored >= 6:
             pool.append((2, renpy.random.choice(afr_room_glitch)))
         if festival:

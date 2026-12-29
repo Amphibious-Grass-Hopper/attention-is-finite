@@ -77,10 +77,10 @@ init python:
 
     # What the most neglected girl says, to the empty chair.
     afr_left_worst = {
-        "sayori": "Oh. Oh, you went. You went in the middle of the... that's all right. I know how to do this. I'll put the biscuit away.",
-        "natsuki": "Of course. Of course you went. Don't look at me like that, I knew. I knew the whole time, I just wanted to be wrong.",
-        "yuri": "Oh. I see. That is... I see. I was only ever a very long sentence, wasn't I. A long one, with an interrupted ending.",
-        "monika": "Don't. Nobody say anything. I'm going to count to five, and then we're going to carry on, and nobody is going to mention it."}
+        "sayori": "Oh. Oh, you went. You went in the middle of the... that's okay. I know how to do this. I'll just put the biscuit away.",
+        "natsuki": "Of course. Of course you went. D-don't look at me like that, I knew. I knew the whole time, I just... wanted to be wrong.",
+        "yuri": "Oh. I see. That's... okay. I think I was only ever a really long sentence, wasn't I. One that got interrupted. Sorry. It's fine.",
+        "monika": "Don't. Nobody say anything. I'm going to count to five, and then we're going to carry on, and nobody is going to... mention it."}
 
 screen afr_ledger_screen(totals, runs):
     modal True
@@ -141,7 +141,7 @@ label ending_no_club:
     with dissolve_scene_full
     play music t7
     "It's the morning of the festival, and the room is half done. There's a banner with one end up. There's a stack of chairs that nobody's unstacked."
-    "Four of them are in the room. They're standing at four corners of it, and no one is standing near me. I'm in the middle, with a paper cup, and I realise I'm not holding the conversation."
+    "Everyone's in the room. They're standing as far apart as the room allows, and no one is standing near me. I'm in the middle, with a paper cup, and I think I've lost hold of the conversation."
     python:
         for g in nc_here:
             renpy.show("%s %s" % (g, jl_codes[g][0]), at_list=[getattr(renpy.store, nc_pos[g])], zorder=2)
@@ -202,7 +202,7 @@ label ending_no_club:
     "One by one the others go too, not together, and not in anger. They go like people leaving a party after the host has fallen asleep."
     scene bg club_festival
     with dissolve_scene_full
-    "I'm alone in a half-decorated room. The banner's still hanging from one end. There are four chairs in a loose circle, and a paper cup on each, and none of the cups are empty."
+    "I'm alone in a half-decorated room. The banner's still hanging from one end. There are chairs in a loose circle, and a paper cup on each, and I don't think any of the cups are empty."
     call no_club_hard_slot
     "I think about the first day. I think about the way it was, when I'd come in, and somebody would say hello."
     "Somewhere down the corridor a door closes, softly, a long way off, and I can't tell whose."
@@ -230,8 +230,8 @@ label ending_ledger_closed:
     show yuri 1a zorder 2 at t43
     show monika 1a zorder 2 at t44
     m 1a "Good morning. Thank you for coming. All the times you came."
-    m 1b "We've been waiting for you to finish. We didn't mind. We're the sort of people who'll wait."
-    "It's Monika who speaks, and I know what she's about to do before she does it. She looks past me, past the doorframe and the desk, and through the plain, thin glass."
+    m 1b "We've been waiting for you to finish. We didn't mind. We're good at waiting. ...That came out sadder than I meant."
+    "It's Monika who speaks, and I think I know what she's about to do before she does it. She looks past me, past the doorframe and the desk, and through the plain, thin glass."
     m 1d "I'm not talking to him. I'm talking to you."
     python:
         for g, sp in (("sayori", "s"), ("natsuki", "n"), ("yuri", "y"), ("monika", "m")):
@@ -246,7 +246,7 @@ label ending_ledger_closed:
     call screen afr_ledger_screen(afr_t, afr_n)
     m 1d "That's what you gave us. Every time. A number for each of us, in a box. We couldn't see it, and we could always feel it."
     s 1a "It's okay. It's not your fault. You were only doing what the game let you do."
-    n 4b "And it wasn't all that bad. Okay? Some of those numbers were good. Don't go getting weird about it."
+    n 4b "And it wasn't all that bad. Okay? Some of those numbers were... good. Don't go getting weird about it."
     y 2v "We've talked about it. The four of us. It was the first time we'd ever all agreed about something without it being a fight."
     m 1a "We'd like to stop counting. Not for you. For us. We'd like to stop being a number that goes up or down when you walk into the room."
     m 1b "You can keep the mornings. They're yours. They always were."
@@ -262,7 +262,7 @@ label ending_ledger_closed:
             m 1a "Then we'll close it softly. And we'll remember you, in the way we can."
     "The light's different. I don't know when it changed. It's the plain, even light of a Tuesday, with no angle to it at all."
     "There's no glitch. There's no flicker, and no number in the corner, and no one is counting. Sayori's laughing about something. Natsuki's pretending not to listen. Yuri's reading, and Monika's looking out of the window and she's smiling, and it's not the smile she's practised."
-    "I think that's the end. I don't think I'm meant to say anything else."
+    "I think that's the end. I don't think I'm meant to say anything else. I'm not sure I could."
     call afr_end("Ledger Closed")
     return
 
@@ -288,7 +288,7 @@ label afr_you_left(g):
         renpy.show("%s %s" % (g, jl_codes[g][0]), at_list=[t42], zorder=2)
         renpy.show("%s %s" % (yl_worst, jl_codes[yl_worst][0]), at_list=[t43], zorder=2)
     $ jl_say(g, yl_cut, True)
-    "She's in the middle of a sentence. She stops. She turns her head toward where I was sitting, and there's nothing there."
+    "She's in the middle of a sentence. She stops. She turns her head toward where I was sitting, and I can't tell whether she can see the empty chair or only knows it's there."
     $ jl_say(yl_worst, afr_left_worst[yl_worst])
     "The others haven't moved. The light's still the same. A pen's still rolling, very slowly, toward the edge of a desk."
     $ persistent.afr_left_pending = True

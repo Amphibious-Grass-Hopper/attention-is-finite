@@ -56,7 +56,7 @@ label n10_dawn:
     "He wheels the bike out into the road and, over his shoulder, says, \"The festival's tomorrow, isn't it? She's been talking about the cupcakes to the hedge.\" He's gone before I can ask what he means."
     scene bg cooking_room
     with dissolve_scene_full
-    "The school's side door has been left on the latch. I know before I open it that she's inside, because the warmth reaches the corridor first, along with the smell of butter and burnt sugar and the faint scorched edge of a tray that stayed in a minute too long."
+    "The school's side door has been left on the latch. I think I know before I open it that she's inside, because the warmth reaches the corridor first, along with the smell of butter and burnt sugar and the faint scorched edge of a tray that stayed in a minute too long."
     show natsuki 1c zorder 2 at t11
     "She's alone at the long steel counter in a hooded top three sizes too big for her, with her sleeves pushed over her hands. The big overhead light is off. She's working under the small lamp over the hob, and the whole room is gold and shadow, like a painting of a kitchen."
     "She doesn't hear me. She's humming, very low and very flat, something that might once have been a song. It stops when I step on the one board that creaks."
@@ -65,7 +65,7 @@ label n10_dawn:
     n 1g "You didn't want to knock. You never want to knock. You just materialise like a, like a, a mildew."
     "It's the worst insult she's ever managed, and she knows it, and the corner of her mouth twitches against her will."
     n 1c "I come here before school. It's quiet. The ovens are free and nobody asks why I'm not eating breakfast, because I'm making it."
-    "She goes back to a tray of cooling sponges and begins to ice, with small, exact, unhurried strokes. I get the sense it's the calmest I've ever seen her."
+    "She goes back to a tray of cooling sponges and begins to ice, with small, exact, unhurried strokes. I think it might be the calmest I've ever seen her, though I can't tell if calm is the right word."
     if n7_walked_her:
         "I remember the walk to the green door, and how she stopped three houses short and made me go home. I don't mention it. I think she's counting on that."
     menu:
@@ -87,15 +87,17 @@ label n10_dawn:
             $ n10_dawn = "helped"
             $ attend("natsuki", 2)
     "For a while we don't talk. There's the small domestic racket of a kitchen: the click of the oven timer, the clink of the cooling racks, a spoon scraped round a bowl."
+    "She says the next part to the icing, not to me."
     n 1c "It's the one place that's mine. That sounds stupid. It's a room with a bin in it. But nobody can come in and take anything out of it. If I put something on that shelf, it's still there at lunch."
     n 1l "At home I don't put things down. I pick them up again. All the time. In case."
-    "She doesn't say in case of what. She doesn't need to, with that ever-so-slightly braced stoop of the shoulders, and the way she positions herself, even here, with her back to the wall and a clear line to the door."
+    "She doesn't say in case of what. I think I can guess, from the slightly braced stoop of her shoulders, and the way she's standing, even here, with her back to the wall and a clear line to the door. I could be wrong."
     "Her phone lies face down by the sugar. It lights up once, a thin white rectangle in the gloom. She doesn't touch it. A second later it goes dark, and then it lights up again, and goes dark. Somebody's calling her, and she's letting it ring out, and counting."
     n 1c "Ignore that. It's a company. They keep trying to sell me insurance."
     "It's such an obviously false thing to say that neither of us even pretends to believe it. I put down the whisk and look at her, until she looks at me."
     mc "You can tell me to mind my own business. But I don't want to."
     n 1g "...I know. That's the annoying part."
-    n 1l "Pipe me a hundred faces. Then ask me. If you're still here when they're done, I'll maybe say."
+    "She picks at the edge of the counter with a thumbnail, and doesn't look up."
+    n 1l "...Pipe faces. A hundred. Then ask me again. If you're still here when they're done I'll, I might say."
     "I pipe a hundred faces. It takes forty minutes, and the first few are dreadful, and by the end of the tray they look like they've been to war. She puts one on a plate and writes 'YOU' on the rim, and pushes it towards me, and doesn't say anything else. It's enough. It's a kind of answer."
     stop music fadeout 2.0
     hide natsuki
@@ -146,8 +148,8 @@ label n10_school:
     "As I deliver the signs I notice that [n10_whoname] is standing outside the stage door, perfectly still, a program in her hand."
     if n10_who == "sayori":
         show sayori 1a zorder 2 at t11
-        "Sayori's got a roll of tape round her wrist like a bracelet. She sees me looking, and waves with her whole arm, and I know with total certainty that she's been waving at a corridor for ten minutes."
-        s 1a "Hi! I've got ALL the tape. I'm very important. Are you busy? You look like someone who's busy."
+        "Sayori's got a roll of tape round her wrist like a bracelet. She sees me looking, and waves with her whole arm, and I'm fairly sure she's been waving at a corridor for ten minutes."
+        s 1a "Hi. I've got all the tape. I feel a bit important. Are you busy? You look a bit busy."
         "There's a fraction of a pause before 'busy'. The kind a person leaves when they're trying not to ask for anything."
     elif n10_who == "yuri":
         show yuri 1a zorder 2 at t11
@@ -155,8 +157,8 @@ label n10_school:
         y 1u "Um. I'm sorry, I'm not following you. I'm just... standing near where you walk. It's a good spot."
     elif n10_who == "monika":
         show monika 1a zorder 2 at t11
-        "Monika's tucked into the shadow of the stage door, clipboard under one arm, watching the whole corridor like someone checking a stage plot. She sees me, and her smile arrives at exactly the right moment, and I understand that she's rehearsed it."
-        m 1b "Good morning. I hope the carrying's going well. I was only checking that you'd got the right signs."
+        "Monika's tucked into the shadow of the stage door, clipboard under one arm, watching the whole corridor like someone checking a stage plot. She sees me, and her smile arrives at exactly the right moment, and I think, though I can't be sure, that she's rehearsed it."
+        m 1b "Good morning. I hope the carrying's going well. I just wanted to... check you'd got the right signs. That's all."
     else:
         show natsuki 1c zorder 2 at t11
         "Natsuki's leaning against the door with her bag at her feet, glaring at a poster of last year's festival as if she's been personally slighted by it."
@@ -180,7 +182,7 @@ label n10_clubroom:
     "By lunch, Natsuki has colonised the club room. She's set up a trestle table under the window and laid it in tiers, like a tiny, furious wedding cake shop. There's a hand-drawn menu on the wall, a little manga rabbit pointing at each price."
     show natsuki 1c zorder 2 at t11
     "She's standing in the middle of it with a clipboard she's definitely stolen from Monika, ticking things off with a pencil she bites."
-    n 1c "Right. Taste test. You're the least picky person I know, which makes you a terrible judge, but also the only one I trust to tell me if something's actually bad."
+    n 1c "Right. Taste test. You're the least picky person I know, so you're a terrible judge. But you'd, you'd tell me if something was actually bad. Probably. So."
     "She holds out six cupcakes, one at a time, with the grave ceremony of a magician. I eat them. They're all wonderful. I say so, and she tuts at me with her whole face."
     menu:
         "\"They're perfect. Don't change a thing.\"":
@@ -192,7 +194,7 @@ label n10_clubroom:
             mc "The coffee one's a bit too sweet. It could take a pinch of salt."
             $ attend("natsuki", 2)
             n 4w "I KNEW IT. I knew it! I said it to the hob and the hob didn't listen!"
-            "She scribbles furiously. When she looks up, her whole face is lit. Somebody's finally told her the truth about her cake, and it's the best thing that's happened all week."
+            "She scribbles furiously. When she looks up, her whole face is lit, and then she notices, and tries to put it out. Somebody's finally told her the truth about her cake, and I think it might be the best thing that's happened to her all week."
         "\"Which one's your favourite?\"":
             mc "Which one's your favourite? Not which one's best. Which one do you like?"
             $ noticed += 1
@@ -251,7 +253,8 @@ label n10_poem:
             $ n10_poem_reply = "crossed"
             $ noticed += 1
             n 1g "...That's the bit I'm not reading to anyone. Not even you."
-            n 1l "One of them was about her. The other was about him. I couldn't leave them in. They were true, which is worse than if they were mean."
+            "She looks at the torn place on the paper instead of at me."
+            n 1l "One was about her. The other was... him. I couldn't leave them in. They were true. That's worse than mean."
             "She takes the page back and folds it exactly in half and puts it in the inside pocket of her blazer, against her heart, and pats it twice."
     hide natsuki
     stop music fadeout 2.0
@@ -291,7 +294,7 @@ label n10_rehearsal:
     "Natsuki walks out last, small and square-shouldered on the big old stage. She stands at the microphone for what feels like a full minute without speaking. Then she takes a breath so deep I can see it in her shoulders."
     if n10_poem_reply == "stage":
         "She reads it. Exactly as written, the walk, the minutes, the gap. Her voice cracks on 'green door' and she doesn't stop. When she's done, the hall is silent for three full seconds before Ms. Hayashi, in the front row, starts to clap, very slowly, with the stopwatch still in her hand."
-        n 1l "...That was fine. That was acceptable. Don't make a thing of it."
+        n 1l "...That was fine. It was fine. Don't make a thing of it."
         $ n10_read_poem = True
     elif n10_poem_reply == "crossed":
         "She reads it, but she skips the last verse, and I can see her skip it. Her eyes jump. She finishes on the minutes and says, 'That's it,' and steps back, and I'm the only one in the hall who knows how much is missing."
@@ -339,8 +342,8 @@ label n10_eve:
     "She holds up a piping bag, as a warning. Then she reaches into the front pocket of her apron and draws out four little cards. They're index cards, the kind you use for revision, each one with a name written in neat angry capitals, and a small drawing of a jar."
     $ n10_saw_cards = True
     "On the first it says 'SAYORI'. On the second, 'YURI'. On the third, 'MONIKA'. On the fourth, I read my own name, and underneath it, in smaller, shakier letters, 'SAVE 2.'"
-    n 1g "It's what I do. At home. When something's good, I put it in a jar, so it doesn't get used up. So nobody can spill it, or take it, or... so it's there. I wrote cards, because I couldn't actually fit you in a jar."
-    n 1l "I thought if I labelled everyone, I'd know where they were. I thought it would stop it. The counting."
+    n 1g "It's a thing I do. At home. If something's good I put it in a jar. So it doesn't get used up. So nobody can, it's just so it's there. And I couldn't fit you in a jar, so. Cards."
+    n 1l "I thought if I labelled everyone I'd know where they were. That it'd stop the counting. It didn't."
     menu:
         "Tell her you're not a jar, but you're not going.":
             mc "I'm not a jar, Natsuki. But I'm not going anywhere."
@@ -369,7 +372,7 @@ label n10_eve:
     "Natsuki sees it. She doesn't scream. She looks at it the way she looks at a recipe that's gone wrong: head on one side, and her mouth set. She puts down her piping bag."
     n 1g "That's not mine. That wasn't in the plan."
     n 4w "Hey. HEY. You. The big one. I know you're there. I'm sick of being counted!"
-    "Her voice rings off the steel. She's pointing straight through the ceiling, at nothing, and her whole small body is trembling with fury and fear."
+    "Her voice rings off the steel. She's pointing straight through the ceiling, at nothing, and her whole small body is trembling. I think it's fury, and I think it's fear, and I can't tell which is winning."
     n 1c "I've been very good. I've been so, so good. I made the shelf. I made the cakes. I left room. And you still keep... you keep taking them off. One at a time."
     call afr_crack("I am sorry. I did not mean to count you.")
     "The words hang in the air, in that flat wrong font, and they're gone before I can finish reading. Natsuki doesn't blink."
@@ -396,7 +399,7 @@ label n10_eve:
             "I pick up her bag and hold it out. She takes it, and her fingers press against mine for half a second, hard, then let go."
     "A step in the corridor. Then a knock, light and rapid. The door opens, and Monika's there, in her coat, with her breath still visible, as if she's come in from far away."
     show monika 1a zorder 2 at t11
-    m 2b "I saw the light. I thought someone ought to be here. It's very late."
+    m 2b "Sorry. I saw the light, and I thought someone ought to be here. It's so late."
     "She looks at the cupcakes, hundreds of them, and her face does something I haven't seen it do. For a moment she looks truly, helplessly moved."
     m 1b "Oh. Natsuki. These are lovely. Every single one."
     n 1c "Don't be nice to me. I'll cry. I've not got the time."
@@ -455,8 +458,8 @@ label n10_night:
     mc "Yes."
     "'she woke me up in the night and she was whispering and she said we were leaving. i was eight. i had my shoes on the wrong feet. she said she'd come back for me. she said it twice. i swear i'll come back. she said that.'"
     "'it wasnt true. i dont think she meant to lie. i think she thought it was true when she said it. thats what i cant forgive. that she believed it.'"
-    "'and every time someone says theyll stay, theres a voice in my head going, i swear i swear, in her voice. and i hate it. so i test you. i make cupcakes at four in the morning and count the shelf and write you on a card. like youre a thing i can check'"
-    "I read it three times. It's the longest message she's ever sent me. I know, as I read it, that nothing I type is going to be big enough."
+    "'and every time someone says theyll stay theres a voice going i swear i swear. her voice. i hate it. so i test you. cupcakes at four in the morning. counting the shelf. writing you on a card. like youre a thing i can check'"
+    "I read it three times. It's the longest message she's ever sent me. I don't think anything I type is going to be big enough, but I can't tell if that means I shouldn't type."
     menu:
         "\"I'm not her. And you're allowed to test me.\"":
             mc "I'm not her. And you're allowed to test me. I'd rather be tested than doubted in silence."
@@ -478,7 +481,7 @@ label n10_night:
             "'maybe. i dont know. i havent said it to anyone. i just said it to you at two in the morning on a phone like a coward'"
             mc "It's not cowardly. It's practice."
             "'...maybe'"
-    "The dots come and go again. The house is silent around me, and across the city, in a small yard in the dark, a girl in an oversized hoodie is sitting on a cold step with a glowing screen against her cheek. I know exactly how she's holding it."
+    "The dots come and go again. The house is silent around me, and across the city, in a small yard in the dark, I picture a girl in an oversized hoodie sitting on a cold step with a glowing screen against her cheek. I think I can guess how she's holding it."
     if keepsakes["natsuki"]:
         $ n10_keep = keepsakes["natsuki"][0]
         "'did you keep [n10_keep]. i saw you put it in your blazer. dont lie'"

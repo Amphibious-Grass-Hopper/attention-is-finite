@@ -33,9 +33,9 @@ label m11_morning:
     call festival_opening
     scene bg club_festival
     with dissolve_scene_full
-    "I arrive early, as she asked. Everyone's there. Sayori, in a cardigan, carrying a tray of biscuits she hasn't dropped yet. Natsuki, arguing with a stall of cupcakes. Yuri, at the back of the room, with a small bright face and a very tight grip on her notes."
+    "I arrive early, as she asked. I think everyone who's coming is already here. There's a tray of biscuits that hasn't been dropped yet, a low argument with a stall of cupcakes, and, at the back of the room, someone with a small bright face and a very tight grip on her notes."
     show monika 1a zorder 2 at t11
-    m 1a "Welcome! Thank you for coming. We're running a few minutes late, which is exactly on time for us."
+    m 1a "Welcome, everyone. We're a few minutes late, which is exactly on time for us. ...I rehearsed that one in the mirror. Don't tell anyone."
     "She's in a white blouse and a green ribbon. She's perfect. She's so perfect that I can hear it, a faint high note, like a glass being rubbed."
     hide monika
     return
@@ -43,7 +43,7 @@ label m11_morning:
 label m11_parents:
     $ afr_cameo("monika_mum", "formal", "neutral", "left")
     $ afr_cameo("monika_dad", "formal", "neutral", "right")
-    "By the door, two people in very good coats are standing exactly where the queue starts, as if the queue had been arranged round them. I'd know them anywhere. She has her mother's height, and her father's way of being looked at."
+    "By the door, two people in very good coats are standing exactly where the queue starts, as if the queue had been arranged round them. I think I'd know them anywhere. She has her mother's height, and her father's way of being looked at."
     show monika 1a zorder 2 at t11
     $ afr_alt("monika", "formal", "smile")
     "Monika crosses the room to them, and her smile is the one I've learned to watch. It's perfect, and it's the first one she's had to hold up since she walked in."
@@ -71,12 +71,12 @@ label m11_parents:
 label m11_stage:
     scene bg festival_stage
     with dissolve_scene_full
-    "The readings start at two. One by one, they stand. Sayori reads a short, light thing about rain and strawberries, and the audience laughs in the right places. She sits down, relieved, and glances at me with a tiny thumbs-up."
-    "Natsuki's poem is about a cupcake that refuses to rise. It's funny, and then, in the last line, it isn't. She sits very fast, with her arms crossed, as if the applause were a weather system."
-    "Yuri reads in a hush. It's about a window, and a person on the other side of it. She doesn't look up. When she finishes, nobody moves for a second, and then there's a soft, uncertain rush of hands."
+    "The readings start at two. One by one, the club stands. A short, light thing about rain and strawberries, and the audience laughs in the right places. The reader sits down, relieved, and glances at me with a tiny thumbs-up."
+    "There's a poem about a cupcake that refuses to rise. It's funny, and then, in the last line, it isn't. She sits very fast, with her arms crossed, as if the applause were a weather system."
+    "Another is read in a hush. It's about a window, and a person on the other side of it. She doesn't look up. When she finishes, nobody moves for a second, and then there's a soft, uncertain rush of hands."
     show monika 1a zorder 2 at t11
     m 1a "And now... our president."
-    "It's said in a small voice by Sayori, but she means it affectionately. Monika crosses to the front. She doesn't have her clipboard. I notice it at once: her hands are empty, and she doesn't know what to do with them."
+    "It's said in a small voice from the front row, but whoever says it means it affectionately. Monika crosses to the front. She doesn't have her clipboard. I notice it at once: her hands are empty, and she doesn't know what to do with them."
     m 1b "I wrote something. Or tried to. I've had it in a drawer for a long time."
     if m10_door == "open":
         "She takes out a small sheet of paper. It's folded in four, and soft, with the creases gone white. She unfolds it carefully."
@@ -84,7 +84,7 @@ label m11_stage:
         "She takes out a sheet of paper. It's crisp, and clean, and typed. I've never seen her read from anything typed."
     else:
         "She takes out a sheet of paper. It's creased and uneven, with some lines struck through in pencil."
-    m 1a "It's called 'Minutes'."
+    m 1a "It's called 'Minutes'. ...Yes. I know. I did warn you it would be an agenda."
     "She reads. The poem is short. It's a list, in the form of an agenda: apologies for absence, matters arising, any other business. Each item is a name. Beside each name is a very small, very honest sentence."
     "'Item three: Natsuki. Matters arising: she's braver than she thinks. Action: tell her.' 'Item four: Yuri. Any other business: I'd like to sit beside her, and say nothing, and not be afraid.'"
     "When she gets to the last item, she stops."
@@ -122,19 +122,19 @@ label m11_crisis:
     call club_room_look(2, True)
     "After the readings the hall loosens. People drift to the stalls, and someone puts a record on in the corner, and the whole room goes back to the comfortable noise of a place that's gone well."
     show monika 1a zorder 2 at t11
-    "Monika finds me beside the poetry wall. She's carrying a cup of tea she hasn't drunk, and her smile's perfect, and I know it's the one she wears when she's not alright."
-    m 1b "I wanted to say thank you. It went well. Everyone said so. I think it went as well as these things go."
+    "Monika finds me beside the poetry wall. She's carrying a cup of tea she hasn't drunk, and her smile's perfect, and I think it's the one she wears when she's not all right."
+    m 1b "I wanted to say thank you. It went well. Everyone said so. I keep waiting for someone to say it didn't."
     call afr_crack("The room drew a breath. And held it.")
-    "Every lantern stops. The record stops mid-note. A paper star on the window stops mid-fall, an inch from the sill. Across the hall, Sayori's tray stops, tilted, a biscuit hanging in the air above the floor."
+    "Every lantern stops. The record stops mid-note. A paper star on the window stops mid-fall, an inch from the sill. Across the hall, a tray stops, tilted, a biscuit hanging in the air above the floor."
     "I can't move. I can only look. The only thing in the room that still seems to be doing anything is her."
     m 1d "Don't be frightened. It's only a stutter. They get a bit longer at the end."
     "Then, with a soft, enormous click, as if the hall were a tape being wound back, the biscuit leaps up into Sayori's tray. The star floats back to the ceiling. The record rewinds a few seconds, and begins again exactly where it was."
-    "Nobody notices. Nobody at all. Sayori laughs at something. Natsuki shouts at a cupcake. And Monika stands with her cup in both hands, and the tea in it has gone cold in the space of ten seconds."
+    "Nobody notices. Nobody at all. Somebody laughs at something. Somebody else shouts at a cupcake. And Monika stands with her cup in both hands, and the tea in it has gone cold in the space of ten seconds."
     m 1c "You saw. Didn't you."
     mc "What was that?"
     m 1d "It's the edge of the thing I've been trying to tell you. It's forty-one. I've been through this day, or one like it, forty times. Every time it goes well, there's a small click like that, and it all goes back."
     m 1c "I used to think it was because I'd got something wrong. So I made it better. And it went back anyway. I think it's because it was beautiful. I think the clicks come when something's too good to keep."
-    "She says it so lightly. She's looking at the whiteboard, not at me. I realise that this is a woman who has built a wonderful afternoon over and over, and watched it be taken away each time, and has never once been able to say so."
+    "She says it so lightly. She's looking at the whiteboard, not at me. I think this is a woman who has built a wonderful afternoon over and over, and watched it be taken away each time, and has never once been able to say so. I can't tell how long she's been carrying that."
     menu:
         "\"Then stop trying to make it perfect.\"":
             mc "Then don't make it perfect. Make it a bit wrong. Make it ours, not best."
@@ -182,14 +182,14 @@ label m11_dusk:
     monika_mum "I heard the second one. The poem. I was in the corridor, I didn't come in. I stood just outside the doors, and I listened to all of it, and I didn't take the call."
     monika_mum "I'd like to say I'm no good at this. I'm not. I never learned. But I stayed to the end of that one."
     "Monika doesn't move. I can see her counting. I can see her think, and discard, a hundred perfect replies."
-    "I know exactly which bar this is. I'm the only one in the hall who does."
+    "I think I know which bar this is. I think I'm the only one in the hall who does."
     menu:
         "Stay where you are, and let them have it.":
             $ m11_mum = "stayed"
             $ attend("monika", 1)
             "I don't move. I make myself part of the wall. It's the hardest thing I've done all day."
             m 1c "...Thank you. For staying to the end."
-            "It's very small. It's ten words, and a woman in a good coat puts her hand over her mouth, and then, awkwardly, as if she'd been told how and never had the chance to practise, she crosses the whole of the hall."
+            "It's very small. It's hardly anything, and a woman in a good coat puts her hand over her mouth, and then, awkwardly, as if she'd been told how and never had the chance to practise, she crosses the whole of the hall."
         "Call down, quietly. \"She's been waiting a long time.\"":
             mc "She's been waiting a very long time."
             $ m11_mum = "said"
@@ -219,7 +219,7 @@ label m11_last:
     play music t8
     "At dusk, when the last of the crowd has gone, she finds me by the stairs. She's holding the green ribbon, with nothing on it. She must have taken the key off."
     show monika 1a zorder 2 at t11
-    m 1a "So. Where does that leave us?"
+    m 1a "So. Where does that leave us? ...I practised that all afternoon. It still came out sounding like an agenda item."
     "The others have gone to find their own families. The corridor is quiet, and the last of the light slants across it in long amber bars."
     $ m11_peel = afr_peel("monika")
     if m11_peel:
@@ -236,6 +236,7 @@ label m11_last:
                 mc "Tick it. You've earned the right to be wrong about me."
                 $ m11_final = "B"
             "I'm not the name in the minutes." if aware >= aware_true:
+                "I say it quietly, only for her: 'I'm not the name in the minutes.'"
                 $ m11_final = "C"
             "{color=#777777}Close the game{/color}":
                 call afr_close_try("monika")

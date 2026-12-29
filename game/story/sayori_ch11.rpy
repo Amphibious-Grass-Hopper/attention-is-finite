@@ -57,7 +57,7 @@ label s11_stage:
 
     show monika 1a zorder 2 at t11
     "Monika's standing on a little stage of stacked crates, with a clipboard and a roll of tape. She gives the room a smile that must be the best one she owns. It's warm and bright and the lights make her hair glow."
-    m 1b "Welcome, everyone. I'm so glad you came. We've got poems, we've got cupcakes, and we've got a lot of heart."
+    m 1b "Welcome, everyone, and thank you for coming. We have poems, we have cupcakes, and we have exactly one microphone, so please be kind to it."
     "She doesn't look at me. She runs the whole thing, name by name, calm and funny, and a few times I see her glance at the little crack of dark above the door, and then away again."
     hide monika
 
@@ -68,7 +68,7 @@ label s11_stage:
 
     show sayori 1a zorder 2 at t11
     "Then it's Sayori's turn. She's wearing the pink ribbon, with her hair brushed, and the smile. She walks up to the front the way she does everything, a little too fast, and nearly trips over the crate."
-    s 4a "Hi! Okay. I wrote this one last night. It's not very good, so please be nice."
+    s 4a "Hi. Okay. I wrote this one last night. It's not very good, so... please be nice."
     $ heavy = getattr(renpy.store, "sp_heavy", 0)
     $ light = getattr(renpy.store, "sp_light", 0)
     if heavy > light:
@@ -87,7 +87,7 @@ label s11_stage:
     "I look up from the paper. The whole room's gone still. I can hear a clock. I don't remember there being a clock in the room."
     s 1h "That's it. Thank you for listening."
     "There's a pause, and then the applause starts, and it's genuine, and warm, and I clap until my hands sting. Across the room I see Natsuki wipe her eye with the heel of her hand, furiously, as though it's the hand's fault."
-    "When it dies down, Sayori's still standing there, looking down at me. She isn't smiling now. For the first time in a week, her face is her own."
+    "When it dies down, Sayori's still standing there, looking down at me. She isn't smiling now. For the first time in a week, I think her face is her own."
     hide sayori
     return
 
@@ -103,10 +103,10 @@ label s11_last:
     s 1d "Everyone. Every single person was getting exactly the right amount. And it didn't feel good. It felt like nobody was actually there."
     "She laughs, once, small and cracked."
     s 1h "That's the problem with fair. There's no room left for the actual people."
-    "She slides off the desk and stands in front of me, close enough that I can see the faint freckle by her ear and the loose thread on the cuff of her sleeve. She looks very tired, and very brave."
+    "She slides off the desk and stands in front of me, close enough that I can see the faint freckle by her ear and the loose thread on the cuff of her sleeve. I think she looks very tired, and very brave."
     s 1g "I think I've worked it out. I think I know what I'm supposed to ask you. It's the only question left."
     s 1x "If you only had one more hour, who would you spend it on?"
-    "It's the end of the loop. I can feel that, the way you feel a step in the dark. The whole room's holding itself still, waiting for what I'll say, and above it, behind it, there's something else listening."
+    "I think it's the end of the loop. I can feel it, or I think I can, the way you feel a step in the dark. The whole room's holding itself still, waiting for what I'll say, and above it, behind it, there's something else listening."
     $ s11_peel = afr_peel("sayori")
     if s11_peel:
         call afr_play("sayori", s11_peel, "")
@@ -209,13 +209,13 @@ label s11_stalls:
 label s11_stall_sayori:
     show sayori 1a zorder 2 at t11
     "Sayori's table is a small tower of biscuits on a doily, with a hand-lettered sign: FREE. TAKE ONE. IT'S FINE. There's a queue, a short one, and every person in it gets a smile, a biscuit and a very specific compliment."
-    s 1a "You like the red jumper! It's a good red! Here, take two, one's for later!"
+    s 1a "You like the red jumper. It's a good red. Here, take two, one's for later."
     "By the time I reach the front of the queue, she's quite pink, and I'm not sure all of it is the sun."
     if "sayori" in left_girls:
         s 1l "Oh. Hi. You came. I wasn't... I mean, I was going to be fine whether or not you did."
         "It's the sort of sentence that has taken her an hour to build and a second to say. I take the biscuit. It's the least I can do and the most I'm allowed."
     elif afr_promise_state("sayori") == "kept":
-        s 4a "You came! You said you would and you came. I'm going to write it on my arm so I remember."
+        s 4a "You came. You said you would and you came. I'm going to write it on my arm so I remember."
         "She actually does it. She takes the pen from behind her ear and writes COMED on her wrist. She's spelt it wrong and she knows."
     elif afr_promise_state("sayori") == "broken":
         s 1l "Oh. Hi. It's okay. About the thing. I'm not upset, honestly. I've got loads of biscuits."
@@ -237,7 +237,7 @@ label s11_stall_sayori:
                 $ control += 1
             else:
                 $ attend("sayori", 1)
-            s 4r "Don't say it like that! I'll only believe you!"
+            s 4r "Don't say it like that. I'll only believe you."
         "\"I'll come back before the readings.\"":
             mc "I'll come back before the readings. Save me a biscuit."
             $ afr_overhear("sayori", "I'll come back before the readings.", "I'll come back after the readings.")
@@ -245,7 +245,7 @@ label s11_stall_sayori:
             s 4a "I'll save you the one with the most sugar. For emergencies."
         "\"Give me one for Natsuki, too.\"":
             mc "Can I take one over to Natsuki? She'll say she doesn't want it."
-            s 1a "Of course! Take three! She'll say she hates them and then she'll eat all three."
+            s 1a "Of course. Take three. She'll say she hates them and then she'll eat all three."
             $ attend("natsuki", 0)
     hide sayori
     return
@@ -278,7 +278,7 @@ label s11_stall_natsuki:
             mc "They're brilliant. The angry ones especially."
             $ afr_overhear("natsuki", "They're brilliant.", "They're finished.")
             $ attend("natsuki", 1)
-            n 4b "Obviously they are. I made them."
+            n 4b "Obviously they are. I mean. Well. I made them, so."
             "It comes out half-hearted, because the smile in it is real, and she doesn't know where to put it."
         "\"Do you want a hand with the boxes?\"":
             mc "Do you want a hand with the boxes?"
@@ -316,7 +316,7 @@ label s11_stall_yuri:
         "She turns a book over in her hands, spine up, and puts it down very carefully."
     if neglect["yuri"] >= 3:
         y 1u "There's a thing I do. When I'm waiting. I count how many people look at the stall and keep walking. It's forty-one so far. It was thirty-nine when you arrived. I'm sorry. That's not a thing to say to a person who's come to see you."
-        "Her sleeve has ridden up a quarter inch, and I look away before I mean to. She sees me look. She pulls the cuff down, and neither of us says a word about it."
+        "She tugs at her cuff, and I find something to read on a book spine, and neither of us says a word about the counting."
     menu:
         "\"Forty-one is a bad count. Let's fix it.\"" if neglect["yuri"] >= 3:
             mc "Forty-one's a bad count. Let's fix it. I'll stand here with you for a bit."
@@ -328,7 +328,7 @@ label s11_stall_yuri:
             $ afr_overhear("yuri", "Can I borrow the book?", "Can I keep the book?")
             $ attend("yuri", 2)
             y 2a "It's the one I read when I was eleven. My father's handwriting is in the margin. I don't lend it."
-            y 1u "But I kept the promise in my head as you, so... please bring it back. Not because of the book."
+            y 1u "But you kept your promise, so... please bring it back. Not because of the book."
             "She puts it in my hands and then folds hers, as if she needs them to be empty."
         "Stay a minute." if neglect["yuri"] < 3:
             mc "I'll stay a minute. The tea's still hot."
@@ -348,7 +348,7 @@ label s11_stall_monika:
     show monika 1a zorder 2 at t11
     "Monika's desk is the sign-in table at the front of the courtyard, with a stack of programmes and a long clipboard. She's seated behind it like the most competent receptionist in the world, greeting each arrival by name."
     m 1b "Good afternoon. Programme? Wonderful. Oh, and don't forget to put your name down for the open mic. It's tonight, though I suppose you know that."
-    "She looks up from the clipboard, and for an instant her face is the one from the Monday morning, when the poem on the board didn't match what I'd read."
+    "She looks up from the clipboard, and for an instant her face goes quite still, like someone who's heard her name from across a crowded room."
     if "monika" in left_girls:
         m 2b "You came over. After everything. How very civil of you."
         "She smiles at me with absolute precision. It's the smile of somebody setting a table for a guest she's decided to forgive in advance."
@@ -409,7 +409,7 @@ label s11_crisis:
     scene bg club_festival
     with dissolve
     show monika 2a zorder 2 at t11
-    "It isn't storage at all, on the other side. It's the club room, empty, the way it was before the stars went up, and I understand that I'm not meant to ask how the door works."
+    "It isn't storage at all, on the other side. It's the club room, empty, the way it was before the stars went up, and I think I'm not meant to ask how the door works."
     m 2a "I was going to explain the mornings. I had it ready. It was going to sound fair."
     m 1d "It isn't fair. So I'm not going to say it in a cupboard, while the day is still going on outside."
     menu:
@@ -447,8 +447,9 @@ label s11_crisis:
         m 1d "Yes. That's the fairest description anyone's given me."
         "She laughs, and the laugh is wet, and slightly broken. Sayori laughs with her, and it doesn't sound like a performance."
     else:
+        "Monika's smile takes a moment to arrive, and when it does it's smaller than she meant it to be."
         m 1a "Thank you, Sayori. That was kind."
-        s 4a "It's only juice!"
+        s 4a "It's only juice."
     "For a moment it's three people in a room and a very large silence, and then all the lanterns in the corridor outside blink, together, and the whole building seems to take a breath."
     "Sayori's cup tips. A single orange stripe runs down her wrist. She doesn't look at it."
     s 1h "Did the lights do that on purpose?"
@@ -504,9 +505,9 @@ label s11_dusk:
         "In my pocket, [s11_keep2] is still there. The napkin's gone soft. I keep touching it, as if it were a switch I could hold down."
     show sayori 1a zorder 2 at t11
     "Sayori finds me by the water fountain. She's got a paper lantern in one hand, unlit, and a smear of icing on her cheek that she hasn't noticed."
-    s 1a "There you are! I've been looking everywhere. I did a lap. I did two laps. I went into the toilets and looked in all the stalls and everyone was staring."
+    s 1a "There you are. I've been looking everywhere. I did a lap. I did two laps. I went into the toilets and looked in all the stalls, and everyone was staring."
     mc "You looked in the stalls?"
-    s 4r "Only the doors! I didn't look inside! Okay. A bit inside."
+    s 4r "Only the doors. I didn't look inside. Okay. A bit inside."
     "She laughs and pushes the lantern into my hands, and I hold it, and she stands there in the amber light looking at me with something almost like wonder."
     if s11_hold:
         s 1b "I keep thinking about before. When you held my hand. I thought, he didn't say anything clever. He just held on. And it was the best thing anyone's done all week."

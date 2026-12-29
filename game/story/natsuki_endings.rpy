@@ -15,7 +15,7 @@ init python:
 # Answer A, share, when control has taken over: the lines that used to sit in chapter 11.
 # ---------------------------------------------------------------
 label natsuki_dark_bridge:
-    "She smiles, and it's the most beautiful smile I've ever seen on her. And it's not quite for me. It's for the card in her hand."
+    "She smiles, and it's the most beautiful smile I've ever seen on her. And I think it's not quite for me. I think it's for the card in her hand."
     n 1l "That's what you'd say. I wrote it. I wrote that one down."
     return
 
@@ -28,9 +28,9 @@ label ending_natsuki_good2:
     "She doesn't answer straight away. She looks at the cards in her hand, the four little index cards, and then she puts them face down on the desk, one at a time, as if she's laying out a hand she's decided not to play."
     n 1g "That's the second time you've said it. The 'only me'. The first time I liked it too much."
     mc "I meant it both times."
-    n 4b "I know you did. That's why I'm going to be difficult about it."
+    n 4b "I know you did. That's, that's why I'm going to be difficult about it."
     mc "Difficult how?"
-    n 1l "I'm going to say yes. And then I'm going to make you promise me something stupid, and you're going to do it, and it's going to be the opposite of what I'd have asked for a month ago."
+    n 1l "I'm going to say yes. And then I'm going to make you promise something stupid. It's the opposite of what I'd have asked for a month ago. Don't laugh."
     n 5s "I want you to go to the others. Not leave me. Just... go to them. Sit at a table with Sayori and be bad at her jokes. Let Yuri give you a book you won't finish. I'd rather have you some of the time and not afraid, than all of the time and counted."
     "She says it fast, with her eyes on the shelf, like someone running at cold water."
     mc "That's an odd thing to ask for, if you want me."
@@ -40,10 +40,12 @@ label ending_natsuki_good2:
     play music t2
     "It's six o'clock on a Saturday morning, and it's the first time I've been in her kitchen when the light's just coming, a pale lemon colour on the lino, and the kettle ticking as it cools."
     "I've been here before. I've never been given a key before."
+    "She's standing by the kettle in her socks, one hand flat on the counter, not quite looking at me."
     show natsuki 1a zorder 2 at t11
     n 1a "It's not a big deal. It's a key. It's the one for the back door, the one that sticks, so you've got to lift the handle as you turn it. I had it cut at the place by the station. It was three pounds fifty."
     mc "Natsuki."
-    n 4c "Don't. If you make it a thing I'll take it back. It's the kitchen, that's all. It's the only room in this house where I've ever been completely sure of what was going to happen next, and I want you to have it."
+    "Her ears have gone red. She's glaring at the kettle as if it said something."
+    n 4c "Don't. If you make it a thing I'll take it back. It's the kitchen, that's all. It's the one room in here where I always know what's going to happen next. And I... want you to have it. Obviously. Whatever."
     "I close my hand around it. It's warm from hers."
     n 1l "If it's bad. If there's a night. You don't ring the front. You come round the back, and you lift the handle, and you turn it. And you sit at this table until six, and nobody has to say anything. That's the deal."
     mc "Okay."
@@ -54,6 +56,7 @@ label ending_natsuki_good2:
     with dissolve_scene_full
     play music t6
     "The counsellor's door is the one at the end of the first-floor corridor, between the stationery cupboard and the fire exit. It has a laminated sign with a sunflower on it, which is almost funny, and nobody has ever once gone in without checking the corridor first."
+    "Natsuki is already waiting a little way along from the door, holding her bag in front of her in both hands, like a shield."
     show natsuki 1g zorder 2 at t11
     n 1g "I made the appointment myself. I want that on record. Ms. Hayashi said she'd ring, and I said no, I'd ring, and I stood in the phone box by the chemist for ten minutes before I could dial."
     mc "I'll wait out here."
@@ -100,18 +103,20 @@ label ending_natsuki_dark2:
     play music t2
     "Her kitchen is warm. That's what I'll tell myself afterwards, when I'm trying to work out where it went wrong: it was warm. It smelt of butter and vanilla and the sugar she burns on purpose to get the edges brown."
     "There's a quilt on the chair. I haven't seen it before, a patchwork one with a thread hanging off the corner. There's a bowl of soup. There's a cupcake on a saucer, with a face on it, and the face is smiling."
+    "She's at the stove with her back to me, stirring something that doesn't need stirring."
     show natsuki 1a zorder 2 at t11
     n 1a "Sit. Eat. Don't talk with your mouth full. I made enough for two. I always make enough for two now, I don't know why, it's just a habit."
     "I eat the soup. It's good, which is the sort of thing you notice when everything else has gone slightly strange."
     n 4c "You can stay. You could just stay. It'd be easier, wouldn't it? You wouldn't have to decide anything. Nobody'd ask you for anything you couldn't give."
     mc "I've got to be at school in the morning."
     n 1c "I'll write a note. I'm good at your handwriting. I've looked at your handwriting a lot."
-    "She says it very lightly. She doesn't know that it's a strange thing to say, because she says it so warmly, and she's been so careful for so long to be warm about the right things."
+    "She says it very lightly. I don't think she knows it's a strange thing to say, because she says it so warmly, and she's been so careful for so long to be warm about the right things."
     scene bg natsuki_living
     with dissolve_scene_full
     play music t7g
     "Day two. Or it's still day one. There's no clock in the living room, and I realise that I haven't seen one anywhere in the house. She's taken them down. The shape of the one in the kitchen is paler on the wall."
     "The curtains stay closed. She says it's because of the sun on the telly. There's no sun on the telly. There isn't a telly any more, only a table with a stack of her manga on it, squared off so tidily it looks like the spines have been ironed."
+    "She's perched on the arm of the sofa when I look round, very still, with a volume open on her knee that she isn't reading."
     show natsuki 4c zorder 2 at t11
     n 4c "You're not bored. You can't be bored. I've got all of them here, every volume. We're on volume nine. You said you liked the one with the cat."
     mc "I do. I'd like to go and see Sayori, though. Just for an hour."
@@ -121,11 +126,11 @@ label ending_natsuki_dark2:
     n 1g "I'm your friend."
     mc "You are. You're not my only friend."
     n 1c "No. But I'm the one who's here."
-    "The pantry door is behind her. It's the old kind, wooden, with a hook and eye up high where a child couldn't reach. I've never seen it open. She keeps looking at it, and then at me, and then at the door, and I understand what she's doing. She's counting the doors."
+    "The pantry door is behind her. It's the old kind, wooden, with a hook and eye up high where a child couldn't reach. I've never seen it open. She keeps looking at it, and then at me, and then at the door, and I think I understand what she's doing. I think she's counting the doors."
     scene bg natsuki_kitchen
     with dissolve_scene_full
     play music t6
-    "It's night, and there's a car outside. I know the sound, because I've heard it before, in her story, from under the sleeve of her cardigan. A particular engine that idles too long."
+    "It's night, and there's a car outside. I think I know the sound. She's described it to me, in pieces, without looking at me. A particular engine that idles too long."
     "She goes still. Her whole body does it, the way a rabbit freezes at the edge of a field. And then, very slowly, she wipes her hands on a tea towel and she walks to the front of the house, and I hear her do something I never thought I'd hear. She slides the chain across."
     $ afr_cameo("natsuki_dad", "home", "neutral", "right")
     natsuki_dad "Natsuki. Open the door, please."
@@ -140,7 +145,7 @@ label ending_natsuki_dark2:
     "The car goes. She stands at the chain for a long while, with her forehead against the wood. I think she's shaking. I go to touch her arm, and she turns round and she's smiling, and the smile is the wrong shape for her face."
     n 1a "See? That's why. That's why you can't go. He knows you're here now. You'd be out there, on the street, and he'd..."
     n 1l "It's safer in here. It's the safest place there is. I made it that way. I made it so it's the one place where nothing happens that I didn't choose."
-    "She means it. That's the heart of it. She isn't doing something to me. She's doing the only thing she was ever shown, the one time anyone tried to keep her safe: she's locking the door and calling it love."
+    "I think she means it. I think that's the heart of it. I don't think she's doing this to me. Maybe she's doing the only thing she was ever shown, the one time anyone tried to keep her safe: locking the door and calling it love."
     "I look at the back door, the one with the handle that sticks. The key isn't in it. I don't ask where it's gone."
     n 1g "Don't look at it like that. It's not for you. It's for everybody else. You're not locked in. You're locked with."
     "I can hear the hum of the fridge. There's a cupcake on the table with a face on it, and the face is smiling, and the face is the only thing in the room that doesn't know."
@@ -173,11 +178,12 @@ label ending_natsuki_hid_a:
     show yuri 1a zorder 2 at t43
     show monika 1a zorder 2 at t44
     "They arrive one at a time, and she's ready for each of them. Sayori comes in saying her name like a song, and stops dead and puts both hands on her cheeks. Yuri hovers in the doorway as if she can't tell whether it's allowed. Monika looks at the stove, and then at Natsuki, and doesn't say anything clever at all."
-    s 1a "You made lunch! You made lunch for the club! Natsuki, that's the nicest thing anyone's ever done!"
-    n 4b "It's rice and eggs. Sit down before it goes cold."
+    s 1a "You made lunch. For the club. Natsuki, that's... I think that's the nicest thing anyone's done for us in ages."
+    n 4b "It's rice and eggs. It's nothing. Sit down before it goes cold."
     y 1a "It smells... it smells wonderful. I'm sorry. I mean thank you. I mean..."
     n 1c "Just say thank you. It's not hard. Everyone keeps telling me it's not hard."
-    m 1a "Thank you, Natsuki."
+    "Monika's smile arrives half a second late, and when it does, it's the real one."
+    m 1a "Thank you, Natsuki. Really. I mean it."
     "She serves them herself, lifting each helping across with a spoon, tipping the rice into a dome with the back of the ladle. There's a cat face made of nori on top of mine, and it's lopsided, and she tells me not to say anything about it."
     "We eat. It's loud. It's a perfectly ordinary lunch, with somebody spilling soy sauce on a notebook and somebody else laughing at a joke that wasn't a joke. For a quarter of an hour nobody is counting anything."
     n 1l "Right. Poem. I said I'd do it, so I'm doing it. Don't any of you dare clap before I've finished."
@@ -201,8 +207,8 @@ label ending_natsuki_hid_a:
     n 1l "Don't say you'll try. Everybody says they'll try."
     natsuki_mum "All right. I won't say I'll try. I'll say I'd like to."
     n 1g "...Okay. Okay. That's fine. 'I'd like to' is fine."
-    "She hangs up, quickly, the way you take a plaster off. She doesn't say whether it was good or bad. She sits with the phone in her lap. It isn't a fix. It's a thread, and she's holding one end of it, and she doesn't know where it goes."
-    n 1c "She sounded old. Is that stupid? She sounded old. I thought she'd sound the same as she did in the car."
+    "She hangs up, quickly, the way you take a plaster off. She doesn't say whether it was good or bad. She sits with the phone in her lap. It isn't a fix. It's a thread, and she's holding one end of it, and I don't think she knows where it goes."
+    n 1c "She sounded old. Is that stupid? She sounded old. I thought she'd sound the same as she did that night."
     mc "It's not stupid."
     "She nods at my pocket, where [nh_keep] is, and pats her own out of habit. We both pretend she didn't."
     "We go back inside. Sayori has found the rice cooker's lid and is wearing it as a hat."
@@ -214,6 +220,7 @@ label ending_natsuki_hid_a:
 # Nothing is shown. Who did what is never said. Slot for the harder version: natsuki_hid_b_slot.
 # ---------------------------------------------------------------
 label ending_natsuki_hid_b:
+    "She goes quiet, and something crosses her face and is gone before I can read it."
     show natsuki 1c zorder 2 at t11
     n 1c "Put you where I want. Okay. Then I want you at the house. I'd like that. I'd like you to see how it is now."
     mc "How it is now?"
@@ -266,6 +273,7 @@ label natsuki_hid_b_slot:
 label natsuki_meta_open:
     "I don't answer through him. I answer."
     show natsuki 4w zorder 2 at t11
+    "She goes very still, then squints at the air, the way she does at a recipe she doesn't trust."
     n 4w "Who's that? That's not his voice."
     n 1g "Oh. You're the big one. The one with all the other shelves."
     n 2c "I could lock them. Your other games. I'd be careful."
@@ -287,13 +295,13 @@ label ending_natsuki_meta_steady:
 # Changed girl at least once: she labels you, and you did not ask her to.
 label ending_natsuki_meta_crossed:
     "She looks at me for a long moment, the way you look at a door you've watched someone else walk through."
-    "She knows. She doesn't have to be told. I went, and I came back, and she is the girl who was left on the step the last time somebody did that."
+    "I think she knows. I don't think she has to be told. I went, and I came back, and she is the girl who was left on the step the last time somebody did that."
     call natsuki_meta_open
     mc "I'm not going to say do it, and I'm not going to say don't. I'm just going to say I'm here, as myself, and I can't undo that I left."
     n 1l "You went."
     mc "I went."
     n 5g "Then I'm not going to let it happen again. I'm sorry. That isn't about you. It's about the stairs and the jar and the other times."
-    "I didn't ask for it. I want to say that, if anybody's keeping the record. I didn't ask her to, and I didn't say the word, and I didn't offer. She does it because she's frightened, and because I made her so."
+    "I didn't ask for it. I want to say that, if anybody's keeping the record. I didn't ask her to, and I didn't say the word, and I didn't offer. I think she does it because she's frightened, and I think I helped make her so."
     "The quit button greys out, one letter at a time."
     call afr_crack("I labelled you.")
     call natsuki_after("labelled")
@@ -308,10 +316,10 @@ label ending_natsuki_meta_quiet:
     n 5s "Together means you get to move things."
     mc "And you get to complain."
     n 1a "...I'm going to complain so much."
-    "She isn't pretending to be annoyed. It's the first time I've seen her happy to be the one holding the clipboard, because somebody else is holding the other end."
+    "I don't think she's pretending to be annoyed. It might be the first time I've seen her happy to be the one holding the clipboard, because somebody else is holding the other end."
     n 1c "You noticed all of it, didn't you. The shelves. The numbers. Everything we weren't supposed to see."
     mc "Yes."
-    n 4b "Then you're the only one who can hold this with me. Don't drop it."
+    n 4b "Then you're the only one who... who can hold this with me. Don't drop it."
     call natsuki_after("keys")
     call afr_end("Meta: Both Keys")
     return

@@ -16,8 +16,8 @@ define jl_codes = {
 define jl_mild = {
     "sayori": "You looked really happy over there. That's good. That's... really good.",
     "natsuki": "Hmph. Fine. Have fun with [jl_cn]. I didn't want you anyway.",
-    "yuri": "I, um. I hope it was nice. With her. I'm fine. I'm just... thinking.",
-    "monika": "Of course. It's your choice. I only wish you'd told me first."}
+    "yuri": "I, um. I hope it was nice. With her. I'm fine. Sorry. I'm just... thinking.",
+    "monika": "Of course. It's your choice. I just... I wish you'd told me first. That's all."}
 
 define jl_insults = {
     ("natsuki", "sayori"): ["Stop smiling at him like it's a job.", "You just smile and let people carry you. It's pathetic."],
@@ -31,12 +31,12 @@ define jl_insults = {
     ("yuri", "monika"): ["You count us. As if we were things.", "You smile like a locked door."],
     ("monika", "natsuki"): ["Please. Try to be a little less childish.", "You're making this harder than it needs to be."],
     ("monika", "sayori"): ["You're not helping, Sayori. You never help, you just cry and then everyone has to be gentle.", "Could you not, for once?"],
-    ("monika", "yuri"): ["Do try to say what you mean, instead of hinting.", "Honestly, it's exhausting. Say it or don't."]}
+    ("monika", "yuri"): ["Just say what you mean instead of hinting.", "Honestly, it's exhausting. Say it or don't."]}
 
 define jl_pleas = {
     "sayori": ["Look at me. Look at me. I'm right here.", "I counted. It's [jl_gap]. I wasn't going to say, but I counted.", "I can be better. I can be quieter. Just look at me."],
     "natsuki": ["Hey! Over here! Don't you dare look away.", "That's [jl_gap] more for her. [jl_gap]! Do you know how that feels?", "I'll do whatever. Whatever. Just stay."],
-    "yuri": ["Please. Please look at me. Please.", "I wrote it down. The difference. It's [jl_gap]. I keep writing it down.", "I would hold still for you. I'd hold so still."],
+    "yuri": ["Please. Please look at me. Please.", "I wrote it down. The difference. It's [jl_gap]. I keep writing it down.", "I'll hold still for you. I'll hold so still, I promise."],
     "monika": ["Look at me. Not at her. At me.", "I can fix the difference. It's only [jl_gap]. It's so small. I can fix it.", "You don't have to choose. I'll choose for you. I always do."]}
 
 init python:

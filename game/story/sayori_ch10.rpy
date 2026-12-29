@@ -131,12 +131,13 @@ label s10_school:
     elif s10_who == "monika":
         show monika 1a zorder 2 at t11
         "Monika is perfectly framed in the corridor's light, a clipboard held against her side. She doesn't wave. She lets me find her, and I realise she must have been standing there, composed and patient, for a while."
-        m 1a "Don't mind me. I was checking the signage. Welcome, welcom. It's rather a shame, isn't it? That one letter."
+        m 1a "Don't mind me. I was checking the signage. Welcome, welcom. It's a shame, isn't it? One letter."
+        "Her smile arrives a second after the sentence, as if it had to be fetched from somewhere."
         m 2b "I'd have liked it perfect. I'd have liked to make at least one thing perfect this week."
     else:
         show sayori 1a zorder 2 at t11
         "Sayori is leaning in the doorway of Ms. Hayashi's classroom, a rolled poster under one arm, grinning. It's a normal grin. I check it twice, and then I check that I'm checking."
-        s 4a "You've got ladder-face! You've got the very serious look. Come on, I'll buy you a juice."
+        s 4a "You've got ladder-face. The very serious one. Come on, I'll buy you a juice."
     hide natsuki
     hide yuri
     hide monika
@@ -156,7 +157,7 @@ label s10_clubroom:
     "Festival preparations have taken over the club room in the usual way: slowly, and then all at once. Someone has pushed the desks against the walls. There's a roll of crepe paper on the floor like a fallen snake and a box of paper stars that nobody has yet had the nerve to hang."
     show sayori 1a zorder 2 at t11
     "Sayori is kneeling in the middle of it all with a pair of scissors, cutting stars out of yellow card. She has cut forty or fifty. They're perfect. Every point is sharp, and none of them has a pencil line showing."
-    s 1a "Oh! You're early! Good! You can be the quality control. Hold this one up to the light and tell me honestly if it looks like a star."
+    s 1a "Oh, you're early. Good. You can be quality control. Hold this one up to the light and tell me honestly if it looks like a star."
     "I take it. It looks exactly like a star, to the degree that I can't tell her anything. She watches my face anyway, very closely, as if the star has a verdict hidden in it."
     menu:
         "\"It's the best star I've ever seen.\"":
@@ -167,15 +168,15 @@ label s10_clubroom:
         "\"You don't have to make them all perfect.\"":
             mc "You know you don't have to make them all perfect, right?"
             $ noticed += 1
-            s 1l "I know! I know. It's just... if there's one that isn't, someone will find it. And then they'll know I was cutting them. They'll know I was trying."
-            s 1a "Which is silly! I know it's silly. Pass me the glue."
+            s 1l "I know. I know. It's just... if there's one that isn't, someone will find it. And then they'll know I was cutting them. They'll know I was trying."
+            s 1a "Which is silly. I know it's silly. Pass me the glue."
         "Cut one yourself, badly, on purpose.":
             "I take the scissors from the pile, and cut a star so crooked it looks like it's been in a fight. I hold it up between two fingers, ceremonially."
-            s 4r "That is the worst star in the history of stars!"
+            s 4r "That is the worst star in the history of stars."
             mc "It's got character."
             $ attend("sayori", 1)
             $ control -= 0
-            s 4a "It does! It looks like it's had a hard week. Hang it by the window, it's allowed to stay."
+            s 4a "It does. It looks like it's had a hard week. Hang it by the window, it's allowed to stay."
             "She takes it from me in both hands and carries it to the window as though it were an injured bird. I watch her tape it up, front and centre, between two perfect ones. She keeps glancing back at it."
     $ s10_who = afr_most_neglected_except("sayori")
     if neglect[s10_who] >= 2 and renpy.random.random() < 0.7:
@@ -224,7 +225,7 @@ label s10_poem:
         "\"The boy at the window. Is that me?\"":
             mc "The boy at the window. Is that me?"
             $ attend("sayori", 1)
-            s 4r "Maybe! It might be! It might also be a different boy who waves a lot. I'm very mysterious."
+            s 4r "Maybe. It might be. It might also be a different boy who waves a lot. I'm very mysterious."
             s 1l "It's you. It's always been you. I didn't want you to know I knew you could see my light on."
             "She says it brightly, and then she presses both palms against her cheeks, as though she could push the colour back in."
             $ s10_window = "me"
@@ -232,7 +233,7 @@ label s10_poem:
             mc "Maybe keep the part about the room back. For yourself, I mean."
             $ control += 1
             s 1a "You think? Oh. Yeah, you're probably right. It's a bit much. Everyone'll be eating by then."
-            "She smiles, and it's a very good smile, and I know I've just made a mistake, though I can't tell what it was."
+            "She smiles, and it's a very good smile, and I think I've just made a mistake, though I can't tell what it was."
             $ s10_window = "private"
     hide sayori
     stop music fadeout 2.0
@@ -260,10 +261,10 @@ label s10_eve:
     "Sayori is on her own at the far end of the room, with the last box of decorations. She's got a roll of tape stuck to her sleeve and she hasn't noticed. She's humming."
     "I should leave. It's late and the festival's tomorrow. I stay."
     $ ch10_stayed_late = True
-    s 4a "You're still here! I thought you'd gone. I was going to do the lanterns, but I keep forgetting where the string goes."
+    s 4a "You're still here. I thought you'd gone. I was going to do the lanterns, but I keep forgetting where the string goes."
     mc "I can help."
     s 1k "I know. That's why I didn't ask. I was going to do it alone and have it be a surprise."
-    "She's grinning, and she's exhausted, and both are real. I can see the shadows under her eyes, and the tape on her sleeve, and a fine tremor in her hands as she holds out the string."
+    "She's grinning, and she's exhausted, and I think both are real. I can see the shadows under her eyes, and the tape on her sleeve, and a fine tremor in her hands as she holds out the string."
     "We hang the lanterns together. She stands on the chair, and I hold it, and she hands me down the paper ones one by one. They glow a soft pink in the dusk."
     s 1a "Do you ever feel like someone's reading over your shoulder?"
     mc "What do you mean?"
@@ -274,7 +275,7 @@ label s10_eve:
             mc "Yeah. I think I do. Sometimes."
             $ aware += 1
             $ attend("sayori", 1)
-            s 4a "I knew it! Oh, that's such a relief."
+            s 4a "I knew it. Oh, that's such a relief."
             "She laughs and nearly falls off the chair. I catch her elbow. For a second we're both steadying each other, and she looks as light as a paper lantern."
         "Tell her it's just nerves. It's the festival.":
             mc "It's the festival. Everyone feels watched the night before."
@@ -286,7 +287,7 @@ label s10_eve:
             $ aware += 1
             $ noticed += 1
             s 1d "I don't know. Someone kind. Someone who... keeps turning back to the same page."
-            "She doesn't look at me when she says it. She looks at me again, at last, and I realise, a beat too late, that she meant someone else."
+            "She doesn't look at me when she says it. She looks at me again, at last, and I think, a beat too late, that she meant someone else."
 
     "The last lantern goes up, and the whole room goes soft and pink. Then the door opens without a knock."
     show monika 1a zorder 2 at t33
@@ -298,7 +299,7 @@ label s10_eve:
     s 1a "Give what back?"
     m 2a "You know. The shelf. The cup. Natsuki's blue book."
     "Sayori's smile doesn't move. Her eyes drift, very slowly, from Monika to me, and back."
-    s 4r "I haven't taken anything! I only tidied!"
+    s 4r "I haven't taken anything. I only tidied."
     m 1c "It's not tidying. I know what it is. I know because I've done it before. A long time ago. I did it much worse."
     "It's very quiet. I'm not sure Monika meant to say that. Her hand has gone to her sleeve and is twisting the cuff."
     s 1x "Then you know it works. You know there's only one of him."
@@ -331,7 +332,7 @@ label s10_eve:
     call afr_meter_flash(1.0)
     "The lights flicker. A thin grey rectangle slides down from the top of the air, flickering and crooked, with rows of numbers scrawled across it in a font that's wrong for the world. Nobody turns it on. It's just there."
     show screen afr_meter(attention, True)
-    "Sayori sees it first. She stares at it, and her face does something complicated. She isn't frightened. She looks like someone who's been shown their own handwriting."
+    "Sayori sees it first. She stares at it, and her face does something complicated. She doesn't look frightened. She looks like someone who's been shown their own handwriting."
     s 1g "There. You see? It's real. I wasn't making it up."
     m 2b "I see it."
     "Monika's voice is steady. Her knuckles are white. She says, very quietly, to the empty air above the lights, 'I'm sorry. I'm sorry. I did try.'"
@@ -350,7 +351,7 @@ label s10_eve:
     "She calls across the gap between our houses. Her voice is very clear, and small."
     s 1h "Whatever happens tomorrow, thank you for the biscuits. And the floor. And staying."
     mc "Sayori..."
-    s 1a "Sleep well!"
+    s 1a "Sleep well."
     "She goes in. The porch light stays on until I do."
     stop music fadeout 3.0
     return
@@ -375,7 +376,7 @@ label s10_night:
         "I think about what her mother said at the gate, about someone so busy making sure nobody leaves that she doesn't notice if she does. It's a strange thing to hold up against a girl in a blanket."
     else:
         "I think about her mum's tea towel, slipping off her shoulder, and the small clear eyes she had when she let me off the hook."
-    s 1b "Mum came, did you see? She turned up this morning with the biscuit tin, which is hilarious, because I'd already used all the biscuits. I gave her a plate of... crackers. She said they were lovely. They were not lovely."
+    s 1b "Mum came, did you see? She turned up on Wednesday with the biscuit tin, which is hilarious, because I'd already used all the biscuits. I gave her a plate of... crackers. She said they were lovely. They were not lovely."
     mc "She seems like she loves you a lot."
     s 1l "She does. She really, really does. It's the worst. I mean it's the best. It's the... both."
     "There's a pause. She pulls the blanket tighter and leans her chin on the sill."
@@ -399,7 +400,7 @@ label s10_night:
     "She says it very evenly, as if she's reading it from the back of a box. Across the gap, I can see her hands, flat on the windowsill, pressed so hard that the knuckles have gone pale."
     s 1l "I used to think that was my fault. Not in a big, dramatic way. Just... a little quiet way. Like, if I'd been a bit less small, or a bit less loud, or I'd smiled sooner. Babies don't smile until they're six weeks. I've looked it up. I know I couldn't have. But part of me still thinks that if I'd been a better baby..."
     "I don't speak. I don't think there's anything I could say that wouldn't be too small."
-    s 1b "So I got very good at being a good baby. And then a good girl, and then a good friend. And I got so good at it that people started staying. They did! They always stayed! And I thought, oh. That's how it works. You just have to be so good that they can't leave."
+    s 1b "So I got very good at being a good baby. And then a good girl, and then a good friend. And I got so good at it that people started staying. They did. They always stayed. And I thought, oh. That's how it works. You just have to be so good that they can't leave."
     s 1a "And then I met you. And you just... stayed. You didn't even have to be good at anything. You sat on the wall and ate my lunch. And I thought, what if it was never about being good?"
     "Her voice cracks on the last word, very slightly, like a plate with a hairline fracture."
     s 1l "But I still count them, you know. The people who stay. I can't stop. Every time you walk me home, I think: that's one more. It's like a bank balance. I know it's silly."
@@ -429,16 +430,16 @@ label s10_night:
             $ s10_night_reply = "silence"
     if keepsakes["sayori"]:
         $ s10_keep = keepsakes["sayori"][0]
-        s 1a "Oh! Did you keep [s10_keep]? I saw it fall out of your jacket pocket on Tuesday. I wasn't going to say."
+        s 1a "Oh. Did you keep [s10_keep]? I saw it fall out of your jacket pocket on Tuesday. I wasn't going to say."
         "I pat my pocket. It's there. I don't know why that makes my eyes sting."
     "Somewhere a church clock begins to strike, softly, and neither of us counts the chimes."
-    s 4a "Tomorrow's going to be good. I can feel it. I can feel it all the way down to my toes."
+    s 4a "Tomorrow's going to be good. I can feel it. Somewhere around my toes."
     "She says it with so much warmth that for a moment I believe her. Then the window glass between us flickers."
     call afr_meter_flash(1.2)
-    "A thin horizontal line of static crawls down the pane, and when it passes, her face is there again, still smiling. But for half a second the smile has stopped being hers. It was only the shape of a smile, held up by something behind it."
+    "A thin horizontal line of static crawls down the pane, and when it passes, her face is there again, still smiling. But for half a second the smile has stopped being hers. I think it was only the shape of a smile, held up by something behind it."
     call afr_crack("She will not say it herself. You must.")
     "I blink and it's gone. She's waving, with the corner of the blanket, like a flag at the end of a very long day."
-    s 1a "Night, night! See you at the festival!"
+    s 1a "Night. See you at the festival."
     hide sayori
     "The light across the gap stays on. I watch it for as long as I can, and then I watch the ceiling, and I count the tiles. There are sixty-one. I don't like that either."
     stop music fadeout 3.0
@@ -455,14 +456,14 @@ label s10_rehearsal:
     $ s10_present = [g for g in girls if g not in left_girls]
     "The festival stage is a few pallets and a borrowed carpet, with a microphone stand that leans like a drunk. Ms. Hayashi's in the front row with a stopwatch and a cup of something she keeps pretending is tea."
     $ afr_cameo("english_teacher", "uniform", "neutral", "left")
-    english_teacher "Three minutes each. If I hear the word 'journey', I will ring this bell. We'll go in alphabetical order, because I'm not a monster. Natsuki?"
+    english_teacher "Three minutes each. If I hear the word 'journey', I will ring this bell. We'll go in the order on the programme, because I'm not a monster. Natsuki?"
     $ afr_cameo_hide("english_teacher")
     if "natsuki" in s10_present:
         show natsuki 1c zorder 2 at t11
         "Natsuki marches onto the carpet as though it's personally offended her. She reads her cupcake poem in a flat, furious voice, and gets to the end without once looking up. In the front row Ms. Hayashi writes something on a card and underlines it twice."
         n 1l "Don't. I know it's shaky. I'll fix it."
         mc "I thought it was good."
-        n 4b "Of course you did. You were the only person who was listening. That's a bias."
+        n 4b "Of course you did. You were... you were the only one listening. That's a bias."
         "But she stands a fraction straighter as she goes down the steps."
         hide natsuki
     else:
@@ -489,7 +490,7 @@ label s10_rehearsal:
     "Sayori goes last. She walks up with a folded sheet of paper in her hand. It's the same paper. She unfolds it, looks at it for a long time, and refolds it."
     s 1a "Actually, I'd like to do the real one tomorrow. I'm going to... keep this one a surprise. Even from myself."
     english_teacher "A courageous choice. Don't be late."
-    "She grins, and she gives the whole stage a small salute, and I realise what I'm looking at. She hasn't decided. She hasn't decided whether to read it."
+    "She grins, and she gives the whole stage a small salute, and I think I see what I'm looking at. She hasn't decided whether to read it."
     if s10_window == "stage":
         "I know, because last night I told her to read it. I hope I wasn't wrong."
     elif s10_window == "me":

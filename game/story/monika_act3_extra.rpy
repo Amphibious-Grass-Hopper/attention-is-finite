@@ -38,7 +38,8 @@ label m10_lunch:
         "[m10_left_n] isn't here, and the bench has the shape of her not being here."
     show monika 1b zorder 2 at t11
     m 1b "I've noticed that I haven't said anything about tomorrow. I'm going to say one thing, and then I'm going to eat my sandwich, and nobody has to say anything back."
-    m 1a "Thank you for coming. I know I make it very hard to say no. I'd like to make it a bit easier. If you ever want to leave a meeting, you can just leave. I'll still like you."
+    "She says it to her sandwich, and her smile lands half a beat late, as if she'd had to go and fetch it."
+    m 1a "I'm glad you came. I know I make it very hard to say no. I do it without noticing, which is worse. I'd like to make it easier. If you ever want to leave a meeting, you can just leave. I'll still like you."
     "She picks up her sandwich, as if that were the end of it. It's the end of something, I think. It's a door left a little open."
     hide monika
     stop music fadeout 2.0
@@ -87,6 +88,7 @@ label m10_lunch_girl(g):
                     n 5s "...Don't say 'missed'. It sounds like I've been counting."
                     n 1l "I haven't. It was only four days."
                 "Eat it in one go, and say it's good.":
+                    "I eat it in one go and tell her, through the rice, that it's good. Really good."
                     $ attend("natsuki", 1)
                     n 4w "It's NOT that good. I used the wrong rice. Stop eating it like that, you'll choke."
                     "She's trying so hard to frown. The corners of her mouth won't hold it."
@@ -137,7 +139,7 @@ label m10_voicemail:
     monika_dad "That is... that is, we might swing by. For twenty minutes. Don't wait for us. I've had something sent. I know it's not the same. Chin up. Do your best. Bye."
     "A second of hiss, and then it clicks off. The whole house goes back to its quiet, all at once, like a held breath."
     m 1c "That was nice of him. He doesn't always ring."
-    "She means it, which is the worst of it. She's been so thoroughly taught to be grateful for the sound of him leaving a message that she can hear it as a kindness."
+    "I think she means it, which is the worst of it. She's been so thoroughly taught to be grateful for the sound of him leaving a message that she can hear it as a kindness."
     mc "Are you all right?"
     m 1a "Of course. I'm used to it. It's an extremely well-organised kind of absence. He leaves very detailed instructions."
     "At the gate, a bell rings. Not the house phone. The real one, a brass thing on the post, that I'd taken for decoration. A courier in a yellow jacket is standing outside with a long, flat parcel in both hands."
@@ -277,26 +279,29 @@ label m11_toast_girl(g):
         $ tg_line = tg_hp["q1"]
     if g == "sayori":
         show sayori 1a zorder 2 at t21
+        "Sayori goes first, holding her cup in both hands like it might be taken off her."
         if neglect["sayori"] >= 4:
             s 1l "To not being forgotten. Sorry. That's a bit heavy for a cupcake."
             $ m11_toast_cold = "sayori"
         elif tg_hp:
             s 1k "To the good biscuit. I mean the whole tin. I mean, to the line in my poem, '[tg_line]', that I wrote and then didn't expect anyone to hold up to the light. Thank you for the light."
         else:
-            s 1a "To tomorrow! Which is mostly a biscuit tin, and sometimes a person, and which I'd quite like to see!"
+            s 1a "To tomorrow. Which is mostly a biscuit tin, and sometimes a person. I'd like to see it."
         hide sayori
     elif g == "natsuki":
         show natsuki 1c zorder 2 at t21
+        "Natsuki steps up next, scowling at her cup as if it were the one that insisted on a speech."
         if neglect["natsuki"] >= 4:
             n 1g "To the people who don't need to be asked twice. ...Ignore me. It's not about anyone."
             $ m11_toast_cold = "natsuki"
         elif tg_hp:
-            n 1l "To '[tg_title]'. Which is a stupid poem. And a fair poem. And I wrote it. So there."
+            n 1l "To '[tg_title]'. Which is a stupid poem. ...A fair poem. Okay? Don't look at me like that."
         else:
             n 4w "To cupcakes! And to whoever ate the one I put aside! I KNOW it was you!"
         hide natsuki
     elif g == "yuri":
         show yuri 1a zorder 2 at t21
+        "Yuri is last, and holds her cup a little too carefully, like a page she's afraid of creasing."
         if neglect["yuri"] >= 4:
             y 1u "To the people in the middle of rooms. I'd like to be one of them someday."
             $ m11_toast_cold = "yuri"
@@ -439,16 +444,19 @@ label m12_week(kind):
     hide monika
     if "sayori" in m12w_present:
         show sayori 1a zorder 2 at t11
+        "Sayori drifts over last, a biscuit in each hand, and sits down on the grass as if it had asked her to. She's watching a beetle, not us."
         s 1a "I found a box at the bottom of the grid. In the corner. In green. I don't remember drawing it. It says 'Monika: lunch.' I think the festival did it."
         "She says it so lightly. She doesn't look at me, or at Monika, or at anything. She looks at the grass, and she's smiling at it."
         hide sayori
     if "natsuki" in m12w_present:
         show natsuki 1c zorder 2 at t11
+        "Natsuki comes up behind the bench with something held against her chest, and she's already scowling, as if the cupcake might say something first."
         n 1c "I made a cupcake for the table. It's got an 'M' on it. It's not for anyone. It just happens to have an 'M' on it."
         "Monika takes it as though it were a small, shy animal. She turns it over, and over, and she doesn't say a word, and I think Natsuki knows that's the best review she's ever had."
         hide natsuki
     if "yuri" in m12w_present:
         show yuri 1a zorder 2 at t11
+        "Yuri hovers at the edge of the shade with a folded page, and takes a step in, and takes half a step back."
         y 1a "I've got a tiny thing. It's only a page. It's called 'Hands.' I'd like to leave it here and not be in the room when it's read."
         "She sets a folded sheet on the bench beside Monika, and goes, quickly, and then, at the corner of the building, she looks back. Monika's hand is already on the paper. It isn't shaking at all."
         hide yuri
@@ -599,7 +607,7 @@ label m10_left_passing:
     if lp_g == "sayori":
         show sayori 1a zorder 2 at t11
         "She waves. She waves with her whole arm, like she always has, and it's so exactly the old wave that for a second I think nothing's changed. Then I see her hand's a little too high, a little too bright. It's a wave you use to say, look how well I'm doing."
-        s 1a "Hi! Big day tomorrow! I'm doing the biscuits. They're in the oven. Well, they're in a bag. I'm just checking on the oven."
+        s 1a "Hi. Big day tomorrow. I'm doing the biscuits. They're in the oven. Well, they're in a bag. I'm just checking on the oven."
         s 1l "...You look tired. You should sleep. Don't forget to eat something that isn't a cupcake."
         "She says it like a mother saying goodbye to a child at a station. She turns away before I can answer, and her bow bobs a moment in the crowd, and then it's gone."
     elif lp_g == "natsuki":

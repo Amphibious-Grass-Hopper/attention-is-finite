@@ -80,11 +80,11 @@ label y11_stage:
             yw_also = yw_words[0]
     call afr_poem("yuri", "Seam", "There is a place in every room\nwhere the light is thinner.\nI used to stand beside it\nand pretend I couldn't feel it.\n\nThen someone sat beside me\nin the draughty chair,\nand the thin place didn't seem so lonely.\n\nI have kept your tickets.\nI have kept the shape of your hand\non the margin of a page.\n\nI am not asking the seam to close.\nI am asking it to stay open\njust long enough\nfor someone to say hello.\n\nIf it opens, I would " + yw4 + ".\nI have already decided.")
     if yw_kept:
-        "One line is from the page we filled in together. She didn't look at me when she read it."
+        "One line is from the page we filled in together. She didn't look at me when she read it, and I can't tell whether that was shyness or something else."
         if yw_also and yw_also != yw4:
-            "The first word we chose was [yw_also]. She didn't read it. I still know it was mine."
+            "The first word we chose was [yw_also]. She didn't read it. I think that one was mine."
     else:
-        "None of it is a line I remember choosing. She wrote this one without me."
+        "None of it is a line I remember choosing. I think she wrote this one without me."
     show yuri 1a zorder 2 at t11
     "She finishes, and there's a long silence, a full, real one. Then somebody at the back starts to clap, and then everyone does. She stands there, absolutely still, with the paper held in front of her like a shield, and the corner of her mouth trembles, and then, slowly, she smiles."
     "She isn't looking at the audience. She's looking, past them, through the window, at the sky."
@@ -97,6 +97,7 @@ label y11_last:
     play music t9
     "Afterwards, when the platform has emptied and the lanterns are lit, she finds me by the library stairs. She's holding her shoebox, and a small brass key I hadn't realised she'd taken back."
     show yuri 1u zorder 2 at t11
+    "She keeps her eyes on the brass key in her palm instead of on me, turning it over, once, twice."
     y 1u "Would you come to the library? One more time. I know it's silly. I just... I want to do this where it started."
     scene bg library
     with wipeleft_scene
@@ -107,7 +108,7 @@ label y11_last:
     y 1u "I'm happy. That's the thing. I've never been this happy. And I'm frightened, because the happier I am, the closer the cut comes. Like it knows."
     y 3a "I think it's what happens when you let someone see you. There's a place that opens, and it doesn't close again. And you can't go back to not having been seen."
     "She looks at me. She looks past me, at the place where the line is, and her face softens, as though she's seeing an old friend."
-    y 1u "Tell me how you'd like to stand at it. With me. Whatever you choose, I'll do my best to be kind about it."
+    y 1u "So how do you want to stand at it? With me. Whatever you pick, I'll try to be kind about it. I think."
     $ y11_peel = afr_peel("yuri")
     if y11_peel:
         call afr_play("yuri", y11_peel, "")
@@ -122,6 +123,7 @@ label y11_last:
                 mc "I'll stay. Let it close."
                 $ y11_final = "B"
             "Look at the place, not at the girl in it." if aware >= aware_true:
+                mc "I'm looking at the seam. Not at you. I think that's the one I've been avoiding."
                 $ y11_final = "C"
             "{color=#777777}Close the game{/color}":
                 call afr_close_try("yuri")
@@ -177,8 +179,9 @@ label y11_stairs:
         "Freeze.":
             $ y11_stairs_choice = "froze"
             $ control += 1
-            "I stand there. The paper tickets keep falling. I think, quite clearly, I should do something, and my body replies, very calmly, no."
+            "I stand there. The paper tickets keep falling. I think, very clearly, I should do something, and my body replies, very calmly, no."
             "It takes a very long time for a sound to come from somewhere behind me."
+    "Footsteps on the concrete, behind me, slow and level. Nobody on the landing turns to look until a voice comes up the stairwell."
     yuri_mum "Put it down."
     "It isn't loud. I don't think I've ever heard anyone say two words so quietly, or with so much in them. Yuri's mother has come up onto the landing, with her canvas bag still pressed to her chest, and her face has gone absolutely white and absolutely calm."
     $ afr_cameo("yuri_mum", "casual", "guarded", "left")
@@ -198,10 +201,10 @@ label y11_stairs:
         $ y11_daichi_end = "caught"
         $ attend("yuri", 1)
     elif y11_stairs_choice == "stood":
-        "It's a good thing there were three of us. A witness, a mother, a headmaster. It will not be a clean story. But it is, for the first time, a story with the right number of people in it."
+        "I think it's a good thing there were three of us. A witness, a mother, a headmaster. I don't think it'll be a clean story. But maybe, for the first time, it's a story with the right number of people in it."
         $ y11_daichi_end = "caught"
     else:
-        "He says it with the same weary civility, and I think: this is the one time it isn't going to be enough to say it was a joke. There are three adults standing on the stairs, and not one of them is smiling."
+        "He says it with the same weary civility, and I think: maybe this is the one time it isn't going to be enough to say it was a joke. There are three adults standing on the stairs, and not one of them is smiling."
         $ y11_daichi_end = "caught"
     $ afr_cameo_hide("principal")
     $ afr_cameo_hide("student_outgoing")
@@ -235,7 +238,7 @@ label y11_dusk:
     yuri_mum "I wasn't going to give you this today. I thought it would be too much. But after the stairs, I think I'd rather you had it than that I kept it any longer."
     "She takes an envelope out of the inside pocket of her coat. It's small and brown and soft with handling. There's no name on it. It's been opened and closed so many times that the flap has gone as thin as cloth."
     yuri_mum "It was in his coat. The one they gave back, afterwards. I found it in the lining, in the first week. I should have said. I thought, if I give it to her, she'll know that he was holding it when it happened, and that's not a thing a child should have to know."
-    "She puts the envelope into Yuri's hands. Yuri doesn't open it. She doesn't need to. I see it in the way she's gone still, with her whole body, from her shoulders to her heels. She knows what's in it. She wrote a poem about it."
+    "She puts the envelope into Yuri's hands. Yuri doesn't open it. She doesn't need to. I see it in the way she's gone still, with her whole body, from her shoulders to her heels. I think she knows what's in it. She wrote a poem about it."
     y 3a "The Tuesday ticket."
     yuri_mum "The six-fifty. He bought it every morning on the way out. He'd always put it in his top pocket, and he'd always forget, and I'd find it in the wash."
     yuri_mum "I'm sorry I kept it so long. I think I thought it was the last thing he'd touched that hadn't been... changed by it. I wanted one thing to stay that way. It wasn't fair of me to want it for both of us."
@@ -246,7 +249,7 @@ label y11_dusk:
     $ afr_cameo_hide("yuri_mum")
     hide yuri
     if y6_mum_trust >= 3:
-        "When she steps back, she holds out her hand to me, across the yellow line. I shake it, and she holds it a moment longer than strictly necessary."
+        "When she steps back, she holds out her hand to me, across the yellow line. I shake it, and she holds it a moment longer than a handshake needs."
         $ afr_cameo("yuri_mum", "casual", "smile", "right")
         yuri_mum "You've kept your promise. The one about not going anywhere. I'd like you to know I noticed. I don't say it to many people."
     else:

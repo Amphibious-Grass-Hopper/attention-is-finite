@@ -15,7 +15,7 @@ init python:
 # ---------------------------------------------------------------
 label monika_dark_bridge:
     "She smiles, and it's the right smile. It is exactly the one she practised."
-    m 1a "Partners. Yes. That's what I'd have said, too."
+    m 1a "Partners. Yes. That's... yes. That's what I'd have said, too. Word for word."
     return
 
 # ---------------------------------------------------------------
@@ -23,7 +23,7 @@ label monika_dark_bridge:
 # ---------------------------------------------------------------
 label ending_monika_good2:
     show monika 1c zorder 2 at t11
-    "She doesn't say, 'Good.' I'd expected that. I'd expected the quick, warm, sincere voice that closes a subject. It's the one she's had ready since the first week."
+    "She doesn't say, 'Good.' I'd expected that. I'd expected the quick, warm, sincere voice that closes a subject. I think it's the one she's had ready since the first week."
     m 1c "'You're in charge.' It's what I've been trying to make you say for forty-one attempts. I thought it would feel like winning."
     mc "And?"
     m 1d "It feels like being handed a very heavy coat by someone who doesn't know it's heavy."
@@ -86,6 +86,7 @@ label ending_monika_dark2:
     with dissolve_scene_full
     "It's the fourteenth. Sayori's cupcake wrapper is on the desk. The window's open an inch."
     "The second time, one thing is different. Natsuki isn't here. She's been 'kept after class', and she's been kept after class both times, and somehow neither of us has seen her all day."
+    show monika 1a zorder 2 at t11
     m 1a "I'm so sorry. I know it's strange. I'll explain, I promise. I just wanted today to go well."
     scene bg club_day
     with dissolve_scene_full
@@ -93,6 +94,7 @@ label ending_monika_dark2:
     "Yuri's away. Her mother's rung, there's a thing with a train. Sayori's cupcake wrapper is on the desk, and there's only one chair out, and it's mine."
     "The window's open an inch. I can hear the dustbin lorry two streets away. I can hear it exactly as I heard it the last time. And the time before."
     call afr_crack("Attempt forty-two. Attempt forty-three. Attempt forty-four.")
+    show monika 1a zorder 2 at t11
     m 1c "I'm sorry. I'm so sorry. I know you know. I know you can tell. I'm not going to insult you by pretending."
     mc "How many?"
     m 1d "I've stopped writing them down."
@@ -103,6 +105,7 @@ label ending_monika_dark2:
     with dissolve_scene_full
     "It's the fourteenth. Sayori's cupcake wrapper is on the desk, and the window's open an inch. There's one other person in the room, and she's smiling, and she looks tired in a way that doesn't touch her face."
     "She does the apology again. She does it every time. It's beautiful, it's sincere, and it comes at exactly the moment it's needed, and I've begun to understand that it's part of the machinery."
+    show monika 1a zorder 2 at t11
     m 1a "I am sorry. I'll make it right. This is the last one, I promise. Today is the day it works."
     "It ends where it started. It ends on the same afternoon I began on, in the same thin gold light, with the cup in her hand and the chip in its place."
     "There's one line changed. I can't tell which. I've looked, and looked, at the board and the window and the wrapper. It's something small, and kind, and it's been done to me."
@@ -128,11 +131,13 @@ label ending_monika_hid_a:
     show natsuki 1c zorder 2 at t42
     show yuri 1a zorder 2 at t43
     show monika 1a zorder 2 at t44
-    m 1a "Thank you for coming. There's only one item on the agenda, and I'd like to do it properly, so I'm going to ask for your patience."
+    "Sayori has tucked her feet up on her chair, Natsuki is eyeing the biscuit tin like a suspect, and Yuri has a book open that she isn't reading. Monika waits until they've all looked up, and her smile comes in a beat late, and a little crooked."
+    m 1a "Okay. Thank you for coming. There's one item on the agenda. I want to do it properly, so... bear with me. I might be bad at this."
     m 1b "I'd like to resign as president. And I'd like us to vote for the next one."
     "There's a silence. Sayori laughs, and then realises nobody else is, and puts her hand over her mouth. Natsuki says, 'What?', quite loudly. Yuri looks at her teacup as if it had asked her a question."
     n 4b "You can't just quit. Who's going to do all the... the schedules? The forms?"
-    m 1a "That's exactly what I'd like us to find out. I've done all of it for so long that I don't know which parts needed me. I think it's about two parts in ten."
+    "Monika laughs, a little too quickly, and presses her fingertips together in her lap to keep them still."
+    m 1a "That's exactly what I'd like us to find out. I've done all of it for so long that I don't know which parts needed me. I think it's about two parts in ten. ...Maybe three. I like to think three."
     "She holds up a sheet of paper. It's got four names on it, in alphabetical order, with a box next to each. She's drawn the boxes with a ruler."
     if mh_poem:
         $ mh_title = mh_poem["title"]
@@ -217,7 +222,8 @@ label ending_monika_meta_steady:
     "I've never gone to anyone else. It's the one thing I can say without checking the room. I came to her club, and I stayed in it."
     call monika_meta_open
     mc "I want it to last."
-    m 1a "Then we build it small enough to keep, and you don't pretend you're always here."
+    "She doesn't smile straight away. She looks at me for a second too long, as if she's checking the answer against one she'd prepared."
+    m 1a "Then we build it small enough to keep. And you don't have to pretend you're always here. I'd rather have the real hours."
     call monika_after("partnership")
     call afr_end("Meta: Partnership")
     return

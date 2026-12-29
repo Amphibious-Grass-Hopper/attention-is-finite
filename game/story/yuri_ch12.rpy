@@ -9,17 +9,19 @@ label yuri_after(kind):
         with dissolve_cg
         play music t2
         "On Monday, the library smells of dust and cut grass, because someone's left a window open. Yuri's in her usual seat, with a book she isn't reading."
-        "The corner's still there. It's a faint pale line, easy to miss, like the seam of a well-made coat. Neither of us mentions it. But when I sit beside her, she moves her chair half an inch, so our shoulders are nearly touching, and I understand that's the answer."
+        "The corner's still there. It's a faint pale line, easy to miss, like the seam of a well-made coat. Neither of us mentions it. But when I sit beside her, she moves her chair half an inch, so our shoulders are nearly touching, and I think that's her answer."
         $ afr_absent = afr_pick_absent("yuri")
         $ afr_absent_name = afr_gname[afr_absent]
         if afr_absent == "natsuki":
             show sayori 1a zorder 2 at t11
+            "The door swings open and Sayori comes in sideways, a thermos hugged to her chest and one sock slipping down, and she grins at the room like she's been practising it in the corridor."
             s 4a "I brought tea. I think it's the smoky one."
             "Natsuki's chair is by the door. She doesn't come in. Nobody moves it, and nobody says her name."
             "Yuri looks at Sayori, and then at me, and her whole face changes. I've seen her smile in a hundred ways. This is the first I'd call easy."
             hide sayori
         elif afr_absent == "sayori":
             show natsuki 1c zorder 2 at t11
+            "Natsuki shoulders the door open with a plate of cupcakes in both hands, and puts it down on the table without looking at anyone. A flush is creeping up her neck."
             n 4b "Don't make it weird. I just made too many."
             "Sayori's chair is by the window. She doesn't come in. Nobody moves it, and nobody says her name."
             "Yuri looks at Natsuki, and then at me, and her whole face changes. I've seen her smile in a hundred ways. This is the first I'd call easy."
@@ -29,7 +31,7 @@ label yuri_after(kind):
             show sayori 1a zorder 2 at t22
             "The door opens, and Natsuki barges in with a plate of cupcakes, followed by Sayori, who's carrying a thermos and trying to look as if she's not carrying it for Yuri."
             n 4b "Don't make it weird. I just made too many."
-            s 4a "We brought tea! The smoky one. We think. Natsuki said it smells like a bonfire."
+            s 4a "We brought tea. The smoky one, we think. Natsuki said it smells like a bonfire."
             "Yuri looks at them, and then at me, and her whole face changes. I've seen her smile in a hundred ways. This is the first I'd call easy."
             hide natsuki
             hide sayori
@@ -43,16 +45,17 @@ label yuri_after(kind):
         show yuri 1a zorder 2 at t11
         y 1a "I can move them. If you want. I put them there so the chairs would look taken, and then I wouldn't have to watch you not choose them."
         mc "You don't have to keep doing that."
+        "She keeps her eyes on the spine of the book in her lap, and her voice goes smaller as she goes on."
         y 1u "I do, a little. You offered me a door and then you stayed so still that the door stopped being real. I filled the quiet, because quiet was where you used to decide I was the difficult one and try to fix me."
         "She takes one book off a chair. She holds it. She puts it back."
-        y 2a "This is the weakness. Not the books. The part where I would rather be your only comfortable place than a person you could leave and come back to."
+        y 2a "This is the part I'm not proud of. Not the books. It's that I'd rather be your only comfortable place than someone you could leave and come back to."
         "We read. She turns a page when I do, half a second after, so we stay together. I notice. She notices me notice. She doesn't stop."
     elif kind == "bad":
         scene bg library
         with dissolve_cg
         "She brings the shoebox again. The lid still doesn't close."
         show yuri 1u zorder 2 at t11
-        y 1u "I tried to uncross one. My hand wouldn't. It isn't that I hate them. It's that you said nothing behind us, and I believed you, and belief is a habit I don't know how to break politely."
+        y 1u "I tried to uncross one. My hand wouldn't. It isn't that I hate them. It's that you said nothing behind us, and I believed you, and I don't know how to stop, even now."
         "She reads me a line from the margin, one she wrote before any of this, about a reader who isn't in the room. She goes quiet when she finishes."
         y 1s "I made the room so small that the reader is always in it. That was supposed to be the happy version. I can't find the page I was saving for anyone else."
         "Outside, someone laughs in the corridor. She flinches, then looks ashamed of the flinch."
@@ -73,7 +76,7 @@ label yuri_after(kind):
         show yuri 1a zorder 2 at t11
         "Yuri pours. She counts the cups under her breath, and then counts again, and the second count comes out right."
         y 4a "Five. It's... there's always one more than I think. I like that."
-        "Sayori's laughing at something Natsuki's said. Monika's sitting very straight, watching them, with a look I can't quite name. It looks like someone being given back something she thought she'd lost."
+        "Sayori's laughing at something Natsuki's said. Monika's sitting very straight, watching them, with a look I can't put a name to. Maybe it's someone being given back something she thought she'd lost."
         "In the corner of the ceiling, the pale line is still there. But for once, nobody's looking at it."
     else:
         scene bg club_day
@@ -82,7 +85,8 @@ label yuri_after(kind):
         show yuri 1a zorder 2 at t11
         "Yuri sits among them, a little apart, with her book on her knee. She's turned her chair to face the room. She isn't reading. She's listening."
         y 2a "What's the assignment about, again? I wasn't paying attention."
-        n 1c "You never pay attention. It's about weather."
+        "Natsuki answers without lifting her head from her notebook, and the tips of her ears give her away."
+        n 1c "You never pay attention. It's, ugh, weather. It's about weather. Don't look at me like that, I didn't pick it."
         y 3a "Oh. I like weather. It's the one thing that's different every time."
         "She smiles at the room, and the room, for a moment, smiles back."
     call y12_week(kind)

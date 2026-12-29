@@ -33,7 +33,7 @@ label yuri_bully_scene:
     $ afr_cameo("student_outgoing", "uniform", "surprised", "right")
     student_outgoing "Whoa! Careful, Yuri! You're so clumsy. Here, let me."
     "Everything about his face changes. In a second he's crouching, picking up the book and the loose pages, handing them back with a big, worried smile. If I hadn't seen it, I'd think he was the helpful one."
-    "He leans in as he gives it to her. I'm sure I'm not meant to hear."
+    "He leans in as he gives it to her. I don't think I'm meant to hear."
     student_outgoing "Say anything and I'll tell them you're making it up. Who'd believe you?"
     $ daichi_seen = True
     $ afr_alt_clear("yuri")
@@ -121,7 +121,7 @@ label yuri_father_scene:
     y 1u "I should tell you the rest. I'd rather you heard it from me than saw it."
     y 3a "When it all gets too big. When the day's been too loud and there's nowhere to put it. I hurt myself."
     "She says it so quietly that I almost don't catch it."
-    y 1u "I cut. My arms. I've done it for a long time. I wear sleeves in the summer so nobody asks. I'm not telling you so that you'll fix it. I'm telling you because I'd like to be known by one person, all of me. And because I'm so afraid you'll be frightened of me."
+    y 1u "I cut. My arms. I've done it for a long time. I wear sleeves in the summer so nobody asks. I'm not telling you so that you'll fix it. I'm telling you because I want one person to know all of me. And because I'm so scared you'll be frightened of me."
     $ afr_alt("yuri", "casual", "cuff")
     "She pulls her cuff down over her hand, tight, and holds it there. She doesn't push it up. She doesn't have to. I look at her face."
     $ afr_alt_clear("yuri")
@@ -147,7 +147,7 @@ label yuri_father_scene:
             $ attend("yuri", 3)
             $ control += 1
             "Her eyes go wide, and wet, and fierce. She takes my hand with both of hers, and holds it a little too tightly."
-            y 4a "You mean that. Don't say it if you don't mean it. Please. I won't survive another funeral."
+            y 4a "You mean that. Don't say it if you don't mean it. Please. I don't think I could get through losing someone again."
             "She says it so softly, like a simple fact. I think she's smiling. I'm not sure she knows what her face is doing."
     "Neither of us says anything for a long time. The rain starts again, gently. After a while she wraps the book up again, three times, and ties it, and puts it back under the bed."
     "Nothing has been fixed. But there's less in the room than there was."
@@ -168,8 +168,9 @@ label natsuki_sleeve_beat:
 # ---------------------------------------------------------------
 # Monika route chapter 7: the piano room. Her parents, the house, being displayed.
 label monika_family_scene:
+    "The piano room is dim, and Monika hasn't switched on the lamp. Her hands are on the keys, not playing, and she's looking at them as if they belong to somebody else."
     show monika 1c zorder 2 at t11
-    m 1c "I'll tell you why I practised. You asked once, and I said something about discipline. That wasn't true."
+    m 1c "I'll tell you why I practised. You asked once, and I said something about discipline. That wasn't... that wasn't true."
     m 1d "My parents have money. Old money, the kind people mention in a lowered voice. They're always somewhere else. Geneva, Singapore, a conference, a gala. My house is marble. It's very beautiful. It never kept anyone's footprints."
     m 1c "When I was little I thought if I was good enough, they'd stay. So I learned piano until my fingertips split. I came top in everything. I ran until I was sick. I thought: if I'm impressive, they'll look at me."
     "She says it lightly, almost brightly, like reading out a menu."
@@ -180,7 +181,7 @@ label monika_family_scene:
     m 1c "I was raised to be impressive. I wasn't raised to be held."
     m 1d "I don't say this to be pitied. I say it because you were about to tell me I'm wonderful, and I couldn't bear it, not tonight."
     $ afr_alt("monika", "formal", "tears")
-    "She laughs a little, and it's wet at the edges, and she covers it with a cough. I know what's coming next is mine to answer, and that whatever I do will be remembered."
+    "She laughs a little, and it's wet at the edges, and she covers it with a cough. I think what comes next is mine to answer, and I can't tell how much of it she'll keep."
     $ afr_alt_clear("monika")
     hide monika
     return
@@ -188,9 +189,11 @@ label monika_family_scene:
 # Monika route chapter 11: the parents at the festival (extra beat before they leave).
 label monika_parents_festival:
     "A man in a navy suit stops beside them, with a wine-coloured lanyard and a hand already held out. He's the sort of person who is introduced rather than introducing himself."
+    "Monika's father has come up on her other side, broad and tanned, already beaming at the man in the suit."
     monika_dad "Hartley! Good to see you. This is my daughter. Straight A's. Head of this thing. Isn't she beautiful?"
     "He puts a hand on her shoulder as he says it. It sits there. It doesn't squeeze, or hold. It's placed, like a hand on a trophy."
     "Monika smiles the perfect smile. 'Pleased to meet you.' It's so good that I'd believe it, if I hadn't seen it up close."
+    "Her mother arrives a step behind him, in a cream coat, holding her handbag in front of her like a small shield. Her eyes go to Monika's face, and then, quickly, to somewhere past it."
     monika_mum "We brought you something. We felt dreadful about your birthday."
     $ afr_alt("monika", "formal", "gift")
     "She takes out a small box from her handbag. It's pale blue, with a white ribbon, and she presses it into Monika's hands. It's a necklace, and it's very beautiful, and Monika thanks her with great sincerity. She doesn't open it."

@@ -74,7 +74,7 @@ label nb_young_m_natsuki:
     neighbour_young_m "You've been standing there a while. I'm not having a go. I live at number twelve. You're a friend of hers? The girl at the green door?"
     mc "Natsuki. Yeah."
     $ afr_cameo("neighbour_young_m", "casual", "scratch", "right")
-    neighbour_young_m "Kenji. Look, I don't know how to say this without sounding like I'm in her business. The walls in these houses are thin. I hear things."
+    neighbour_young_m "Kenji. Look, I... I don't know how to say this without sounding like I'm in her business. The walls in these houses are thin. I hear things."
     $ cast_intro("neighbour_young_m", "Kenji")
     "He says it to the pavement, not to me. His carrier bag swings against his knee."
     $ afr_cameo("neighbour_young_m", "casual", "neutral", "right")
@@ -121,7 +121,7 @@ label nb_young_f_yuri:
     if daichi_seen:
         $ afr_cameo("neighbour_young_f", "casual", "neutral", "right")
         neighbour_young_f "And there've been boys at her gate. Twice. One of them had a lovely smile and he was extremely polite to me. I didn't like it at all."
-        "I don't have to ask which one. The smile is enough."
+        "I don't think I have to ask which one. The smile is enough."
     else:
         $ afr_cameo("neighbour_young_f", "casual", "neutral", "right")
         neighbour_young_f "And some kids from your school stand across the road sometimes. They don't do anything. They just stand there, and she doesn't come out until they've gone."
@@ -157,7 +157,7 @@ label nb_resident_monika:
     resident "Cars go in. Cars go out. Her parents, I assume. I wouldn't know them in the street. They've never waved."
     $ afr_cameo("resident", "casual", "pocket", "right")
     resident "But the piano. In the evenings, with the window open, you can hear it all the way down here. The same piece, every night, and it's never finished. She always stops on the same bar and starts again. I've started humming that bar on my walk. I don't think I've ever heard how it ends."
-    "I look at him for a long moment. The tune that turns aside. I know exactly which bar."
+    "I look at him for a long moment. The tune that turns aside. I think I know which bar he means."
     menu:
         "Ask if he's ever spoken to her.":
             mc "Have you ever talked to her? Even once?"
@@ -191,6 +191,7 @@ label nb_street:
         "[nb_watch_after[nb_worst]]"
         $ neglect[nb_worst] = max(0, neglect[nb_worst] - 1)
     elif aware >= 2:
+        "A man is leaning on his gate at the corner with a folded newspaper, and he lifts it an inch as I pass, the way you'd tip a hat."
         $ afr_cameo("resident", "casual", "smile", "right")
         resident "Lovely morning for it."
         "He says it with a nod and a lift of his newspaper, and I say it is, and I walk on. Two steps later I realise I've heard it before, in the same voice, at the same angle, down to the cough at the end."
@@ -201,6 +202,7 @@ label nb_street:
         "When I look back he's smiling at nothing, with the newspaper held up exactly as before. I don't turn around again."
         $ noticed += 1
     else:
+        "Someone is crouched by a bike at the kerb with oil up to his wrists, and he glances up as my shadow falls across the chain."
         $ afr_cameo("neighbour_young_m", "casual", "happy", "right")
         neighbour_young_m "Hey. You're the one who always looks like he's about to be late. Good luck with it."
         "I nod and say thanks, and he grins and goes back to oiling his bike chain. It's an ordinary street, and it's an ordinary morning, and for about ten seconds I let myself believe in it."

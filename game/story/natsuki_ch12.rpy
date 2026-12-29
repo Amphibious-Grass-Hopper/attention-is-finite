@@ -10,12 +10,12 @@ label natsuki_after(kind):
         play music t2
         "On Monday, there's a gap on the shelf, at the end of the row. It's about the width of a paperback. Nobody fills it. Natsuki stands in front of it for a moment, then nods, as if confirming something, and goes to her desk."
         show natsuki 1c zorder 2 at t11
-        "She's quieter, today. Not sad. Just quieter, like a house after a party. She keeps looking at the clock. At lunch, she stands up very suddenly, and picks up her bag, and says, in a rush, 'I'm going to see Ms. Hartley. About the thing. Don't come. I'm just telling you.'"
+        "She's quieter, today. Not sad, I think. Just quieter, like a house after a party. She keeps looking at the clock. At lunch, she stands up very suddenly, and picks up her bag, and says, in a rush, 'I'm going to see Ms. Hartley. About the thing. Don't come. I'm just telling you.'"
         mc "Okay. I'll be here."
         n 1l "...I know you will."
         "She goes. I sit, and I don't count anything. She comes back forty minutes later with red eyes, and a leaflet she shoves into her bag, and a small, shaky, astonished smile."
-        n 5s "She didn't say it was nothing. She said it wasn't, and that I'd done the right thing to say. I don't know what happens next. But she said we'd work it out."
-        "It isn't a happy ending. It's something better, or at least something truer. She sits down. She takes out a tin. She puts a cupcake on my desk, with a tiny face, and says, 'It's not an apology. It's just... it's for being here.'"
+        n 5s "She didn't say it was nothing. She said it wasn't. And that I... that it was right to say it. I don't know what happens next. She said we'd work it out. We. Whatever that means."
+        "I don't think it's a happy ending. Maybe it's something sturdier. She sits down. She takes out a tin. She puts a cupcake on my desk, with a tiny face, and says, 'It's not an apology. It's just... it's for being here.'"
         "I eat it. It's strawberry in the middle."
         $ afr_absent = afr_pick_absent("natsuki")
         $ afr_absent_name = afr_gname[afr_absent]
@@ -23,17 +23,18 @@ label natsuki_after(kind):
     elif kind == "bad":
         scene bg club_day
         with dissolve_cg
-        "Monday, and the shelf is still perfect. That is the problem."
+        "Monday, and the shelf is still perfect. I think that's the problem."
         show natsuki 1c zorder 2 at t11
-        "She has remade the cupcake. The old one would have been fine. She redid it because fine isn't held in place."
+        "She has remade the cupcake. The old one would have been fine. I think she redid it because fine isn't held in place."
         n 1c "Don't say it's too much. I already know. I did it again anyway."
         mc "You could take the labels off."
-        n 1l "If I take them off, things move. Things that move leave. You leave. I worked that out the week you started telling me what the shelf was for."
+        "She doesn't look up. Her thumb keeps worrying the edge of the lid."
+        n 1l "If I take them off, things move. Things that move... leave. You'd leave. I worked that out ages ago."
         "She sits. She doesn't eat. There are three other cupcakes in the tin, iced and cooling, and no one to give them to. She made them before she remembered."
         n 5s "I was going to walk them down the corridor. I got as far as the door. Then I thought, if they take one, they'll take the chair, and I only just got the chair to stay."
         "She pushes the tin toward me, then pulls it back an inch, then hates herself for the inch."
         n 1g "Eat yours. Leave the rest. I'll throw them out when you're not looking, so it doesn't count as wasting them on nobody."
-        "I eat mine. It's strawberry. It tastes like an apology she won't let herself call an apology, from a girl who learned that needing people was how she got crowded out, and decided the cure was a room with one name in it."
+        "I eat mine. It's strawberry. I think it tastes like an apology she won't let herself call an apology. Maybe she learned that needing people was how she got crowded out, and decided the cure was a room with one name in it. I can't tell."
     elif kind == "shelf":
         scene bg club_day
         with dissolve_cg
@@ -46,6 +47,7 @@ label natsuki_after(kind):
         scene black
         with dissolve_cg
         "There's a small, tidy label in the corner of the screen, a flat white rectangle with a single word on it. It's my name. It sits there, neat and calm, like a tag on a jar."
+        "Someone has come up beside me in the dark. I didn't hear her arrive."
         show natsuki 1a zorder 2 at t11
         "Natsuki looks at it with a quiet, satisfied smile, the smile of someone finishing a long puzzle. She hasn't blinked. She's been very careful with the edges."
         n 1a "There. Now you can't get lost."
@@ -60,6 +62,7 @@ label natsuki_after(kind):
         n 4b "No! Not like that! You're knocking all the air out! Honestly. You're hopeless."
         mc "Show me again."
         n 1l "...Fine. But you've got to listen this time."
+        "She's pink to the ears, and she's looking very hard at the bowl."
         "She stands behind me, and puts her hand over mine on the spatula, and shows me. The batter folds in a long slow ribbon. We both watch it settle."
         "There's no panel in the corner. No numbers. Just two of us, and the warm room, and a tray of tiny cat faces, waiting to be made."
     call n12_week(kind)
@@ -96,7 +99,7 @@ label n12_prelude(kind):
         elif n12_broke > n12_kept:
             n 1g "You didn't always show up. I know. I counted. But you showed up on the day it mattered, and I stopped counting after that. I think that's allowed."
         else:
-            n 1g "You didn't do everything. You did enough. I used to think those were different things."
+            n 1g "You didn't do everything. You did enough. I used to think those were the same thing."
         "The door opens. A quiet woman with a cardigan and reading glasses says her name, not loudly. Natsuki stands, and puts the paper cup in the bin, and straightens her blazer."
         n 1l "Wait here. Don't go. Or go, and come back. Just... be around."
         mc "I'll be around."

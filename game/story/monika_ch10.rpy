@@ -144,7 +144,7 @@ label m10_school:
             $ m10_staff = "praised"
             $ control += 1
             principal "That's just it. Effortless! That's what we like to see."
-            "He claps me on the shoulder, and goes back to the bunting. I stand there with the word still in my mouth. 'Effortless.' I think of the second teacup and the vase placed twice."
+            "He claps me on the shoulder, and goes back to the bunting. I stand there with the word still in my mouth. 'Effortless.' I think of the second teacup, and the joke she waited for me to laugh at."
         "Say nothing, and ask where the signs go.":
             $ m10_staff = "deflected"
             "I ask about the signs. He points them out with great cheer. I take them, and he's already looking up at the rafters, and I realise I've just done exactly what everybody does to her."
@@ -190,7 +190,7 @@ label m10_clubroom:
     "By lunch the club room has turned into a logistics hub. There's a whiteboard with four colours of marker and a grid, and the grid has a column for every hour of tomorrow. I look for my name and find it in all four colours."
     show monika 1a zorder 2 at t11
     "Monika is at the front, tapping the board with a marker she's already dropped twice. She looks up, and the smile is working perfectly, and it's still the smile I met the first day."
-    m 1a "Right! Final checks. Sayori, the biscuits. Natsuki, the cupcakes. Yuri, the poetry wall. And you..."
+    m 1a "Right! Final checks. Biscuits, cupcakes, the poetry wall, all with a name against them. And you..."
     "She stops. She looks at the grid. She's put my name in every box."
     m 1c "...Oh. I see I've given you everything. That wasn't fair of me. I wasn't thinking."
     menu:
@@ -204,7 +204,8 @@ label m10_clubroom:
             mc "Give me half. Someone else can take the rest. It'll be better if more of us are in it."
             $ attend("monika", 1)
             $ noticed += 1
-            m 1b "That's sensible. Of course it is. I'll redistribute."
+            "Her smile arrives half a beat late, as if it had to be fetched from somewhere."
+            m 1b "Sensible. Yes. Of course it is. I'll... redistribute."
             "She does, and the board looks messier and happier. I watch her look at it and not fix it."
         "\"Why did you put me in every box?\"":
             mc "Why my name in every box?"
@@ -238,7 +239,7 @@ label m10_poem:
     scene bg club_day
     with dissolve
     play music t9
-    "Later, the room empties in stages. First Natsuki's cupcake smell goes, then the sound of Sayori laughing in the corridor, then Yuri's footsteps. By four, it's the two of us and the long gold light on the whiteboard."
+    "Later, the room empties in stages. First the smell of baking goes, then the laughter in the corridor, then the last footsteps. By four, it's the two of us and the long gold light on the whiteboard."
     show monika 1a zorder 2 at t11
     "She takes a folded page out of her blazer. It's been folded and unfolded so often the creases have gone soft and white, like cloth."
     m 1a "It's a first draft. For tomorrow. I wasn't going to show it to anyone, and then I thought: I've shown you the piano. I may as well show you the rest of the furniture."
@@ -260,7 +261,7 @@ label m10_poem:
             $ attend("monika", 2)
             m 1d "Even 'someone came home to'? That's rather exposed."
             mc "Especially that."
-            m 1a "I've an agenda poem. Typed, tidy, every line accounted for. I was going to read that."
+            m 1a "I have an agenda poem. Typed, tidy, every line accounted for. I was going to read that."
             m 1c "...Let me think about it. It's a very ugly thing to be seen."
         "\"It's the last line. It's not a request, is it?\"":
             mc "That last line. It's not a request. It's an apology in advance."
@@ -280,20 +281,21 @@ label m10_rehearsal:
     with dissolve_scene_full
     play music t3
     "The hall is dim and empty, with the stage lights on half power and a hundred empty chairs. It smells of floor polish and new paper."
-    "She runs the whole rehearsal like a clock. Sayori reads her piece, and Monika times it, and says 'lovely, perhaps a breath before the last line.' Natsuki reads hers, and Monika writes a note, and when Natsuki goes to bristle at it, she says 'no, it's perfect, I'm only noting where the laugh is.'"
+    "She runs the whole rehearsal like a clock. Each reader gets timed, and Monika says 'lovely, perhaps a breath before the last line.' She writes a note on the next one, and when the reader goes to bristle at it, she says 'no, it's perfect, I'm only noting where the laugh is.'"
     if left_girls:
         $ m10_left_name = afr_gname[left_girls[0]]
         "Someone's missing from the list. Monika's pencil hovers over the line where [m10_left_name]'s name should be, and moves on, and doesn't cross it out."
     "Every cue lands. Every mic works. Every programme is the right way up. I can't find a single thing to say is wrong, and that's what's wrong."
     show monika 1a zorder 2 at t11
-    m 1a "Perfect. That's all of it. Thank you, everyone. Home early, get some sleep."
-    "She's standing at the lectern with her pencil. She looks, I realise, like a person at the very end of a long, careful speech who's just run out of things to say that aren't about herself."
+    "Her smile comes up a half-beat after her voice does."
+    m 1a "That's... all of it. Perfect. Thank you, everyone. Home early. Sleep. Please actually sleep."
+    "She's standing at the lectern with her pencil. She looks, I think, like a person at the very end of a long, careful speech who's just run out of things to say that aren't about herself."
     call afr_crack("There is no one in the hall.")
     "The clock above the doors says 4:12. I look at it again, and it says 4:12."
     m 1d "Did you notice that? The clock. It was doing that earlier."
     mc "What happened?"
     m 1a "Nothing. It's an old clock. It sticks."
-    "She says it so fast that I know it isn't true. I let her have it. I think it's the first time I've let her lie to me, on purpose, because I could see what it cost to say."
+    "She says it so fast that I'm fairly sure it isn't true. I let her have it. I think it's the first time I've let her lie to me, on purpose, because I could see what it cost to say."
     hide monika
     stop music fadeout 2.0
     return
@@ -314,15 +316,15 @@ label m10_eve:
     m 1b "I'm nearly finished. Do you mind holding the ladder? It's a bit wobbly. It's always been a bit wobbly."
     "I hold it. It isn't wobbly. I think she's asked so that she has a reason to come down slowly."
     mc "Where are the others?"
-    m 1a "Home. Safe. Sleeping, I hope. Sayori's mother was picking her up, and Natsuki said she'd be here at seven, and Yuri went to the library and I didn't stop her."
-    "It's an odd list. It's the list of someone who has counted them out of the building, one by one, and checked the door."
+    m 1a "Home. Safe. Sleeping, I hope. I made sure everyone had a lift or a plan, and the ones who wanted to be alone, I didn't stop."
+    "It's an odd answer. I think it's the answer of someone who has counted them out of the building, one by one, and checked the door."
     scene black
     with dissolve_scene_full
     "She turns the big light off. The lanterns come on, soft and low, a ring of small gold moons. It's very beautiful. I wonder, for a moment, whether she made it this beautiful so I wouldn't look at the door."
     scene bg club_day
     with dissolve_scene_full
     show monika 1a zorder 2 at t11
-    m 1a "May I ask you something? You can say no."
+    m 1a "Can I ask you something? You can say no. ...You can really say no."
     mc "Go on."
     m 1d "There's a key to this room. It's on a green ribbon. It's in my pocket. I could lock the door tonight, and keep it locked. I could make it so that nobody else comes. Nobody would get hurt, because nobody would be here to be hurt."
     m 1c "It's a terrible idea. I know it is. I've had it in my head for weeks, very politely, like a guest who won't leave."
@@ -356,7 +358,7 @@ label m10_eve:
             $ control += 1
             "I don't answer. I can't find the words. She waits, and the silence stretches, and I watch her read it, and make of it what she needs."
             m 1a "I see. Thank you for being honest."
-            "She isn't upset. She says it so lightly that I realise she's already decided something, in the privacy of her head, and is tidying up after the decision."
+            "She isn't upset. She says it so lightly that I think she's already decided something, in the privacy of her head, and is tidying up after the decision."
 
     "We sit for a while on the club room floor, with our backs against the table leg, because I can't think of anywhere else I'd rather be. The lanterns make slow shadows on the ceiling."
     menu:
@@ -405,7 +407,7 @@ label m10_night:
     elif m10_piano == "beside":
         "He sat on the stool. Nobody has ever sat on the stool. I'm not sure what to do with a thing that simple having happened."
     else:
-        "He drank the tea and said nothing. I've been turning that over for fourteen hours. I've never had silence offered back to me before."
+        "He said it was a beautiful house, and I heard myself say it was good at being looked at, and he didn't argue. I've been turning that over for fourteen hours. I've never said that out loud to anyone."
     "It's forty-one. I'd like it written down that I know it's forty-one. I've been through this morning a lot of times, and every time I make it better, and every time there's an edge I can't find the end of, and it goes round again. There's a card in this box that says 'sorry about the weekend' that I have read, I think, thirty times."
     "I ought to be asleep. If I sleep, it might be gone when I wake. The festival, the lanterns, him, the whole of it, wiped, like a board. I've learned to be afraid of the nights before the good days most of all."
     "So I do what I always do. I make a list. 'Matters arising.' I write 'Item seven' at the top of the page, and then I sit with the pen for a very long time, not writing anything."

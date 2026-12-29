@@ -48,7 +48,7 @@ label ending_yuri_good2:
     "The train comes in. It's an ordinary train, grey and a bit dirty, with a smell of warm dust. The doors open with a pneumatic sigh and she stands in front of them with her hands closed round the strap of her bag."
     y 1u "If I stay on the platform, it'll be a cut. If I get on, it'll be a cut. It's the same cut. I'm only choosing which side I'm standing on when it opens."
     mc "Which one's easier?"
-    y 1s "Neither. That's what's so tedious about it."
+    y 1s "Neither. That's the annoying part."
     "She gets on. She doesn't look back at me, which is the best thing she could have done. The doors close. I watch the grey carriage pull off until the last light on the back of it has gone round the bend."
     scene bg station_day
     with dissolve_scene_full
@@ -60,7 +60,7 @@ label ending_yuri_good2:
     y 1s "Oh, yes. It's there. It's always going to be there. It's just that today I could see over the top of it."
     "She takes a book out of her bag. It's an old paperback with a ticket for a bookmark, soft and brown at the corners, her father's. She opens it where the ticket is, and holds it out."
     y 1u "There's a note in the margin. It's in pencil. I've never read it out loud. I've only ever read it with my eyes, so it's always been in my voice."
-    y 3a "Would you read it? Please. I'd like to hear what it sounds like in someone else's."
+    y 3a "Can you read it? Please. I want to hear what it sounds like in someone else's voice."
     "The handwriting is square and quick. It's next to a paragraph that's been underlined twice. I read it slowly, because it deserves it."
     mc "'Come back to this one.'"
     "That's all it says. That's the whole of it. She closes her eyes, and I can see it arrive, like the sound of someone's key in a door."
@@ -92,7 +92,7 @@ label ending_yuri_hid_a:
     show monika 1a zorder 2 at t44
     "They're all here. That's the surprise. Sayori with her hair coming out of its bow and her eyes only half open, Natsuki holding a thermos like a weapon, Monika in a cardigan I've never seen, carrying a plate of toast."
     s 1a "She said it was a secret. She said it was an early meeting. I came in my slippers."
-    n 4b "She said bring pens. She didn't say why. That's a stupid way to invite someone."
+    n 4b "She said bring pens. She didn't say why. That's a, that's a really bad way to invite someone. ...I brought the good pens, okay?"
     y 1a "I'm sorry. I didn't know how to put it. I'd rather show you."
     "She goes to the shelf. It's the same one, the corner one, with the books she's lent me, one by one, over all those afternoons. She takes down the first. I know it by the cracked spine."
     y 2v "When I was little I used to read the margins before I read the book. Other people's notes. A tick, a question mark, a 'yes!' in the middle of a page. I thought that was what it meant to be read. That somebody had gone first, and left a light on."
@@ -107,7 +107,8 @@ label ending_yuri_hid_a:
     "It's short. It says, in her handwriting: 'Somebody wrote this before you. They were scared too. It's all right to read on.'"
     "Nobody says anything. Sayori puts a hand over her mouth. Natsuki looks at the ceiling and says something rude about the dust."
     show monika 1a zorder 2 at t44
-    m 1a "Do you want to put it back? Or do you want to take it with you?"
+    "Monika has been quiet since the toast, one hand flat on the edge of the table. When she speaks it's soft, and her smile arrives half a beat late."
+    m 1a "Do you want to put it back? Or take it with you? Either is okay. I just think it should be your choice."
     y 2v "Put it back. That's the point. It isn't mine any more."
     "She slides it into its place on the shelf, spine out, between a book of ghost stories and a book about gardening that somebody must have mislaid. It looks like it's always been there."
     "She turns to me. Her face is the plainest I have ever seen it, open and a bit scared, and unarmoured."
@@ -138,7 +139,7 @@ label ending_yuri_hid_b:
     y 3a "Every time your attention goes to one of the others, it widens. I can feel it. A very small, very clean tearing. Not painful. That's the worst of it. It doesn't hurt. It just makes more room."
     call afr_meter_flash(1.4)
     "For a second there are numbers where the lamplight should be. They flicker in the margin of the room, small and neat, pale blue, like pencil. Four of them. They're not very even."
-    y 2a "There. That's you. That's what you did with all of it. You see that I can see it now."
+    y 2a "There. That's you. That's what you did with all of it. I can see it now. You know that, don't you?"
     scene black
     with dissolve_scene_full
     "The walls go first. They peel back from the corners the way wallpaper does, not torn but lifted, and under them there isn't plaster. It's paper. It's a page, off-white, with a faint grain, and a few lines of print running down the side."
@@ -175,23 +176,23 @@ label yuri_meta_open:
     show yuri 2v zorder 2 at t11
     y "There you are."
     y 1a "I thought you'd look bigger. You look tired."
-    y 3a "You are the only one who sees the whole of the cut. It is how we meet. It is why we can't."
+    y 3a "You're the only one who sees the whole cut. It's how we meet. It's why we can't."
     return
 
 # Never changed girl, the fourth wall is not thin: you accept the cut as it is.
 label ending_yuri_meta_steady:
-    "I never went anywhere else. I only ever read the one page, and I know what that means, and I know it's what she's been afraid of since the first week."
+    "I never went anywhere else. I only ever read the one page, and I think I know what that means, and I think it's what she's been afraid of since the first week."
     call yuri_meta_open
     mc "I accept it, as it is."
-    y 1s "Then neither of us will call it healing."
-    y "Come back when you like. It will be open."
+    y 1s "Then neither of us is going to call it healing."
+    y "Come back whenever you like. It'll be open."
     call yuri_after("held")
     call afr_end("Meta: Held Open")
     return
 
 # Changed girl at least once: you bargain for the others.
 label ending_yuri_meta_crossed:
-    "She knows I went. She's known since the first evening I didn't come to the library. She doesn't say it. She puts the lamp on, and waits for me to say it first."
+    "I think she knows I went. Maybe she's known since the first evening I didn't come to the library. She doesn't say it. She puts the lamp on, and waits for me to say it first."
     call yuri_meta_open
     mc "I'll take it. I'll stand at the cut with you. But only if the others stay in your life."
     y 4a "You bargain for them, even now."
@@ -204,10 +205,10 @@ label ending_yuri_meta_crossed:
 
 # Never changed girl, the fourth wall is thin: honesty that faces away.
 label ending_yuri_meta_quiet:
-    "I've seen too much of the back of the set. I can see the seam. I can see it better than she can, and that is exactly the thing she's asking me to carry."
+    "I've seen too much of the back of the set. I can see the seam. I think I can see it better than she can, and I think that's exactly what she's asking me to carry."
     call yuri_meta_open
     mc "I can see it. I can see all of it. And I can't be that for you. I can't be the one person who sees the whole of the cut. It isn't fair to either of us."
-    y 2v "Thank you for saying it to my face. You were the first to find it."
+    y 2v "Thank you for saying it to my face. Most people would've just looked away."
     y 1s "You were the first to find it, and the first to say that you couldn't hold it."
     "She turns her chair back to the room, and asks Natsuki about her manga."
     call yuri_after("turned")

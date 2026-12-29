@@ -25,7 +25,7 @@ label afr_lunch_girl(g):
                     mc "There's a place. It's the biggest one. I'm sorry I didn't say."
                     $ attend("sayori", 2)
                     s 1a "Oh. Okay. Good. That's... yeah. Good."
-                    "She hands me a sandwich without looking, which is how I know I got it right. It's cheese. It's the best sandwich I've ever eaten."
+                    "She hands me a sandwich without looking, which I think means I got it right. It's cheese. It's the best sandwich I've ever eaten."
                 "Hand her a cup, and sit closer.":
                     $ attend("sayori", 1)
                     "I put the cup in her hand and shift along until our shoulders touch. She goes very still, and then she leans, an inch at a time, until she's resting on me. She doesn't mention it. Neither do I."
@@ -81,7 +81,7 @@ label afr_lunch_girl(g):
         else:
             y 1a "Hello. I brought tea. It's jasmine. I didn't know if anyone would want any, so I made a lot, and now I'm worried it looks like I've made an enormous amount of tea."
             if lg_hp:
-                y 1u "I reread '[lg_title]' last night. The line, '[lg_line]'. It's not as dark as I remembered. It's darker, and I like it more, which is concerning."
+                y 1u "I reread '[lg_title]' last night. The line, '[lg_line]'. It's darker than I remembered. And I like it more. Which is... maybe a bit worrying."
             else:
                 y 2a "I'm bringing something tomorrow. It's pretty short. Short things are harder than they look."
         hide yuri
@@ -105,9 +105,9 @@ label afr_lunch_girl(g):
         else:
             m 1b "It's only lunch. There'll be no minutes. I said that last time, and I took minutes, and nobody found out."
             if lg_hp:
-                m 1a "I've been rereading '[lg_title]'. Yours, I mean, if I may call it yours. The line, '[lg_line]'. I told myself I'd read it once. It's been eleven times."
+                m 1a "I've been rereading '[lg_title]'. Yours, I mean, if I can call it yours. The line, '[lg_line]'. I told myself I'd read it once. It's been eleven times. Don't tell anyone I counted."
             else:
-                m 1a "Tomorrow will be fine. It will. I've planned it so thoroughly that it simply can't help but be."
+                m 1a "Tomorrow will be fine. It will. I've planned it so well that it can't... well. It can go wrong. It just won't. Probably."
         hide monika
     return
 
@@ -127,7 +127,7 @@ label afr_left_passing(host):
     if lp_g == "sayori":
         show sayori 1a zorder 2 at t11
         "She waves. She waves with her whole arm, like she always has, and it's so exactly the old wave that for a second I think nothing's changed. Then I see her hand's a little too high, a little too bright. It's a wave you use to say, look how well I'm doing."
-        s 1a "Hi! Big day tomorrow! I'm doing the biscuits. They're in the oven. Well, they're in a bag. I'm just checking on the oven."
+        s 1a "Hi. Big day tomorrow. I'm doing the biscuits. They're in the oven. Well, they're in a bag. I'm just... checking on the oven."
         s 1l "...You look tired. You should sleep. Don't forget to eat something that isn't a cupcake."
         "She says it like someone saying goodbye to a child at a station. She turns away before I can answer, and her bow bobs for a moment in the crowd, and then it's gone."
     elif lp_g == "natsuki":
@@ -142,13 +142,13 @@ label afr_left_passing(host):
         "She's holding a book to her chest in both arms, as though it were a child. She looks up, and sees me, and her whole body does the thing it does when someone's said her name at the wrong volume: a small, sharp retreat."
         y 1u "Hi. Hello. I'm so sorry, I'm in your way. I was just... passing."
         y 1a "I'm glad about tomorrow. I'm glad it's going to be good for you. I mean that. I'm sorry. I can't say a sentence without apologising. I do mean it."
-        "She nods, twice, to nobody, and goes. It's the politest thing I've ever had done to me, and I'd give a great deal to have been shouted at."
+        "She nods, twice, to nobody, and goes. It's the politest thing anyone's ever done to me, and I think I'd almost rather she'd shouted."
     else:
         show monika 1a zorder 2 at t11
         "She's carrying a clipboard against her chest and walking at precisely the speed of someone who isn't running away. She sees me, and her smile arrives a half-second early, like a coat put on before she's decided to go out."
-        m 1b "Good luck for tomorrow. I mean it. It's all in hand. I made sure of it. You won't have to worry about a thing."
+        m 1b "Good luck tomorrow. I mean it. It's all in hand, I made sure of... it's fine. You won't have to worry about a thing."
         m 1a "I'm still counting, you know. Habit. I'll stop eventually. I'd like you to know that, in case you wondered."
-        "She says 'in case you wondered' so lightly that I know she's been rehearsing it. She goes down the corridor with her back perfectly straight, and she doesn't look round, and that's how I know how much she wants to."
+        "She says 'in case you wondered' so lightly that I think she's been practising it. She goes down the corridor with her back perfectly straight, and she doesn't look round, and maybe that's how much she wants to."
     hide sayori
     hide natsuki
     hide yuri
@@ -192,12 +192,12 @@ label afr_persp_other(host, phase):
             "I'll go and stand next to him. It's not about her. It's about the fact that if I don't, I'll be the one who stayed in the corner, and I've had enough of corners to last me the rest of my life."
     else:
         if phase == "eve":
-            "I've stopped in the corridor with my book against my chest. The door is open a hand's width. I shouldn't be here. I'm not here. I've simply been very still near here."
+            "I've stopped in the corridor with my book against my chest. The door is open a hand's width. I shouldn't be here. I'm not here. I'm just standing very still near here."
             "Through the gap I can see his back, and the corner of a table. That's all. It's very little. I've lived on less."
             "I have a whole sentence in my mouth. It says: I'm still in the building. It says: if you needed me I'd come. It's a good sentence. I open my mouth, and it turns into a cough, and by the time I've recovered, the moment's gone."
             "I write the sentence in the margin of a programme, and fold it very small, and slide it into the crack of the door, at the height of a hand. It might be nothing. It might be the thing."
         else:
-            "I've been standing near the poetry wall for twenty minutes, pretending to read the same poem. It's one of mine. I'm very good at pretending to read things. It's an excellent way of being somewhere without having to be anyone."
+            "I've been standing near the poetry wall for twenty minutes, pretending to read the same poem. It's one of mine. I'm very good at pretending to read things. It's a good way of being somewhere without having to be anyone."
             "He walks past. He's talking to someone, and he slows, and half a second of his attention comes down on me like a hand on a shoulder. 'Hi.' That's all. And then he's gone, and I find I've been holding my breath so long the poem's gone blurry."
             "I'd like to say something to him. I've written a sentence. It's a very good sentence. It says: I'm still here, I'm just quiet. I fold it up small. I think about the poem I've written, the one I'm going to read, and I decide that's the sentence. That's how I'll say it. Out loud, to a whole room, where nobody can say no."
     call persp_back
@@ -214,27 +214,28 @@ label afr_rival(host):
     with dissolve_scene_full
     play music t8
     $ x_rn = afr_gname[x_rival_g]
-    "I'm halfway to the stairs when someone steps out of the shadow of the stage door. I know before I turn who it is. [x_rn] doesn't say my name. She stands in my way, and takes a breath, and I watch her decide."
+    "I'm halfway to the stairs when someone steps out of the shadow of the stage door. I think I know who it is before I turn. [x_rn] doesn't say my name. She stands in my way, and takes a breath, and I watch her decide."
     if x_rival_g == "sayori":
         show sayori 1l zorder 2 at t11
         s 1l "I'm not going to make a scene. I want to say that first. I'm not going to make a scene, and I'm not going to be angry, and I'm not going to be the person who says 'what about me.'"
-        s 1k "I'm only going to say, I'm still here. I've been here the whole time. I made you a sandwich every day for a week. I'd like to be a thing you look at, even if it's only once."
+        s 1k "I'm only going to say, I'm still here. I've been here the whole time. I made you a sandwich every day for a week. I'd just like you to look at me. Even once."
         "She's smiling. It's the saddest smile I've ever seen, because it's holding its shape so hard."
     elif x_rival_g == "natsuki":
         show natsuki 1g zorder 2 at t11
-        n 1g "Don't say anything. I've rehearsed this and I'll lose my place."
-        n 1c "I'm not good at this. I'm good at cupcakes and shouting. So here it is. You spent all week with someone else. And I didn't say a word, because that's the rule, you don't beg, you don't ever beg."
+        "She's staring at the floor, one fist wound into the hem of her cardigan, and her ears are bright red."
+        n 1g "D-don't say anything yet. I had this worked out, and if you talk I'll lose my place."
+        n 1c "I'm not good at this. I'm good at cupcakes and shouting. So... here it is. You spent all week with someone else. And I didn't say a word, because that's the rule, you don't beg, you don't ever beg."
         n 5g "But I'm begging. Sort of. A bit. Look at me for ten seconds. That's all. It doesn't even have to mean anything."
     elif x_rival_g == "yuri":
         show yuri 1u zorder 2 at t11
         y 1u "I'm sorry. I know you're busy. I know it's the end of the day and you're supposed to be somewhere."
-        y 1a "I only wanted to say that I've been holding a sentence all week, and I'd like to put it down. It's: please don't forget I'm in the building."
+        y 1a "I just wanted to say... I've been holding onto a sentence all week, and I want to put it down. It's: please don't forget I'm in the building."
         "She doesn't look up as she says it. Her hands are shaking round the strap of her bag, and she doesn't hide them."
     else:
         show monika 1c zorder 2 at t11
-        m 1c "I'm not going to argue. I've never won an argument by arguing. I only wanted to put a fact on the table, the way I'd put it on an agenda."
+        m 1c "I'm not going to argue. I've never won an argument by arguing. I just wanted to say one true thing out loud, even if it's out of order."
         m 1d "You've given a great deal of this week to somebody else. I don't mind. I'd like you to know that I don't mind, and I'd like you to know that it hurts, and I can say both, because I've had a lot of practice."
-        "She says it evenly. It's the evenness that frightens me. It's the evenness of someone who's learned to speak at the pitch where it can't break."
+        "She says it evenly. It's the evenness that frightens me, I think. It's the evenness of someone who's learned to speak at the pitch where it can't break."
     menu:
         "Go to her. Take ten minutes.":
             $ x_rival_pick = "went"
@@ -304,7 +305,7 @@ label afr_toast_girl(g):
         elif tg_hp:
             s 1k "To the good biscuit. I mean the whole tin. I mean, to the line in my poem, '[tg_line]', that I wrote and then didn't expect anyone to hold up to the light. Thank you for the light."
         else:
-            s 1a "To tomorrow! Which is mostly a biscuit tin, and sometimes a person, and which I'd quite like to see!"
+            s 1a "To tomorrow. Which is mostly a biscuit tin, and sometimes a person. I think I'd like to see it."
         hide sayori
     elif g == "natsuki":
         show natsuki 1c zorder 2 at t21
@@ -312,7 +313,7 @@ label afr_toast_girl(g):
             n 1g "To the people who don't need to be asked twice. ...Ignore me. It's not about anyone."
             $ x_cold = "natsuki"
         elif tg_hp:
-            n 1l "To '[tg_title]'. Which is a stupid poem. And a fair poem. And I wrote it. So there."
+            n 1l "To '[tg_title]'. It's a stupid poem. It's not... it's okay, maybe. Don't look at me like that, I wrote it."
         else:
             n 4w "To cupcakes! And to whoever ate the one I put aside! I KNOW it was you!"
         hide natsuki
@@ -343,7 +344,7 @@ label afr_toast_cold:
     if x_cold == "":
         return
     $ xc_n = afr_gname[x_cold]
-    "[xc_n] is the last to lift her cup. She holds it just under her chin and looks at me, and I know exactly what the look is. It's the one you give someone whose answer you've been waiting for."
+    "[xc_n] is the last to lift her cup. She holds it just under her chin and looks at me, and I think I know what the look is. It's the one you give someone whose answer you've been waiting for."
     menu:
         "Raise my cup to her first.":
             $ attend(x_cold, 2)

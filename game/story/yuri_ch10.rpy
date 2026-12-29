@@ -46,6 +46,7 @@ label y10_station:
     y 2a "She always comes before dark. She never says why. I worked it out when I was twelve. After Dad. She doesn't like the thought of me coming home to a house with no lights on, and she can't be there to turn them on, so she comes when there's still light, and goes when it's still light."
     y 1u "I used to think it was a silly rule. Now I think it's the nicest thing she does."
     "Down the line, a long way off, a light appears, and a thin steel hum starts up in the rails. Yuri's hand finds the edge of my sleeve, and holds it, and lets go, and finds it again."
+    "A man in a railway uniform comes out of the staff door further along, a whistle on a cord around his neck, and starts walking the platform edge with the stiff, bored patience of someone who's said the same sentence ten thousand times."
     $ afr_cameo("conductor", "uniform", "serious", "right")
     conductor "Stand clear of the yellow line, please."
     $ afr_cameo_hide("conductor")
@@ -55,7 +56,7 @@ label y10_station:
     yuri_mum "You've had your hair cut."
     y 1u "Two weeks ago. It's... I did it myself. It's not even."
     yuri_mum "It's lovely. It's exactly the same as it was when you were nine, and you were very pleased with it then, too."
-    "She puts the bag down, and holds her daughter by both shoulders, and looks, and looks. Then she pulls her in, quite roughly, the way you hug someone you've been practising not to cry in front of. Yuri's face disappears into her coat. Her arms come up, slowly, until they close."
+    "She puts the bag down, and holds her daughter by both shoulders, and looks, and looks. Then she pulls her in, hard and a little clumsily, the way you hug someone you've been practising not to cry in front of. Yuri's face disappears into her coat. Her arms come up, slowly, until they close."
     "I look at the departure board. It says everything is on time."
     $ afr_cameo("yuri_mum", "casual", "neutral", "left")
     yuri_mum "And you've brought a friend again. That's twice."
@@ -166,12 +167,12 @@ label y10_school:
     "When I come out, [y10_whoname] is standing at the far end of the corridor, with a roll of bunting over her arm, watching the door I've just come through."
     if y10_who == "sayori":
         show sayori 1a zorder 2 at t11
-        s 1a "Hi! Don't mind me! I've been standing here for, like, a week. I mean a few minutes. It's fine. I know you were busy."
+        s 1a "Hi. Don't mind me. I've been standing here for, like, a week. I mean a few minutes. It's fine. I know you were busy."
         "She grins, and there's a flicker behind the grin, a kind of apology for having noticed."
     elif y10_who == "natsuki":
         show natsuki 1c zorder 2 at t11
         n 1c "You've been in there ages. I counted. Don't, don't read anything into that. It's just that the tape's run out and you're the only one tall enough to reach the high bit."
-        "It's the most obvious excuse in the world, and I take it, because I know it's the one she's got."
+        "It's the most obvious excuse in the world, and I take it, because I think it's the only one she's got. Her ears have gone red."
     else:
         show monika 1a zorder 2 at t11
         m 1b "I was just going to ask whether you'd seen the schedule. But I can see you have. You've got the look of somebody who's read the whole thing, including the footnotes."
@@ -197,7 +198,7 @@ label y10_clubroom:
         y 2a "Oh. You've got the tin. She gave it to you. I wasn't sure she would. She doesn't usually give people the smoky one."
         mc "She said it's the one you'll drink when you're frightened."
         y 1u "...She would say that. In front of someone. Honestly."
-        "But she's smiling at the cup, and her ears have gone pink, and I think she's rather pleased."
+        "But she's smiling at the cup, and her ears have gone pink, and I think she might be a little pleased."
     else:
         y 1a "Hello. I made too much. I always make too much. It's a kind of... hospitality, I think. Or a nervous habit."
     "She pours. The steam rises in a thin white thread between us. For a moment neither of us says anything, and the silence has the soft, rounded quality of a pebble held in a pocket."
@@ -245,7 +246,7 @@ label y10_poem:
     show yuri 1u zorder 2 at t11
     "She asks me to come to the library after the others have left, and when I get there, the green lamp's lit, and she's standing at the desk with a single sheet of cream paper in front of her. She's holding the edge of it, and not the paper. There's a little crease already in the margin from her thumb."
     y 1u "It's not the festival one. That one's still... in pieces. This is the one I wrote first, and then I didn't dare use."
-    y 2a "It's about my father. I've never shown it to anyone. I'd like it if you'd read it. Not to tell me it's good. Just so someone has."
+    y 2a "It's about my dad. I've never shown it to anyone. Can you read it? Not so you can tell me it's good. Just so someone has."
     call afr_poem("yuri", "Ticket Stubs", "I keep every ticket.\nBus, train, the cinema once,\nthe museum where he held my hand\nup to a glass case of beetles.\n\nI keep them in a shoebox\nbecause a shoebox is the right size\nfor a person's smaller days.\n\nHe went to work on a Tuesday.\nThe ticket for that morning's bus\nis the only one I never found.\n\nI have asked everybody\nin the same quiet voice\nwhether a thing can be missing\nand still be kept.\n\nNobody ever says yes.\nSo I keep the box, and the shelf,\nand the gap where one ticket is not.")
     "I read it in silence. I read the middle verse twice, and then the last one, and when I look up, she's watching my hands, not my face, as though that's where the verdict will appear."
     $ y10_poem_line = "the gap where one ticket is not"
@@ -285,6 +286,7 @@ label y10_rehearsal:
     play music t3
     $ y10_present = [g for g in girls if g not in left_girls]
     "The hall is nearly empty by the time they get to the poems, a few teachers in the front row, and a scatter of students on the stairs eating chips. The lights are the hard white work lights, and the stage looks smaller than it will tomorrow."
+    "Ms. Hayashi comes up the side steps with a clipboard under one arm and a pencil behind her ear, and the chatter in the front rows dies down without her having to ask."
     $ afr_cameo("english_teacher", "uniform", "neutral", "left")
     english_teacher "Running order. Sayori. Natsuki. Yuri. Monika. We'll take the lights out at the end, for effect. Don't start until I nod."
     $ afr_cameo_hide("english_teacher")
@@ -308,7 +310,7 @@ label y10_rehearsal:
     elif y10_poem_reply == "read":
         "She reads 'Seam', a clear voice, very steady, and she never once looks away from my face. At the end I realise I've been holding the cushion so hard that its seams have given."
     else:
-        "She reads 'Seam', and it's careful and spare and lovely, and at the very end she gives me the briefest, softest glance, and I know that she's thinking of green beetles in a glass case."
+        "She reads 'Seam', and it's careful and spare and lovely, and at the very end she gives me the briefest, softest glance, and I think she might be thinking of green beetles in a glass case."
     $ afr_cameo("student_outgoing", "uniform", "neutral", "right")
     "At the back, in the shadow of the double doors, somebody's leaning against the wall with his arms folded, and a smirk like a paper cut. Daichi's here. He's supposed to be on lights. He's holding his phone up, at chest height, pointed at the stage."
     if y10_told_staff:
@@ -339,14 +341,14 @@ label y10_eve:
     "I find her in the library at last. The door's ajar, and the main lights are off, and the green lamp is burning at the far end. She's sitting very upright, with her hands folded, and the shoebox on the desk in front of her."
     show yuri 1u zorder 2 at t11
     "She doesn't look up when I come in. I think she's been waiting a long time to be found."
-    y 1u "You came. I wasn't sure... I thought you'd be with the others. With everybody. It's the eve, after all."
+    y 1u "You came. I wasn't sure... I thought you'd be with the others. With everybody. It's the night before and everything."
     mc "I wanted to be here."
     "She nods very slightly. It's the small nod of someone who's been told something she doesn't dare believe yet."
-    y 2a "I want to show you the corner. Properly. Before tomorrow. I think it's close to the end of what it can do."
+    y 2a "I want to show you the corner. Properly. Before tomorrow. I think it's almost out of time. Or I'm almost out of... I don't know. Come and see."
     "She stands, and picks up the lamp by its cord, and carries it, the way you'd carry something alive, to the corner where the shelves meet."
     "The corner's brighter than I remember. It's a clean pale line, a hand's breadth wide, running from the floor to the top of the shelving, so straight that it doesn't look like anything natural. The books on either side of it lean very slightly away."
     y 3a "It's open now. A bit. Do you see? The thin place isn't thin any more. It's a cut."
-    "It makes no sound. It has no edge. I know, in the way you know the room's gone cold, that something is looking through it."
+    "It makes no sound. It has no edge. I can't tell how, but I think something is looking through it, the way you sometimes notice the room has gone cold."
     y 1u "Take out your key."
     "I'd forgotten I had it. It's in my pocket. It's warm, which it shouldn't be."
     "In the pale line of the cut, at about the height of my hand, there's a small round keyhole. It's very neat. It wasn't there a second ago."
@@ -466,7 +468,7 @@ label y10_night:
             $ attend("yuri", 2)
             $ y10_night_text = "proud"
             "'you're allowed to be proud. I've started to be, a bit. In very small amounts.'"
-            "'I told my mother. at the station. well, I told her in the car, on the way home. I said it all at once, looking out of the window. she didn't say anything for a whole street. and then she took my hand.'"
+            "'I told my mum. Wednesday night, after you'd gone. I said it all at once, looking out of the window. she didn't say anything for a whole street's worth of quiet. and then she took my hand.'"
         "\"Have you got someone you can tell if it gets loud again?\"":
             mc "If it gets loud again, is there someone you can call? Not just me. A person whose job it is. I'd like you to have a few."
             $ attend("yuri", 1)

@@ -89,6 +89,7 @@ label m12_prelude(kind):
     "On Monday I walk to school by her road, which isn't on my way. The houses are white, and gated, and asleep. A single magpie is doing a long, pleased inventory of a lawn."
     if nb_monika_resident:
         $ afr_cameo("resident", "casual", "smile", "right")
+        "A man in a gardening jacket straightens up from the next gate along, secateurs in one hand. I think it's the man from the bus shelter, minus the newspaper."
         resident "Morning. Number thirty-one. You're the one from the bus shelter."
         if m11_mum in ("stayed", "said", "away"):
             resident "I heard it on Saturday night. The piano. With the window open. It went on past where it always stops, and I stood in my own garden in my slippers and listened to the end of a tune I've been hearing the first sixty bars of for nineteen years."
@@ -107,11 +108,13 @@ label m12_prelude(kind):
     with dissolve_scene_full
     if m10_staff == "told":
         $ afr_cameo("principal", "uniform", "neutral", "right")
+        "Mr. Aoki is waiting by the notice board, hands behind his back, and for once he isn't looking at the bunting. He's looking at me, and he seems nervous about it."
         principal "A word, if you've got a moment. I took your advice. I had Monika in on Friday and didn't mention the festival once. I asked her how she was, and she said she was fine, and then she cried for twenty minutes in my office."
         principal "I'm a little embarrassed to say that I've been writing 'excellent' on her reports for three years, and I couldn't tell you what colour her eyes are. I'm learning. Slowly. But I'm learning."
         $ afr_cameo_hide("principal")
     elif m10_staff == "praised":
         $ afr_cameo("principal", "uniform", "neutral", "right")
+        "Mr. Aoki is rocking on his heels by the notice board, glowing, with a folder under his arm. He doesn't wait for me to reach him."
         principal "The festival was a triumph. A triumph! Monika is a credit to the school."
         $ afr_cameo_hide("principal")
         "He says it to the notice board, where a pinned flyer says 'Hartley Prize: Applications Open.' I read it twice. I think about a hand on a shoulder, placed, like a hand on a trophy."

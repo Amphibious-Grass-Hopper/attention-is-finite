@@ -17,7 +17,7 @@ label sayori_dark_bridge:
 label ending_sayori_good2:
     $ g2_kept, g2_broke = afr_promise_totals()
     show sayori 1g zorder 2 at t11
-    "She doesn't smile straight away. That's how I know she's listening, and not just receiving something."
+    "She doesn't smile straight away. I think that's how I can tell she's listening, and not just receiving something."
     s 1g "Is that what you want? Or is it what you think I need?"
     "She asks it plainly. It isn't the bright voice. It's the low one, the one she keeps under the bow, and I've only heard it a handful of times."
     mc "Both, probably. I can't tell them apart yet. I'd like to find out with you, not instead of you."
@@ -81,6 +81,7 @@ label ending_sayori_dark2:
     $ e_y = attention["yuri"]
     $ e_m = attention["monika"]
     show sayori 1a zorder 2 at t11
+    "Sayori hears me out with her hands folded in front of her, and waits until I've finished."
     s 1a "Okay."
     "It arrives on time. That's what's wrong with it. Every other smile of hers has been a half-second behind, and this one is dead on the beat."
     s "I knew you'd say that. Don't look like that, it isn't a bad thing. It's only that I always know. I've got really good at knowing."
@@ -160,8 +161,9 @@ label ending_sayori_hid_a:
     show natsuki 1c zorder 2 at t42
     show yuri 1a zorder 2 at t43
     show monika 1a zorder 2 at t44
+    "Natsuki is perched on the windowsill with her arms folded, pretending she hasn't been watching the door. Yuri has a book open on her knee and hasn't turned the page."
     n 1c "You're late. You're always late. It's like you do it to see me annoyed."
-    y 1a "She's not late. She's exactly on time and you were early."
+    y 1a "You're not late. You're exactly on time. Natsuki was just early."
     m 1a "Tea's in the pot. Nobody's allowed to be clever before the second cup."
     s 4a "I'll get the biscuits. I put them somewhere safe. I'll remember where in a minute."
     "None of them looks at me as if I'd done something. That's the lovely, strange part. I came in the way you come into a room you belong in."
@@ -182,6 +184,7 @@ label ending_sayori_hid_a:
 # ---------------------------------------------------------------
 label ending_sayori_hid_b:
     show sayori 1a zorder 2 at t11
+    "Sayori goes very still beside me, the way she does when she's afraid of spilling something."
     s 1a "Just us."
     "She says it as if she's trying out the shape of a new word. She doesn't ask me to repeat it."
     s 4a "I'd wondered whether you would. I didn't let myself hope. Hoping's a very loud thing to do, in a small room."

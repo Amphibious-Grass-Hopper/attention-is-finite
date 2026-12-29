@@ -39,10 +39,10 @@ label n11_stage:
     if n10_stance == "keep":
         "The table's been pushed into the far corner, behind a screen of folded banners. She's built a little wall around herself, just high enough that you'd have to try to see in. There's a handwritten sign: 'SORRY, SOLD OUT.' The table's covered in cupcakes."
         n 1c "It's quieter back here. People can't... crowd."
-        "She says it carefully. She doesn't want to be asked."
+        "She says it carefully, and I think she doesn't want to be asked."
     elif n10_stance == "share":
         "The table's in the middle of the room, in the open, with the door propped wide. She's made a sign: 'TAKE ONE. DON'T MAKE A THING OF IT.' There's already a queue. Sayori's at the front, with a giant smile."
-        s 4a "I'm having THREE. She said I could."
+        s 4a "I'm having three. She said I could. Sort of. I think."
         n 4w "I said ONE! You're pushing it!"
         "It's so warm, so ordinary, so perfectly the way it should be, that I want to stand in the doorway for an hour and not blink."
     else:
@@ -90,8 +90,9 @@ label n11_last:
     n 1c "I counted, this morning. Twenty-three."
     n 1g "There's room. At the end. For the first time ever there's a lot of room. And I can't make myself like it."
     "She turns round. She's got the cards in her hand, the four little index cards with their jars, and she holds them very carefully, as if they're hot."
-    n 1l "Last thing. I'm going to ask you, and you've got to say it straight. No jokes. Are you on the shelf, or aren't you?"
-    n 4w "And don't say 'it's complicated'. Everything's complicated. I want to know which way you'd put yourself."
+    n 1l "Last thing. I'm going to ask, and, and you've got to say it straight. No jokes. Are you on the shelf, or not?"
+    "The corners of the cards are bending in her grip. She's looking at my shoulder, not my face."
+    n 4w "And don't say 'it's complicated'. Everything's complicated. I just... I want to know which way you'd put yourself."
     $ n11_peel = afr_peel("natsuki")
     if n11_peel:
         call afr_play("natsuki", n11_peel, "")
@@ -159,6 +160,7 @@ label n11_gate:
             "She doesn't look at me. I think that's how I know she'd expected nothing else."
     if n11_gate == "fetched" or n10_staff == "told":
         $ afr_cameo("principal", "uniform", "neutral", "left")
+        "The principal has appeared at the edge of us, in a good grey suit, smiling at nothing in particular, as though this were a pleasant coincidence."
         principal "Good afternoon. Mr. Kuroda, isn't it? I thought I recognised you. I'm so glad you could make it. Might I borrow you for ten minutes? There's tea, and a form we've been meaning to go through with you about Natsuki's trip."
         "It's a lie, and so smooth that I almost believe it. He hesitates. It's the first time I've seen him do it. He glances at the crowd, at the woman at the cake stall, at the three or four people now watching with the careful politeness of witnesses."
         natsuki_dad "I don't think we have time."
@@ -184,7 +186,7 @@ label n11_gate:
     "She puts the cupcake box down on the wall, very carefully, and squares it with the edge of the stone. Then she looks at her own hands, front and back, as if checking they're still hers."
     n 1c "Don't say anything. Not yet. If you say something I'll fall over. I'll say it in a minute."
     "We sit on the wall in the afternoon sun, shoulder to shoulder, not talking. A child goes by with a balloon and a face like a tiger. After a very long time she lifts a hand and, with enormous reluctance, lets it drop onto my sleeve."
-    n 1l "Thanks for coming over. Even if you only stood there. Most people just... don't."
+    n 1l "Thanks for being here. Even if you only stood there. Most people just... don't."
     if n11_gate == "froze":
         mc "I didn't come over. I froze. I'm sorry."
         n 1g "I know. I saw. It's all right. A lot of people freeze. I'd rather you froze and stayed than ran."
@@ -194,7 +196,7 @@ label n11_gate:
         mc "I know. That's why I didn't ask."
         n 5s "...Good. Idiot. Good."
     else:
-        n 1g "He doesn't hit people in front of other people. Don't, don't look at me like that. I'm just saying. It's the sort of thing you learn."
+        n 1g "He's careful. When there's people. Don't, don't look at me like that. I'm just saying. You pick things up."
         "I don't have anything to say to that. I put my own hand over hers, and she lets me."
     hide natsuki
     stop music fadeout 2.0
@@ -220,11 +222,11 @@ label n11_dusk:
     "I take it. It's very sweet, and I drink it all."
     call afr_stolen("natsuki")
     if n10_read_poem:
-        n 5s "I read the whole thing. 'Twenty Minutes'. The proper one. I told you I would, and I didn't think I would, and I did. Everyone clapped. Even the sarcastic one."
-        mc "I know. I was in the front row."
+        n 5s "I read the whole thing. 'Twenty Minutes'. The proper one, at the rehearsal. I told you I would, and I didn't think I would, and I did. Ms. Hayashi clapped. Really slowly. It was awful."
+        mc "I know. I was there."
         n 1l "I know you were. I could see your face. It was like... a lighthouse. Don't tell anyone I said that."
     else:
-        n 1l "I didn't read the other one. The real one. I couldn't, with him standing at the back. But I will. One day. I'd like to read it to someone who isn't scared of it."
+        n 1l "I didn't read the other one. The real one. I couldn't. I kept thinking he'd be at the back. But I will. One day. I'd like to read it to someone who isn't scared of it."
     n 1g "Eight o'clock. That's the deadline. Ms. Hayashi says there's a thing she can do, a, a form, and a person, and a conversation that isn't tonight but could be Monday."
     n 1c "It's not magic. It's paperwork. I looked it up. It takes ages. It doesn't mean it isn't something."
     if n11_opened_door:
