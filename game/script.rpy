@@ -232,13 +232,17 @@ label start:
     $ mp_true = 0
 
     if not afr_testing:
-        "Before we begin..."
-        python:
-            player = renpy.input("What's your name?", default=persistent.playername or "", length=12, allow=" abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-'").strip()
-        while not player:
+        # New Game already asked, and stored the answer, before it reached here.
+        if persistent.playername:
+            $ player = persistent.playername
+        else:
+            "Before we begin..."
             python:
-                player = renpy.input("You'll need a name. What should everyone call you?", default="", length=12, allow=" abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-'").strip()
-        $ persistent.playername = player
+                player = renpy.input("What's your name?", default="", length=12, allow=" abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-'").strip()
+            while not player:
+                python:
+                    player = renpy.input("You'll need a name. What should everyone call you?", default="", length=12, allow=" abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-'").strip()
+            $ persistent.playername = player
     else:
         $ player = persistent.playername or "Test"
 
