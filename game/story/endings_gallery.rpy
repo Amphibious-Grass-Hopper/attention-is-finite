@@ -325,7 +325,7 @@ screen afr_endings():
             xfill True
             yfill True
             spacing 12
-            text "[afr_endings_found()] of [afr_ending_total]" size 28 color "#ffffff"
+            text "[afr_endings_found()] of [afr_ending_total]" size 28 color "#2a1a28" font gui.interface_font outlines []
             if afr_ending_seen("Ledger Closed"):
                 textbutton _("Final Day"):
                     action Start("ending_ledger_closed")
@@ -338,7 +338,7 @@ screen afr_endings():
                         action [SetScreenVariable("afr_ending_tab", tab), SetScreenVariable("afr_ending_page", 0)]
                         selected afr_ending_tab == tab
                         text_size 22
-            text "[afr_ending_tab] endings" size 26 color "#ffbbdd"
+            text "[afr_ending_tab] endings" size 26 color "#9a3d6a" font gui.interface_font outlines []
             $ afr_page_rows = [e for e in afr_ending_catalog if afr_ending_kind[e[0]] == afr_ending_tab]
             $ afr_page_count = max(1, (len(afr_page_rows) + 11) // 12)
             $ afr_page_now = min(afr_ending_page, afr_page_count - 1)
@@ -371,16 +371,20 @@ screen afr_endings():
                                 xalign 0.5
                                 text_align 0.5
                                 xsize 210
-                                size 16
+                                font gui.interface_font
+                                size 18
                                 bold True
-                                color "#000000"
+                                color "#2a1a28"
+                                outlines []
                             if row[1]:
                                 text row[1]:
                                     xalign 0.5
                                     text_align 0.5
                                     xsize 210
-                                    size 12
-                                    color "#666666"
+                                    font gui.interface_font
+                                    size 15
+                                    color "#5c4654"
+                                    outlines []
             if len(afr_page_rows) > 12:
                 hbox:
                     xalign 0.5
@@ -389,7 +393,7 @@ screen afr_endings():
                         action SetScreenVariable("afr_ending_page", max(0, afr_page_now - 1))
                         sensitive afr_page_now > 0
                         text_size 28
-                    text "[afr_page_now + 1] / [afr_page_count]" size 22 color "#ffffff" yalign 0.5
+                    text "[afr_page_now + 1] / [afr_page_count]" size 22 color "#2a1a28" font gui.interface_font outlines [] yalign 0.5
                     textbutton _(">"):
                         action SetScreenVariable("afr_ending_page", afr_page_now + 1)
                         sensitive afr_page_now + 1 < afr_page_count
