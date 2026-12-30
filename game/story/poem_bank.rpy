@@ -195,9 +195,13 @@ label ce_react_monika:
     hide monika
     return
 
-# ---------------------------------------------------------------
-# The poem game: six random lines, built word by word.
-# ---------------------------------------------------------------
+# The player's own poem. An empty author falls through to the default text style,
+# which is white-on-black dialogue: a black outline and a heavy weight. On the
+# paper that outline turns the ink into a blur, so the page gets its own style.
+init python:
+    def afr_player_poem(title, lines):
+        return Poem("", text="\n".join(lines), title=title,
+            color="#2a2a2a", outlines=[], bold=False, size=28)
 label afr_poem_game(day):
     $ pg_lines = []
     $ pg_picks = []
@@ -226,7 +230,7 @@ label afr_poem_game(day):
         $ pg_i += 1
 
     $ pg_title = renpy.random.choice(afr_titles)
-    $ pg_poem = Poem("", text="\n".join(pg_lines), title=pg_title, color="#000000")
+    $ pg_poem = afr_player_poem(pg_title, pg_lines)
     $ pg_poem.show()
 
     python:

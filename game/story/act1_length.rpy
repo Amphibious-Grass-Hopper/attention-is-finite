@@ -7,7 +7,9 @@ label d0_class:
     play music t3
     "By the time I get to the classroom, the wrappers are gone and so is she."
     "I sit down with the blank one still in my pocket. It has no brand on it. I keep checking, as if a name might appear if I look from a different angle."
-    "The English teacher pins a notice to the board without looking at any of us. Literature Club. After school. Room at the end of the corridor. One chair still free, she says, and then she starts the lesson as if a chair were an ordinary thing to mention."
+    "The English teacher pins a notice to the board without looking at any of us."
+    "Literature Club. After school. Room at the end of the corridor."
+    "One chair still free, she says, and then she starts the lesson as if a chair were an ordinary thing to mention."
     "I copy the date. I copy it twice, because the first one looks like yesterday's."
     menu:
         "Read the notice again at lunch.":
@@ -22,9 +24,7 @@ label d0_class:
         "Leave it.":
             $ ignored += 1
             "I don't go back to the board. The lesson is about a poem I can't keep in my head. Every time I reach the last line, I've lost the first."
-    "At the end of the day I walk past the club door. It's shut. I can hear a marker on a board, and then a laugh I know, and then the laugh stopping as if someone has put a hand over it."
-    "I don't knock. Tomorrow, I tell myself. The chair will still be there."
-    "On the way home the blank wrapper is still in my pocket. I take it out at the corner. For a second I think there's writing on the inside. There isn't. I put it back anyway."
+    "The lesson goes on. I stay in my seat. The notice is still on the board, and I haven't left the room."
     return
 
 label d3_morning:

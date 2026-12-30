@@ -134,6 +134,7 @@ label d1_walk_together:
     with wipeleft_scene
     show sayori 1a zorder 2 at t11
     "We take the long way, past the shuttered florist and the bus stop with the broken bench."
+    "The blank wrapper is still in my pocket. At the corner I take it out. For a second I think there's writing on the inside. There isn't. I put it back before she can ask."
     "Sayori hums half a tune and loses it, then finds it again, then loses it. I don't say anything. It's nice not to say anything."
     "At the corner she stops, the way she always does."
     scene cg_sayori_corner
@@ -164,6 +165,7 @@ label d1_walk_alone:
     scene bg residential_day
     with wipeleft_scene
     "The street is quiet without her. I realise I've been listening for the sound of her humming, even though she isn't here."
+    "The blank wrapper is still in my pocket. I take it out at the corner. For a second I think there's writing on the inside. There isn't. I put it back anyway."
     "I try to remember why I said no. I had a reason, I think. It was probably small."
     "The corner comes up. I walk past it quickly, like it's something I shouldn't stare at."
     scene bg sayori_house_out

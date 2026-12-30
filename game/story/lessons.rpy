@@ -257,11 +257,14 @@ label lesson_corridor_monika:
 label intro_english:
     if cn_english_teacher == "English teacher":
         $ cast_intro("english_teacher", "Ms. Hayashi")
-        "The English teacher, Ms. Hayashi, writes her name on the board at the start of every term, as if she doesn't trust us to remember it. Nobody has ever heard her first name. She'd probably find it shocking if we asked."
+        "This is our English room. The woman at the board is the same teacher who pinned up the literature club notice, then started the lesson as if the notice were nothing."
+        "She writes Ms. Hayashi on the board at the start of every term, as if she doesn't trust us to remember it."
+        "Nobody has ever heard her first name. She'd probably find it shocking if we asked."
     return
 
 label intro_maths:
     if cn_maths_teacher == "Maths teacher":
         $ cast_intro("maths_teacher", "Mr. Kimura")
-        "The maths teacher is Mr. Kimura. He covers free periods with the weary patience of a man who'd rather be marking, and he calls everyone by their surname, as if that makes the lesson more official."
+        "The maths teacher is Mr. Kimura. He covers free periods with the weary patience of a man who'd rather be marking."
+        "He calls everyone by their surname, as if that makes the lesson more official."
     return

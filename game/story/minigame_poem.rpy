@@ -75,7 +75,7 @@ label sayori_poem_game(day):
         $ pg_i += 1
     $ noticed += pg_glitch
     $ attend("sayori", 1)
-    $ Poem("", text="\n".join(pg_lines), title="For Sayori, Day %d" % day, color="#000000").show()
+    $ afr_player_poem("For Sayori, Day %d" % day, pg_lines).show()
     scene bg club_day
     with dissolve_scene_full
     return
@@ -144,7 +144,7 @@ label yuri_poem_game(day):
         $ pg_i += 1
     $ noticed += pg_glitch
     $ attend("yuri", 1)
-    $ Poem("", text="\n".join(pg_lines), title="For Yuri, Day %d" % day, color="#000000").show()
+    $ afr_player_poem("For Yuri, Day %d" % day, pg_lines).show()
     scene bg club_day
     with dissolve_scene_full
     return
@@ -218,7 +218,7 @@ label natsuki_poem_game(day):
         $ pg_i += 1
     $ noticed += pg_glitch
     $ attend("natsuki", 1)
-    $ Poem("", text="\n".join(pg_lines), title="For Natsuki, Day %d" % day, color="#000000").show()
+    $ afr_player_poem("For Natsuki, Day %d" % day, pg_lines).show()
     scene bg club_day
     with dissolve_scene_full
     return
@@ -292,7 +292,7 @@ label monika_poem_game(day):
         $ pg_i += 1
     $ noticed += pg_glitch
     $ attend("monika", 1)
-    $ Poem("", text="\n".join(pg_lines), title="Minutes, Day %d" % day, color="#000000").show()
+    $ afr_player_poem("Minutes, Day %d" % day, pg_lines).show()
     scene bg club_day
     with dissolve_scene_full
     return
