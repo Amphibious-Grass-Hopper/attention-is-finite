@@ -252,13 +252,13 @@ label s10_eve:
         n 1g "Don't tell me it looks lovely. You've had him all week. The ribbon can wait."
         y 1u "I was talking about the ribbon."
         n 4w "You weren't."
-        "When they leave, they don't leave together. Natsuki says goodnight to me, and not to her."
+        "When they leave, they don't leave together. Natsuki doesn't say goodnight. She looks at me once, hates that she did, and goes."
     elif "yuri" in left_girls:
         "Yuri is behind the cupcake table, and she is not looking at the ribbon."
         y 2v "Please don't stand so near the place he stands. I can see you doing it."
         n 1c "I'm tying a ribbon. Get a grip."
         y 1u "I have a grip. That's the problem."
-        "When they leave, Yuri says goodnight to me. She doesn't say it to Natsuki."
+        "When they leave, Yuri doesn't say goodnight either. She looks at the place I was standing, not at me, and then she goes."
     else:
         "Natsuki is tying the last ribbon on the cupcake table. She's doing it carefully, with her tongue between her teeth, and then she steps back, and looks at it, and frowns because she can't tell if it's right. Yuri hovers behind her with a book held against her chest."
         y 2a "It looks lovely. Really. I think it's... it's good."

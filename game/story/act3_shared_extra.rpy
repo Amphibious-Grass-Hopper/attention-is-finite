@@ -128,29 +128,29 @@ label afr_left_passing(host):
     play music t9
     "I'm between lessons, with a stack of programmes, when I see [lp_n] at the far end of the corridor. She's alone. There are other people around her. She's still, somehow, the only person in the corridor who isn't moving."
     if lp_g == "sayori":
-        show sayori 1a zorder 2 at t11
-        "She waves. She waves with her whole arm, like she always has, and it's so exactly the old wave that for a second I think nothing's changed. Then I see her hand's a little too high, a little too bright. It's a wave you use to say, look how well I'm doing."
-        s 1l "Hi. I saved you the end of the biscuit tin. Don't tell them. I already snapped at them for taking your chair, and I'm not sorry I snapped."
-        s 1x "I still like you. That's the part I can't put down. I like you, and you're not mine, and I keep liking you anyway."
-        "She says it quietly, so the corridor won't have it. Then she goes, and she doesn't look at anyone else on the way."
+        show sayori 1g zorder 2 at t11
+        "She sees me, and the old wave starts, and she puts it down halfway. Her hand ends up at her side as if she never meant to lift it."
+        s 1g "Don't stop. I'm not standing here for you. Your class got out late. I wasn't counting. I just know when it gets out."
+        s 1x "And I didn't save you anything. So don't look at the windowsill."
+        "There's a biscuit in a napkin on the windowsill, the end of the tin, the one she always keeps back. She sees me see it. She goes before I can say so, and she doesn't look at anyone else on the way."
     elif lp_g == "natsuki":
         show natsuki 1c zorder 2 at t11
-        "She sees me, and the flat look she uses on everyone else doesn't survive it. She stops."
-        n 5s "...Hey. Not them. You."
-        n 1l "I snapped at her in the club. About you. I'm not sorry I snapped. I still like you. It's disgusting. I can't have you and I still like you."
-        "She goes before I can answer. I think that was the point."
+        "She sees me, and the flat look she uses on everyone else stays on. It stays on a second too long, like she's holding it there with both hands."
+        n 1c "What. I'm walking. You're in the way."
+        n 4w "I know you had maths. I know you sit third from the window. Don't ask me how. I'm not your anything."
+        "She shoves past. Something papery hits my bag as she goes. I don't look until she's round the corner. It's a cupcake, the one with the extra strawberry, wrapped so carefully the paper hasn't creased."
     elif lp_g == "yuri":
         show yuri 1a zorder 2 at t11
-        "She's holding a book to her chest in both arms, as though it were a child. She looks up, and sees me, and her whole body does the thing it does when someone's said her name at the wrong volume: a small, sharp retreat."
-        y 1a "Hello. I'm glad it's you. I was sharp with them just now. I don't want to be sharp with you."
-        y 1u "I like you. I know I don't get to. Liking you has got worse since I stopped being allowed to."
-        "She holds the book tighter, as if the book were the only thing she's allowed to be gentle with. Then she goes."
+        "She sees me and steps back, the small sharp retreat, and this time she doesn't come forward again."
+        y 1a "I don't have anything to say to you."
+        y 2v "I know the page you stopped on. I wasn't looking for it. The book fell open there. It has fallen open there every day this week."
+        "She goes with the book held tight. Later, when I open mine, there's a slip in her handwriting marking that same page. I never gave her the book."
     else:
-        show monika 1a zorder 2 at t11
-        "She's carrying a clipboard against her chest and walking at precisely the speed of someone who isn't running away. She sees me, and her smile arrives a half-second early, like a coat put on before she's decided to go out."
-        m 1a "I kept a chair for you. Not for the meeting. I was cold to them about it, and I meant to be."
-        m 1d "I still like you. I can't have you, and I haven't stopped. I'd rather you heard that from me than from the minutes."
-        "She says it like she's practised the second sentence and not the first. She goes down the corridor with her back perfectly straight, and she doesn't look round."
+        show monika 1c zorder 2 at t11
+        "She sees me, and the smile doesn't arrive at all. She keeps walking until she's level with me, and she slows about as much as a person does when they don't mean to stop."
+        m 1c "You're between lessons. I don't need you. The programmes are already counted."
+        m 2b "Your name is on tomorrow's spare list. Not because I put it there for you. The list was short. Don't read the pencil in the margin. That's for me."
+        "She goes with her back straight. I look anyway. In the margin, in pencil so small I have to tilt the page: the first line of the poem I wrote on Tuesday, copied out, crossed through, and copied out again underneath."
     hide sayori
     hide natsuki
     hide yuri
@@ -158,9 +158,10 @@ label afr_left_passing(host):
     stop music fadeout 2.0
     return
 
-# A girl you left is still in the club. Cold to the others, warm to you,
-# and the warmth has gone bad because she likes you and cannot have you.
-# heat "worse" is the festival day: the same liking, further gone.
+# A girl you left is still in the club. Cold to the others, and cold to you.
+# The cold is the act. Under it she is more fixed on you than she was when
+# you were hers, and she hates being caught at it.
+# heat "worse" is the festival day: the same act, and it is failing.
 label afr_left_cling(host, heat="warm"):
     $ lc_pool = [g for g in left_girls if g != host]
     if not lc_pool:
@@ -168,19 +169,19 @@ label afr_left_cling(host, heat="warm"):
     $ lc_g = lc_pool[-1]
     $ lc_n = afr_gname[lc_g]
     $ lc_h = afr_gname[host]
-    "[lc_n] is still here. She hasn't looked at [lc_h] once. The moment I look at her, her voice goes soft, which is worse than if she'd ignored me too."
+    "[lc_n] is still here. She hasn't looked at [lc_h] once. She hasn't looked at me either, which would mean more if she hadn't already been facing the door I came in by."
     if lc_g == "sayori":
         show sayori 1h zorder 2 at t22
-        s 1h "[lc_h]. Don't stand in his light like you live there. You don't."
+        s 1h "[lc_h]. Get out of his light. You don't live there. Nobody does. Least of all me, so don't start."
     elif lc_g == "natsuki":
         show natsuki 4w zorder 2 at t22
-        n 4w "Get off him. You've had the whole week. Some of us are still stood here."
+        n 4w "Off him. You've had the week. I don't want him. I want you to stop standing there like he's yours."
     elif lc_g == "yuri":
         show yuri 2v zorder 2 at t22
-        y 2v "Please step back from him. You've had hours. I have had the doorway."
+        y 2v "Step back from him. You've had hours. I am not asking for the hours. I am telling you to move."
     else:
         show monika 2b zorder 2 at t22
-        m 2b "You've put him in every box. I used to be the person who did that. I still want to."
+        m 2b "You've put him in every box. Take one out. I don't want the box. I want it empty."
     if host == "sayori":
         show sayori 1g zorder 2 at t21
         s 1g "You can talk to him. You don't have to go through me to do it."
@@ -195,16 +196,16 @@ label afr_left_cling(host, heat="warm"):
         m 1c "He's allowed to be in more than one place. I won't apologise for the afternoon."
     if lc_g == "sayori":
         show sayori 1g zorder 2 at t22
-        s 1g "I'm not sharing him out. I still like him. I like him and I don't get to have him, and it is making me mean, and I am going to be mean."
+        s 1g "I'm not sharing him out, and I'm not keeping him. I just don't want your hands on him. Don't make that into a feeling. It isn't one."
     elif lc_g == "natsuki":
         show natsuki 1g zorder 2 at t22
-        n 1g "I'm not being nice about it. I like him. I still like him. And I can't have him, so I'm going to be a problem."
+        n 1g "I'm not being nice about it and I'm not being soft about it. Leave him alone. That's the whole sentence. Don't add one."
     elif lc_g == "yuri":
         show yuri 1u zorder 2 at t22
-        y 1u "I am angry with her. I am not angry with you. That isn't fair, and I can't fix it, and I don't want to."
+        y 1u "I am angry with her. I am angry with you as well. Do not decide that the second one is smaller."
     else:
         show monika 1c zorder 2 at t22
-        m 1c "I like him. I am not going to pretend I've stopped because it would be tidy. I can't have him, and I am going to be unpleasant about it."
+        m 1c "This is not affection. This is a correction. Stop writing him into your afternoon."
     if host == "sayori":
         hide sayori
     elif host == "natsuki":
@@ -214,25 +215,29 @@ label afr_left_cling(host, heat="warm"):
     else:
         hide monika
     if lc_g == "sayori":
-        show sayori 1l zorder 2 at t11
-        s 1l "Not to you. Hi. I kept the window seat. I always keep it. Even on the days you sit somewhere else."
+        show sayori 1x zorder 2 at t11
+        s 1x "Don't. Don't do the face. I'm not waiting on you. I got here first. The window seat had a bag on it because I put a bag on it. Not yours. Don't sit in it."
+        "The bag on the window seat is mine. She put it there before I arrived. She won't look at it now."
         if heat == "worse":
-            s 1x "I count the times you look at her. I know the number. I don't want to know it. I know it anyway."
+            s 1h "I know how many times you looked at her today. I wasn't counting. The number is eleven. Stop looking at me like I counted."
     elif lc_g == "natsuki":
-        show natsuki 5s zorder 2 at t11
-        n 5s "...You can have the good one. I made it this morning. Don't let her see I gave it to you."
+        show natsuki 1c zorder 2 at t11
+        n 1c "I didn't save you one. If there's a cupcake on that chair, I ran out of plates. Eat it or don't. I don't care which."
+        "It's the one with the extra strawberry. She only does that for a person she's decided matters, and she knows I know, and her ears have gone red."
         if heat == "worse":
-            n 1l "I make yours first. Every time. Even when I know you're not coming for it. It's sick. I do it anyway."
+            n 4w "I make yours first. Every morning. Even the mornings I tell myself I'm finished. It's not for you. The first one comes out wrong if I don't. Shut up."
     elif lc_g == "yuri":
         show yuri 1a zorder 2 at t11
-        y 1a "I kept the page you wrote on. I read it when the room is empty. I know I shouldn't."
+        y 1a "I have nothing to say to you. Stand where you like. I am not watching where you stand."
+        "She is standing so that the line of the door, the line of my shoulder and the line of her book are the same line. She has done the geometry on purpose. She will not admit the geometry."
         if heat == "worse":
-            y 2a "Wanting you more because I can't have you is the ugliest thing I've noticed about myself. I've noticed it. I haven't stopped."
+            y 2v "I know the page you stopped on. I have known it for nine days. I turn to it when the room is empty. Then I am angry. Then I turn to it again. Do not be kind about that."
     else:
-        show monika 1a zorder 2 at t11
-        m 1a "There's a chair. Not for the minutes. For you. Sit, if you want. I'll be ordinary for as long as I can."
+        show monika 1c zorder 2 at t11
+        m 1c "You're late. Sit. I don't need a conversation. I need the chair filled, and not by her."
+        "The agenda in front of me has one line in pencil that isn't on anyone else's. It's the title of the poem I wrote on Tuesday."
         if heat == "worse":
-            m 1d "I've rewritten this afternoon so it ends with you. It doesn't stick. I keep rewriting it. That's the part I can't file."
+            m 2b "I've moved your name four times so it never sits next to hers. I call it pacing. I have stopped believing that. I have not stopped moving it. Don't thank me. It isn't for you."
     hide sayori
     hide natsuki
     hide yuri

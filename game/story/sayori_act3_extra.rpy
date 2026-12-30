@@ -23,9 +23,10 @@ label s10_lunch:
         $ s10_li += 1
     if left_girls:
         $ s10_left_n = afr_gname[left_girls[-1]]
-        "[s10_left_n] comes anyway. She doesn't sit on the blanket. She sits on the step below, and when a biscuit is held out to her she doesn't take it."
-        "She is short with everyone on the blanket. Then she puts the spare cup in my hand, and she doesn't let go of it until I do."
-        "Quietly, so the others won't quite hear: 'That one's yours. I don't want them having it.'"
+        "[s10_left_n] comes anyway. She doesn't sit on the blanket. She sits on the step below, and when a biscuit is held out to her she says she isn't hungry."
+        "She is short with me as well. She won't look at me while I'm looking at her."
+        "The spare cup is already by my knee. When I pick it up she says, 'That was spare. Don't make it into something. I didn't pour it for you.'"
+        "She poured it. It's the one I always take. Her hand is still on the step where the cup was."
     show sayori 1a zorder 2 at t11
     s 1a "Okay. Everyone's had a biscuit. That's the main thing. Nobody's allowed to go hungry on my watch. It's a rule. I made it up, but it's still a rule."
     s 1k "I just like it. Having people. I like the sound of it. The clinking. It's like when Mum has the neighbours round, and the house goes all warm and busy, and there's no space for it to be quiet."

@@ -73,14 +73,14 @@ label s11_stage:
         "She doesn't look at me. She runs the whole thing, name by name, calm and funny, and a few times I see her glance at the little crack of dark above the door, and then away again."
         hide monika
     else:
-        "The clipboard is on a chair. The welcome is shorter without Monika running it, and she is in the room anyway, at the back, where she can see me."
+        "The clipboard is on a chair. The welcome is shorter without Monika running it, and she is in the room anyway, at the back, faced toward me, pretending to read a programme she already knows by heart."
 
     "Natsuki reads first. It's a short poem about a cupcake that won't rise, and what it takes for somebody to say 'I tried'. It's very funny. Halfway through it stops being funny, and she doesn't seem to notice."
     if "natsuki" in left_girls:
-        "She doesn't look at Sayori once. She looks at me, and she holds it until I look back."
+        "She doesn't look at Sayori once. She looks at me, catches it, and looks at the floor as if the floor had said her name."
     "Yuri reads second. She's shaking so badly that the paper rattles, and then the first line comes out, steady and low, and everyone in the room leans in. It's about a door left open in the dark, and what comes through."
     if "yuri" in left_girls:
-        "The last line isn't for the room. It's for me. I can tell, because she doesn't lift her eyes until mine are on her."
+        "The last line lands on me. She hears it land, and she goes very still, as if stillness could take it back."
     "When she finishes, nobody claps for a full three seconds. Then it comes, all at once, loud and surprised, and she goes the colour of a tomato and hides behind her book."
     $ ch11_watched_all = True
 

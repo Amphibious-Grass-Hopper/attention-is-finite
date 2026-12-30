@@ -33,8 +33,9 @@ label m10_lunch:
         $ m10_li += 1
     if left_girls:
         $ m10_left_n = afr_gname[left_girls[-1]]
-        "[m10_left_n] is at the far end of the bench, not in the gap. She doesn't join the lunch. She is polite to the tree and cold to the table."
-        "She moves my cup an inch closer to me and says, 'I'm still on your side. I'm not on theirs. I don't think that's healthy. I'm doing it anyway.'"
+        "[m10_left_n] is at the far end of the bench, not in the gap. She doesn't join the lunch. She is cold to the table, and colder when I say her name."
+        "My cup has been moved an inch toward me. She says, 'The sun was on it. That's all. Don't thank me. I didn't do it for you.'"
+        "The sun isn't on that part of the bench. She doesn't look at the cup again."
     show monika 1b zorder 2 at t11
     m 1b "I've noticed that I haven't said anything about tomorrow. I'm going to say one thing, and then I'm going to eat my sandwich, and nobody has to say anything back."
     "She says it to her sandwich, and her smile lands half a beat late, as if she'd had to go and fetch it."
@@ -595,36 +596,7 @@ label m12_note(kind):
 # Chapter 10: a girl you left, passing in the corridor.
 # ---------------------------------------------------------------
 label m10_left_passing:
-    if not left_girls or left_girls[0] == "monika":
-        return
-    $ lp_g = left_girls[0]
-    $ lp_n = afr_gname[lp_g]
-    scene bg corridor
-    with dissolve_scene_full
-    play music t9
-    "I'm between lessons, with a stack of programmes, when I see [lp_n] at the far end of the corridor. She's alone. There are other people around her. She's still, somehow, the only person in the corridor who isn't moving."
-    if lp_g == "sayori":
-        show sayori 1a zorder 2 at t11
-        "She waves. She waves with her whole arm, like she always has, and it's so exactly the old wave that for a second I think nothing's changed. Then I see her hand's a little too high, a little too bright. It's a wave you use to say, look how well I'm doing."
-        s 1l "Hi. I saved you the end of the biscuit tin. Don't tell them. I already snapped at them for taking your chair, and I'm not sorry I snapped."
-        s 1x "I still like you. That's the part I can't put down. I like you, and you're not mine, and I keep liking you anyway."
-        "She says it quietly, so the corridor won't have it. Then she goes, and she doesn't look at anyone else on the way."
-    elif lp_g == "natsuki":
-        show natsuki 1c zorder 2 at t11
-        "She sees me, and the flat look she uses on everyone else doesn't survive it. She stops."
-        n 5s "...Hey. Not them. You."
-        n 1l "I snapped at her in the club. About you. I'm not sorry I snapped. I still like you. It's disgusting. I can't have you and I still like you."
-        "She goes before I can answer. I think that was the point."
-    else:
-        show yuri 1a zorder 2 at t11
-        "She's holding a book to her chest in both arms, as though it were a child. She looks up, and sees me, and her whole body does the thing it does when someone's said her name at the wrong volume: a small, sharp retreat."
-        y 1a "Hello. I'm glad it's you. I was sharp with them just now. I don't want to be sharp with you."
-        y 1u "I like you. I know I don't get to. Liking you has got worse since I stopped being allowed to."
-        "She holds the book tighter, as if the book were the only thing she's allowed to be gentle with. Then she goes."
-    hide sayori
-    hide natsuki
-    hide yuri
-    stop music fadeout 2.0
+    call afr_left_passing("monika")
     return
 
 # ---------------------------------------------------------------
