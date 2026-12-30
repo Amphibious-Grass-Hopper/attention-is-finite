@@ -211,8 +211,7 @@ label n11_dusk:
         "At the edge of the crowd, in a folding chair, Ms. Hayashi has saved a seat for Natsuki, and she's put her handbag on the next seat for me. It's the kind of thing you do for a person without ever mentioning it."
     $ n11_left = len(left_girls)
     if n11_left >= 1:
-        $ n11_lg = afr_gname[left_girls[0]]
-        "On the far side of the courtyard, [n11_lg] is watching, a small figure at the edge of the light. I wave. She doesn't wave back. She doesn't go, either."
+        call afr_left_cling("natsuki", "worse")
     show natsuki 1c zorder 2 at t11
     "Natsuki finds me by the tea urn. She's holding two paper cups and her face has been washed, quite recently, and her eyes are red at the corners in the way that means she's been very brave in a toilet cubicle."
     n 1c "Here. It's hot. I put in too much sugar. That's your problem, not mine."

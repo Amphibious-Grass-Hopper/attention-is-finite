@@ -247,12 +247,25 @@ label s10_eve:
     "There are fewer desks than there were in September. Nobody's mentioned it. When I count them, I get four, and then I get three, and then I stop counting because it's making my hands cold."
     show natsuki 1c zorder 2 at t21
     show yuri 1a zorder 2 at t22
-    "Natsuki is tying the last ribbon on the cupcake table. She's doing it carefully, with her tongue between her teeth, and then she steps back, and looks at it, and frowns because she can't tell if it's right. Yuri hovers behind her with a book held against her chest."
-    y 2a "It looks lovely. Really. I think it's... it's good."
-    n 1l "You always say that."
-    y 1u "Because it's always true. Sorry."
-    "They're both talking more quietly than I've ever heard them. It's as though the room's turned down their volume, a notch at a time. Natsuki's sentences are shorter. Yuri's trail off before the end."
-    "When they say goodnight, they say it together, and neither of them quite finishes the word."
+    if "natsuki" in left_girls:
+        "Natsuki is at the cupcake table, and she is not being kind about it."
+        n 1g "Don't tell me it looks lovely. You've had him all week. The ribbon can wait."
+        y 1u "I was talking about the ribbon."
+        n 4w "You weren't."
+        "When they leave, they don't leave together. Natsuki says goodnight to me, and not to her."
+    elif "yuri" in left_girls:
+        "Yuri is behind the cupcake table, and she is not looking at the ribbon."
+        y 2v "Please don't stand so near the place he stands. I can see you doing it."
+        n 1c "I'm tying a ribbon. Get a grip."
+        y 1u "I have a grip. That's the problem."
+        "When they leave, Yuri says goodnight to me. She doesn't say it to Natsuki."
+    else:
+        "Natsuki is tying the last ribbon on the cupcake table. She's doing it carefully, with her tongue between her teeth, and then she steps back, and looks at it, and frowns because she can't tell if it's right. Yuri hovers behind her with a book held against her chest."
+        y 2a "It looks lovely. Really. I think it's... it's good."
+        n 1l "You always say that."
+        y 1u "Because it's always true. Sorry."
+        "They're both talking more quietly than I've ever heard them. It's as though the room's turned down their volume, a notch at a time. Natsuki's sentences are shorter. Yuri's trail off before the end."
+        "When they say goodnight, they say it together, and neither of them quite finishes the word."
     hide natsuki
     hide yuri
     "I look at the door where they've gone out, and I could swear that the doorway is a little less deep than it was."
@@ -467,7 +480,7 @@ label s10_rehearsal:
         "But she stands a fraction straighter as she goes down the steps."
         hide natsuki
     else:
-        "Natsuki's name is called, and the carpet stays empty. After a long pause, Ms. Hayashi lowers the stopwatch and makes a small, careful note. Nobody says anything. It's the loudest silence of the afternoon."
+        "Natsuki's name is called. She doesn't get up. She's in the second row with her arms folded, and she looks at Sayori as if the name had been said to annoy her."
     if "yuri" in s10_present:
         show yuri 1a zorder 2 at t11
         "Yuri holds the microphone with both hands, as though it might fly away. It takes her two attempts to start. When she does, her voice comes out low and clear, and the back of the room, which has been murmuring, goes quiet by degrees."
@@ -477,7 +490,7 @@ label s10_rehearsal:
         y 2a "Oh. That's... what I meant, actually."
         hide yuri
     else:
-        "Yuri's poem is in the programme, and Yuri isn't in the room. Ms. Hayashi reads the title aloud, to the empty carpet, and then folds the programme in half and puts it away."
+        "Yuri's name is called. She stays in her seat, book closed, and she is looking at me, not at the carpet."
     if "monika" in s10_present:
         show monika 1a zorder 2 at t11
         "Monika runs the whole rehearsal from the wings, with the clipboard on her arm. She cues each speaker with a nod and a hand signal, and she never misses one. When it's her turn, she reads for exactly three minutes, down to the second, and her voice never wobbles."
@@ -485,7 +498,9 @@ label s10_rehearsal:
         "She does it again. It is, if anything, better. I clap, and so does Ms. Hayashi, and Monika receives it with a nod that's slightly too well-judged."
         hide monika
     else:
-        "Monika is nowhere. Someone has taken the clipboard and run the cues in her place, and it's visibly worse. They miss one. They mistime another. Ms. Hayashi winces, and for the first time all week I think about how much weight the club has been resting on a single pair of shoulders."
+        "Monika doesn't take the clipboard. She stands at the side of the stage with empty hands, and she watches me, and she does not help."
+    if left_girls:
+        call afr_left_cling("sayori")
     show sayori 1a zorder 2 at t11
     "Sayori goes last. She walks up with a folded sheet of paper in her hand. It's the same paper. She unfolds it, looks at it for a long time, and refolds it."
     s 1a "Actually, I'd like to do the real one tomorrow. I'm going to... keep this one a surprise. Even from myself."

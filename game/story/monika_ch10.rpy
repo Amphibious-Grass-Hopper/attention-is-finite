@@ -283,8 +283,7 @@ label m10_rehearsal:
     "The hall is dim and empty, with the stage lights on half power and a hundred empty chairs. It smells of floor polish and new paper."
     "She runs the whole rehearsal like a clock. Each reader gets timed, and Monika says 'lovely, perhaps a breath before the last line.' She writes a note on the next one, and when the reader goes to bristle at it, she says 'no, it's perfect, I'm only noting where the laugh is.'"
     if left_girls:
-        $ m10_left_name = afr_gname[left_girls[0]]
-        "Someone's missing from the list. Monika's pencil hovers over the line where [m10_left_name]'s name should be, and moves on, and doesn't cross it out."
+        call afr_left_cling("monika")
     "Every cue lands. Every mic works. Every programme is the right way up. I can't find a single thing to say is wrong, and that's what's wrong."
     show monika 1a zorder 2 at t11
     "Her smile comes up a half-beat after her voice does."

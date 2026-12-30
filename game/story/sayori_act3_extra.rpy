@@ -22,9 +22,10 @@ label s10_lunch:
         call afr_lunch_girl(s10_lg)
         $ s10_li += 1
     if left_girls:
-        $ s10_left_n = afr_gname[left_girls[0]]
-        "The spare cup stays where it is. After a while, Sayori fills it with tea anyway, and puts it on the edge of the step, in the sun, and doesn't say what it's for."
-        "She glances at it twice. The second time, I think she says '[s10_left_n]' under her breath. It might only be the wind."
+        $ s10_left_n = afr_gname[left_girls[-1]]
+        "[s10_left_n] comes anyway. She doesn't sit on the blanket. She sits on the step below, and when a biscuit is held out to her she doesn't take it."
+        "She is short with everyone on the blanket. Then she puts the spare cup in my hand, and she doesn't let go of it until I do."
+        "Quietly, so the others won't quite hear: 'That one's yours. I don't want them having it.'"
     show sayori 1a zorder 2 at t11
     s 1a "Okay. Everyone's had a biscuit. That's the main thing. Nobody's allowed to go hungry on my watch. It's a rule. I made it up, but it's still a rule."
     s 1k "I just like it. Having people. I like the sound of it. The clinking. It's like when Mum has the neighbours round, and the house goes all warm and busy, and there's no space for it to be quiet."

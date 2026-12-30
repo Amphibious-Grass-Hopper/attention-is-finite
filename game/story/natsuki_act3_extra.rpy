@@ -22,9 +22,9 @@ label n10_lunch:
         call afr_lunch_girl(n10_lg)
         $ n10_li += 1
     if left_girls:
-        $ n10_left_n = afr_gname[left_girls[0]]
-        "There's a plate at the end of the trestle with a single onigiri on it, and a napkin. Nobody has said who it's for. Nobody has moved it."
-        "When she thinks I'm not looking, Natsuki turns the plate a quarter-turn, to make the handle face the empty chair. She doesn't say [n10_left_n]'s name. She doesn't have to."
+        $ n10_left_n = afr_gname[left_girls[-1]]
+        "[n10_left_n] comes in and doesn't sit at the trestle. She stands by the door. She answers the others in one word, and the word isn't kind."
+        "On the way past me she puts the onigiri down by my elbow. 'Don't share it,' she says. 'I made it for you. I'm still making things for you. I know how that sounds.'"
     show natsuki 1c zorder 2 at t11
     n 1c "Right. Everyone's eaten. I haven't cried. Don't give me that look, it's a stupid thing to say, but I made a pact with myself."
     n 1g "I just. It's a lot. A lot of people in my kitchen. It's never had this many in it. I thought it'd be louder. It's quite quiet, actually. It's the good kind."

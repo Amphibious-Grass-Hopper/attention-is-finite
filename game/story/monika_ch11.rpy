@@ -71,6 +71,8 @@ label m11_parents:
 label m11_stage:
     scene bg festival_stage
     with dissolve_scene_full
+    if left_girls:
+        call afr_left_cling("monika", "worse")
     "The readings start at two. One by one, the club stands. A short, light thing about rain and strawberries, and the audience laughs in the right places. The reader sits down, relieved, and glances at me with a tiny thumbs-up."
     "There's a poem about a cupcake that refuses to rise. It's funny, and then, in the last line, it isn't. She sits very fast, with her arms crossed, as if the applause were a weather system."
     "Another is read in a hush. It's about a window, and a person on the other side of it. She doesn't look up. When she finishes, nobody moves for a second, and then there's a soft, uncertain rush of hands."

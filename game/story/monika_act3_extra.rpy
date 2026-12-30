@@ -32,10 +32,9 @@ label m10_lunch:
         call m10_lunch_girl(m10_lg)
         $ m10_li += 1
     if left_girls:
-        $ m10_left_n = afr_gname[left_girls[0]]
-        "There's a gap on the bench that nobody sits in. Monika has put a paper cup there, and filled it, and nobody has asked her why."
-        "Once, when she thinks nobody's looking, she reaches out and straightens the cup a quarter-inch. It's a small, strange, private act. She does it the way you'd straighten a photograph of someone who's moved away."
-        "[m10_left_n] isn't here, and the bench has the shape of her not being here."
+        $ m10_left_n = afr_gname[left_girls[-1]]
+        "[m10_left_n] is at the far end of the bench, not in the gap. She doesn't join the lunch. She is polite to the tree and cold to the table."
+        "She moves my cup an inch closer to me and says, 'I'm still on your side. I'm not on theirs. I don't think that's healthy. I'm doing it anyway.'"
     show monika 1b zorder 2 at t11
     m 1b "I've noticed that I haven't said anything about tomorrow. I'm going to say one thing, and then I'm going to eat my sandwich, and nobody has to say anything back."
     "She says it to her sandwich, and her smile lands half a beat late, as if she'd had to go and fetch it."
@@ -607,22 +606,21 @@ label m10_left_passing:
     if lp_g == "sayori":
         show sayori 1a zorder 2 at t11
         "She waves. She waves with her whole arm, like she always has, and it's so exactly the old wave that for a second I think nothing's changed. Then I see her hand's a little too high, a little too bright. It's a wave you use to say, look how well I'm doing."
-        s 1a "Hi. Big day tomorrow. I'm doing the biscuits. They're in the oven. Well, they're in a bag. I'm just checking on the oven."
-        s 1l "...You look tired. You should sleep. Don't forget to eat something that isn't a cupcake."
-        "She says it like a mother saying goodbye to a child at a station. She turns away before I can answer, and her bow bobs a moment in the crowd, and then it's gone."
+        s 1l "Hi. I saved you the end of the biscuit tin. Don't tell them. I already snapped at them for taking your chair, and I'm not sorry I snapped."
+        s 1x "I still like you. That's the part I can't put down. I like you, and you're not mine, and I keep liking you anyway."
+        "She says it quietly, so the corridor won't have it. Then she goes, and she doesn't look at anyone else on the way."
     elif lp_g == "natsuki":
         show natsuki 1c zorder 2 at t11
-        "She sees me. Her whole face does something complicated and violent, and then settles into the flat look she wears at the supermarket checkout. She walks straight towards me, and straight past, and doesn't look."
-        n 1c "Morning."
-        "One word. I think I've been hit by a lorry made of syllables. I turn, to say something, and she's already at the corner, and she stops, with her back to me, and says, to the wall, not loudly:"
-        n 1g "You didn't have to be sorry. I'd rather you'd said. That's all."
-        "She goes. I stand there. I've got no idea what I'd have said, and I know that was the point."
+        "She sees me, and the flat look she uses on everyone else doesn't survive it. She stops."
+        n 5s "...Hey. Not them. You."
+        n 1l "I snapped at her in the club. About you. I'm not sorry I snapped. I still like you. It's disgusting. I can't have you and I still like you."
+        "She goes before I can answer. I think that was the point."
     else:
         show yuri 1a zorder 2 at t11
         "She's holding a book to her chest in both arms, as though it were a child. She looks up, and sees me, and her whole body does the thing it does when someone's said her name at the wrong volume: a small, sharp retreat."
-        y 1u "Hi. Hello. I'm so sorry, I'm in your way. I was just... passing."
-        y 1a "I'm glad about tomorrow. I'm glad it's going to be good for you. I mean that. I'm sorry. I can't say a sentence without apologising. I do mean it."
-        "She nods, twice, to nobody, and goes. It's the politest thing I've ever had done to me, and I'd give a great deal to have been shouted at."
+        y 1a "Hello. I'm glad it's you. I was sharp with them just now. I don't want to be sharp with you."
+        y 1u "I like you. I know I don't get to. Liking you has got worse since I stopped being allowed to."
+        "She holds the book tighter, as if the book were the only thing she's allowed to be gentle with. Then she goes."
     hide sayori
     hide natsuki
     hide yuri

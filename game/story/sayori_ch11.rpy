@@ -37,32 +37,50 @@ label s11_stage:
     "I make it to the club room, through the crowd, and it's like walking into a held breath."
     scene bg club_festival
     with dissolve_scene_full
-    show natsuki 1c zorder 2 at t21
-    show yuri 1a zorder 2 at t22
-    if ch10_stance == "share":
-        "Natsuki and Yuri are both here. They're back, I think. Natsuki's pushing the cupcake table about two inches to the left, and complaining about it, and her sentences have their ends again. Yuri's reading aloud under her breath, and I can hear every word."
-        n 4b "You're late. Not that it matters. Obviously."
-        y 1u "I saved you a seat. It's near the front. If you want it."
-        "It's such a small thing. I want to cry, a bit, and I don't know why."
-    elif ch10_stance == "own":
-        "Natsuki's here, but she's grey at the edges, like a photograph left in a window. She's laying out cupcakes in a perfect line, and doesn't look up when I say hello. Yuri's at the other end of the room, with her book closed on her knee, looking at nothing."
-        n 1c "Oh. Hi."
-        "It's what she says, and it's all she says. Her mouth moves a little after, as though there's more, but nothing comes."
-    else:
-        "Natsuki and Yuri are both here, though they're quiet, tangled up in their own thoughts. Natsuki gives me a tight little nod. Yuri's holding a cup of tea, and it's the blue one, and I try not to stare."
+    if left_girls:
+        call afr_left_cling("sayori", "worse")
+    if "natsuki" not in left_girls and "yuri" not in left_girls:
+        show natsuki 1c zorder 2 at t21
+        show yuri 1a zorder 2 at t22
+        if ch10_stance == "share":
+            "Natsuki and Yuri are both here. They're back, I think. Natsuki's pushing the cupcake table about two inches to the left, and complaining about it, and her sentences have their ends again. Yuri's reading aloud under her breath, and I can hear every word."
+            n 4b "You're late. Not that it matters. Obviously."
+            y 1u "I saved you a seat. It's near the front. If you want it."
+            "It's such a small thing. I want to cry, a bit, and I don't know why."
+        elif ch10_stance == "own":
+            "Natsuki's here, but she's grey at the edges, like a photograph left in a window. She's laying out cupcakes in a perfect line, and doesn't look up when I say hello. Yuri's at the other end of the room, with her book closed on her knee, looking at nothing."
+            n 1c "Oh. Hi."
+            "It's what she says, and it's all she says. Her mouth moves a little after, as though there's more, but nothing comes."
+        else:
+            "Natsuki and Yuri are both here, though they're quiet, tangled up in their own thoughts. Natsuki gives me a tight little nod. Yuri's holding a cup of tea, and it's the blue one, and I try not to stare."
+            n 1l "...Don't make a thing of it."
+            y 2a "Of what? Oh. Yes. Sorry. I found it. It was in my bag."
+        hide natsuki
+        hide yuri
+    elif "natsuki" not in left_girls:
+        show natsuki 1c zorder 2 at t11
         n 1l "...Don't make a thing of it."
-        y 2a "Of what? Oh. Yes. Sorry. I found it. It was in my bag."
-    hide natsuki
-    hide yuri
+        hide natsuki
+    elif "yuri" not in left_girls:
+        show yuri 1a zorder 2 at t11
+        y 2a "I saved you a seat. It's near the front. If you want it."
+        hide yuri
 
-    show monika 1a zorder 2 at t11
-    "Monika's standing on a little stage of stacked crates, with a clipboard and a roll of tape. She gives the room a smile that must be the best one she owns. It's warm and bright and the lights make her hair glow."
-    m 1b "Welcome, everyone, and thank you for coming. We have poems, we have cupcakes, and we have exactly one microphone, so please be kind to it."
-    "She doesn't look at me. She runs the whole thing, name by name, calm and funny, and a few times I see her glance at the little crack of dark above the door, and then away again."
-    hide monika
+    if "monika" not in left_girls:
+        show monika 1a zorder 2 at t11
+        "Monika's standing on a little stage of stacked crates, with a clipboard and a roll of tape. She gives the room a smile that must be the best one she owns. It's warm and bright and the lights make her hair glow."
+        m 1b "Welcome, everyone, and thank you for coming. We have poems, we have cupcakes, and we have exactly one microphone, so please be kind to it."
+        "She doesn't look at me. She runs the whole thing, name by name, calm and funny, and a few times I see her glance at the little crack of dark above the door, and then away again."
+        hide monika
+    else:
+        "The clipboard is on a chair. The welcome is shorter without Monika running it, and she is in the room anyway, at the back, where she can see me."
 
     "Natsuki reads first. It's a short poem about a cupcake that won't rise, and what it takes for somebody to say 'I tried'. It's very funny. Halfway through it stops being funny, and she doesn't seem to notice."
+    if "natsuki" in left_girls:
+        "She doesn't look at Sayori once. She looks at me, and she holds it until I look back."
     "Yuri reads second. She's shaking so badly that the paper rattles, and then the first line comes out, steady and low, and everyone in the room leans in. It's about a door left open in the dark, and what comes through."
+    if "yuri" in left_girls:
+        "The last line isn't for the room. It's for me. I can tell, because she doesn't lift her eyes until mine are on her."
     "When she finishes, nobody claps for a full three seconds. Then it comes, all at once, loud and surprised, and she goes the colour of a tomato and hides behind her book."
     $ ch11_watched_all = True
 

@@ -277,19 +277,21 @@ label n10_rehearsal:
         "Sayori reads a short, sunny poem about a cloud shaped like a mitten, and halfway through she forgets her place and starts again, laughing, and the whole hall laughs with her. It's the warmest thing I've seen all week. She gives a little bow to the empty rows."
         hide sayori
     else:
-        "Sayori's name is called and nobody stands. After a pause Ms. Hayashi crosses it off, quietly, without saying anything."
+        "Sayori's name is called. She doesn't stand. She's in the second row, smiling at me and at nobody else, and the smile is too bright to be fine."
     if "yuri" in n10_present:
         show yuri 1a zorder 2 at t11
         "Yuri goes second. Her paper rattles against the microphone, and she holds it down with her other hand, and then, in the middle of the first line, forgets to be afraid. The hall goes quiet in a way that has nothing to do with manners."
         hide yuri
     else:
-        "Yuri's slot comes and goes. Ms. Hayashi reads the title aloud to the empty carpet, then folds the programme in half."
+        "Yuri's name is called. She stays where she is, book closed, and she is looking at me, not at the empty carpet."
     if "monika" in n10_present:
         show monika 1a zorder 2 at t11
         "Monika runs the cues from the wings, and when it's her turn, she reads for exactly three minutes, flawless and unreadable. In the pause at the end, I see her glance at the dark above the stage door, and look away."
         hide monika
     else:
-        "Without Monika the cues are a mess. Someone drops a mic stand. Someone else plays the wrong track. It takes four attempts to find the lights."
+        "Monika doesn't take the cues. She stands in the wings with empty hands and watches me, and the lights take four attempts without her."
+    if left_girls:
+        call afr_left_cling("natsuki")
     show natsuki 1c zorder 2 at t11
     "Natsuki walks out last, small and square-shouldered on the big old stage. She stands at the microphone for what feels like a full minute without speaking. Then she takes a breath so deep I can see it in her shoulders."
     if n10_poem_reply == "stage":
