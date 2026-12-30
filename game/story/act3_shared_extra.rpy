@@ -2,6 +2,8 @@
 # who is neglected, and which girl poems were heard. The route girl is always passed as `host` and is never shown here.
 
 default x_cold = ""
+default lg_times = 0
+default nl_looks = 0
 default x_rival_g = ""
 default x_rival_pick = ""
 
@@ -49,7 +51,7 @@ label afr_lunch_girl(g):
                     mc "Thanks. I've missed your cooking. Properly."
                     $ attend("natsuki", 2)
                     n 5s "...Don't say 'missed'. It sounds like I've been counting."
-                    n 1l "I haven't. It was only four days."
+                    n 1l "I haven't. It hasn't even been that long."
                 "Eat it in one go, and say it's good.":
                     $ attend("natsuki", 1)
                     n 4w "It's NOT that good. I used the wrong rice. Stop eating it like that, you'll choke."
@@ -105,7 +107,8 @@ label afr_lunch_girl(g):
         else:
             m 1b "It's only lunch. There'll be no minutes. I said that last time, and I took minutes, and nobody found out."
             if lg_hp:
-                m 1a "I've been rereading '[lg_title]'. Yours, I mean, if I can call it yours. The line, '[lg_line]'. I told myself I'd read it once. It's been eleven times. Don't tell anyone I counted."
+                $ lg_times = renpy.random.randint(5, 12)
+                m 1a "I've been rereading '[lg_title]'. Yours, I mean, if I can call it yours. The line, '[lg_line]'. I told myself I'd read it once. It's been [lg_times] times. Don't tell anyone I counted."
             else:
                 m 1a "Tomorrow will be fine. It will. I've planned it so well that it can't... well. It can go wrong. It just won't. Probably."
         hide monika
@@ -187,7 +190,8 @@ label afr_persp_other(host, phase):
             "I should be angrier. I've been practising it all week, in the mirror, with a spoon. But then I think of my mum with her suitcase, saying she'd be back. And I think, if she'd stayed in a doorway like this one, and just listened, would she have heard something that made her stay?"
             "I leave the best cupcake on the end of the table. I don't say it's for him. If I say it's for him, he'll say thank you in that careful way, and I'll want to hit something."
         else:
-            "I've been counting the number of times he's looked at me today. It's four. I know it's pathetic. I do it anyway. It's the same part of me that counts the stairs in my house, so I know which ones creak."
+            $ nl_looks = renpy.random.randint(3, 7)
+            "I've been counting the number of times he's looked at me today. It's [nl_looks]. I know it's pathetic. I do it anyway. It's the same part of me that counts the stairs in my house, so I know which ones creak."
             "He's with her now, by the poetry wall. She's got the kind of face that makes people say 'oh' when she walks into a room. I don't have that face. I have a face that makes people say 'what?' and I've always been fine with that, until the last week."
             "I'll go and stand next to him. It's not about her. It's about the fact that if I don't, I'll be the one who stayed in the corner, and I've had enough of corners to last me the rest of my life."
     else:
@@ -218,7 +222,7 @@ label afr_rival(host):
     if x_rival_g == "sayori":
         show sayori 1l zorder 2 at t11
         s 1l "I'm not going to make a scene. I want to say that first. I'm not going to make a scene, and I'm not going to be angry, and I'm not going to be the person who says 'what about me.'"
-        s 1k "I'm only going to say, I'm still here. I've been here the whole time. I made you a sandwich every day for a week. I'd just like you to look at me. Even once."
+        s 1k "I'm only going to say, I'm still here. I've been here the whole time. I kept the seat by the window for you, even on the days you didn't come. I'd just like you to look at me. Even once."
         "She's smiling. It's the saddest smile I've ever seen, because it's holding its shape so hard."
     elif x_rival_g == "natsuki":
         show natsuki 1g zorder 2 at t11

@@ -132,7 +132,6 @@ label ending_natsuki_dark2:
     play music t6
     "It's night, and there's a car outside. I think I know the sound. She's described it to me, in pieces, without looking at me. A particular engine that idles too long."
     "She goes still. Her whole body does it, the way a rabbit freezes at the edge of a field. And then, very slowly, she wipes her hands on a tea towel and she walks to the front of the house, and I hear her do something I never thought I'd hear. She slides the chain across."
-    $ afr_cameo("natsuki_dad", "home", "neutral", "right")
     natsuki_dad "Natsuki. Open the door, please."
     "He sounds so reasonable. He always sounds so reasonable."
     show natsuki 1c zorder 2 at t11
@@ -141,7 +140,6 @@ label ending_natsuki_dark2:
     n 4w "I'm eighteen. I've got somebody here. You're not coming in."
     "She says it without a wobble. It's the steadiest I've ever heard her. A long silence. The engine. The door-handle tries once, and gives up."
     natsuki_dad "I'll come back tomorrow, then. When you've had time to think."
-    $ afr_cameo_hide("natsuki_dad")
     "The car goes. She stands at the chain for a long while, with her forehead against the wood. I think she's shaking. I go to touch her arm, and she turns round and she's smiling, and the smile is the wrong shape for her face."
     n 1a "See? That's why. That's why you can't go. He knows you're here now. You'd be out there, on the street, and he'd..."
     n 1l "It's safer in here. It's the safest place there is. I made it that way. I made it so it's the one place where nothing happens that I didn't choose."

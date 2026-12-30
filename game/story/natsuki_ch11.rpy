@@ -123,7 +123,6 @@ label n11_gate:
     "The readings let out at three, and the crowd flows into the courtyard like water finding a drain. I'm looking for a cup of something cold when I notice that the noise by the main gate has changed. It's thinned. It's the quiet of a room where somebody's just said something that can't be unsaid."
     show natsuki 1g zorder 2 at t21
     "Natsuki is standing very straight beside the gatepost, with a cupcake box in both hands. She's stopped halfway through handing it to someone, and the someone has turned away, and she hasn't noticed."
-    $ afr_cameo("natsuki_dad", "home", "neutral", "right")
     "He's standing a polite three feet in front of her. A tall man in an ironed shirt, hands at his sides, a face you'd forget if you passed it in the street. He doesn't look drunk. He doesn't look angry. He looks, at first glance, like every other father at the festival, and that's the most frightening thing about him."
     natsuki_dad "I rang you. Four times."
     n 1l "My phone was off. It was in my bag. I was reading. I had a, I told you. I told you there was a thing."
@@ -166,7 +165,6 @@ label n11_gate:
         natsuki_dad "I don't think we have time."
         principal "It won't take long. And it's, well, a little formal. I'd rather not do it in front of the other parents."
         "He goes. Of course he goes. He has an audience, and he's too practised to refuse in front of one."
-        $ afr_cameo_hide("natsuki_dad")
         "Ms. Hayashi's already at Natsuki's elbow, speaking quietly. I catch the end of it: 'You don't have to go anywhere. You can sit with me. The kettle's on.'"
         n 1l "I'm okay. I'm, I've got to do the closing. I said I would."
         english_teacher "Then you'll do the closing, and I'll sit in the front row, and afterwards we'll talk about what happens at eight o'clock. All right? That's all."
@@ -176,7 +174,6 @@ label n11_gate:
     else:
         natsuki_dad "She's got an hour. Then she comes home. I'd like it understood."
         "He says it to me, not to her. He's looking at me the way you look at a lock. Then, to Natsuki, with no change of tone at all: 'You're making a scene.' And he's walking away, straight-backed, through the bunting and the paper stars."
-        $ afr_cameo_hide("natsuki_dad")
         "Nobody has stopped him. Nobody, I think, even noticed. The woman at the cake stall goes back to the cupcakes."
         "Natsuki doesn't move until he's out of sight. Then she lets out a breath I think she's been holding since the moment he arrived, and a tremor goes right through her, head to heel, like a wire that's been struck."
         n 1l "It's fine. It's an hour. I've got an hour."

@@ -86,7 +86,7 @@ label m10_lunch_girl(g):
                     mc "Thanks. I've missed your cooking. Properly."
                     $ attend("natsuki", 2)
                     n 5s "...Don't say 'missed'. It sounds like I've been counting."
-                    n 1l "I haven't. It was only four days."
+                    n 1l "I haven't. It hasn't even been that long."
                 "Eat it in one go, and say it's good.":
                     "I eat it in one go and tell her, through the rice, that it's good. Really good."
                     $ attend("natsuki", 1)
@@ -366,7 +366,7 @@ label m11_rival:
     if m11_rival_g == "sayori":
         show sayori 1l zorder 2 at t11
         s 1l "I'm not going to make a scene. I want to say that first. I'm not going to make a scene, and I'm not going to be angry, and I'm not going to be the person who says 'what about me.'"
-        s 1k "I'm only going to say, I'm still here. I've been here the whole time. I made you a sandwich every day for a week. I'd like to be a thing you look at, even if it's only once."
+        s 1k "I'm only going to say, I'm still here. I've been here the whole time. I kept the seat by the window for you, even on the days you didn't come. I'd like to be a thing you look at, even if it's only once."
         "She's smiling. It's the saddest smile I've ever seen, because it's holding its shape so hard."
     elif m11_rival_g == "natsuki":
         show natsuki 1g zorder 2 at t11
