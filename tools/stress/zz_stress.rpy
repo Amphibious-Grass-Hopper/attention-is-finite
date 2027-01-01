@@ -195,7 +195,7 @@ label splashscreen:
     $ config.developer = True
     $ stress_static_fn()
     $ stress_persistent_fn()
-    $ run = 0
+    $ run = int(os.environ.get("STRESS_RUN_START", "0"))
     $ gc.collect()
     $ base_rss = rss_kb()
     $ L("metrics.txt", "run focus aware route ending words labels secs rss_mb gc_objs log_len saves_ok saves_bad save_kb cold ints")
@@ -219,7 +219,10 @@ label splashscreen:
             stat["ending"] = ""
             stat["runaway"] = False
             t0 = time.time()
-        call start
+        if os.environ.get("STRESS_STEER") == "1":
+            call steer_run
+        else:
+            call start
         python:
             gc.collect()
             L("metrics.txt", "%d %s %d %s %s %d %d %.1f %.1f %d %d %d %d %d %d %d" % (
